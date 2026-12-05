@@ -1,0 +1,140 @@
+/* ==========================================================================
+   CHULETA CSS - PATRONES RÁPIDOS PARA EXAMEN DIW
+   ========================================================================== */
+
+/* 1. CENTRADO PERFECTO (Flexbox y Grid) */
+.center-flex {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.center-grid {
+  display: grid;
+  place-items: center;
+}
+
+/* 2. GRID RESPONSIVE AUTOMÁTICO (sin media queries) */
+.grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 3. IMÁGENES SIN DEFORMAR (Aspect Ratio + Object Fit) */
+.img-cover-16-9 {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.img-cover-1-1 {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* 4. HERO CON IMAGEN DE FONDO Y OVERLAY OSCURO */
+.hero-overlay {
+  position: relative;
+  min-height: 70vh;
+  background-image: url('img/hero.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.7)
+  );
+  z-index: 0;
+}
+
+/* 5. EFECTO HOVER ELEVACIÓN EN CARDS */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* 6. ZOOM SUAVE EN IMAGEN DENTRO DE CONTENEDOR */
+.img-zoom-wrap {
+  overflow: hidden;
+}
+
+.img-zoom-wrap img {
+  transition: transform 0.35s ease;
+}
+
+.img-zoom-wrap:hover img {
+  transform: scale(1.05);
+}
+
+/* 7. SUBRAYADO ANIMADO EN ENLACES */
+.link-underline-anim {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline-anim::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background-color: currentColor;
+  transition: width 0.25s ease;
+}
+
+.link-underline-anim:hover::after {
+  width: 100%;
+}
+
+/* 8. TRUNCAR TEXTO A N LÍNEAS (LINE CLAMP) */
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* 9. NAVBAR CON EFECTO GLASSMORPHISM (blur) */
+.navbar-glass {
+  background-color: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 10. ESTADOS INTERACTIVOS Y ACCESIBILIDAD */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-primary, #0d6efd);
+  outline-offset: 2px;
+}
+
+/* 11. REFERENCIA RÁPIDA DE BREAKPOINTS BOOTSTRAP 5.3
+   xs: < 576px   (por defecto, mobile-first)
+   sm: >= 576px
+   md: >= 768px
+   lg: >= 992px
+   xl: >= 1200px
+   xxl: >= 1400px
+*/

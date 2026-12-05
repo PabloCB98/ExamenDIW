@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Genius | Song Lyrics &amp; Knowledge</title>
+
+    <!--
+      ========================================================================
+      MAPA DE ZONAS DE ESTA PÁGINA (para ubicarte rápido en el examen):
+      ------------------------------------------------------------------------
+      ZONA 1 -> Barra de navegación amarilla fija arriba (.nav-amarilla)
+      ZONA 2 -> Cabecera: noticia principal + 4 noticias en fila (.cards2)
+      ZONA 3 -> Charts: título + filtro + lista Top 5 canciones (.charts / .lista)
+      ZONA 4 -> Videos: banda negra a ancho completo (.banda-negra)
+      ZONA 5 -> Latest: cuadrícula de 8 noticias recientes (.seccion-recuadros)
+      ZONA 6 -> Community: presentación + ranking de colaboradores (.community-grupo)
+      ZONA 7 -> Footer: franja negra con redes, columnas y barra A-Z (.footer)
+      ========================================================================
+    -->
+
+    <!-- Bootstrap 5.3.3 CSS (CDN) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local (descomentar si en el examen no hay conexión a internet) -->
+    <!-- <link rel="stylesheet" href="../../01-plantilla-base/css/bootstrap.min.css" /> -->
+
+    <!-- Hoja de estilos propia: SIEMPRE después de Bootstrap para poder sobreescribirlo -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- ====================================================================
+         ZONA 1: BARRA DE NAVEGACIÓN AMARILLA (.nav-amarilla)
+         Se queda pegada arriba al hacer scroll gracias a position: sticky
+         ==================================================================== -->
+    <nav class="nav-amarilla" aria-label="Main navigation">
+      <!-- Bloque izquierdo: logo + enlaces principales (los enlaces se ocultan en móvil con d-none d-md-flex) -->
+      <div class="enlaces-izquierda">
+        <div class="logo">
+          <a href="#" aria-label="Genius Home">
+            <img src="img/logo-genius.svg" alt="Genius" class="logo-genius" />
+          </a>
+        </div>
+
+        <div class="enlaces d-none d-md-flex">
+          <a href="#community">Get Verified</a>
+          <a href="#charts">Charts</a>
+          <a href="#videos">Videos</a>
+          <a href="#latest">Promote Your Music</a>
+        </div>
+      </div>
+
+      <!-- Bloque derecho: acceso de usuario (Sign Up) + buscador -->
+      <div class="enlaces-derecha">
+        <a href="#">Sign Up</a>
+
+        <form class="buscador" method="get" role="search">
+          <input type="search" name="q" placeholder="Search lyrics &amp; more" aria-label="Search lyrics and more" />
+          <button type="submit" aria-label="Search">
+            <img src="img/icono-buscar.svg" alt="" />
+          </button>
+        </form>
+      </div>
+    </nav>
+
+    <!-- Etiqueta <main>: envuelve todo el contenido principal de la página -->
+    <main>
+      <!-- ====================================================================
+           ZONA 2: CABECERA / NOTICIA DESTACADA + 4 TARJETAS INFERIORES
+           ==================================================================== -->
+      <div class="container">
+        <header class="cabecera-noticias mt-5">
+          <!-- 2A. NOTICIA PRINCIPAL (texto a la izquierda, foto grande a la derecha) -->
+          <article class="card border-0 noticia-principal">
+            <!-- align-items-stretch iguala la altura de la columna de texto con la de la foto -->
+            <div class="row g-4 align-items-stretch">
+              <!-- order-md-2 hace que en móvil salga la foto arriba, pero en tablet/PC pase a la derecha -->
+              <div class="col-12 col-md-8 order-md-2">
+                <a href="#" class="enlace-imagen">
+                  <img src="img/imagen-1-header.png" class="img-coche" alt="Don Toliver NITROUS album feature" />
+                </a>
+              </div>
+
+              <!-- order-md-1 coloca el texto a la izquierda a partir de 768px (md).
+                   d-flex flex-column permite pegar NEWS arriba y autor/fecha abajo -->
+              <div class="col-12 col-md-4 order-md-1 d-flex">
+                <div class="card-body px-0 py-0 d-flex flex-column">
+                  <div class="superior-recuadro mb-3">
+                    <p class="news">NEWS</p>
+                    <div class="raya-negra"></div>
+                  </div>
+                  <h1 class="card-title titulo-principal">
+                    <a href="#">Read All The Lyrics To Don Toliver’s New Album ‘NITROUS’</a>
+                  </h1>
+                  <p class="card-text subtitulo-principal">It comes on the heels of ‘OCTANE,’ his commercial breakthrough.</p>
+                  <p class="card-text autor-fecha mt-auto pt-3">by Ken Partridge / Dec. 4, 2026</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2B. FILA DE 4 TARJETAS INFERIORES (.cards2) CON SEPARADOR VERTICAL (.raya) -->
+          <section class="cards2 mt-5" aria-label="Featured stories">
+            <!-- Tarjeta 1 -->
+            <article class="card-abajo">
+              <div class="card-body px-0 pt-0">
+                <p class="categoria-card">NEWS</p>
+                <h2 class="card-title">
+                  <a href="#">Jung Kook Wrestles With Temptation On CODE KUNST’s New Song “Love Is Blind”</a>
+                </h2>
+                <p class="autor-fecha">by Ken Partridge / Dec. 4, 2026</p>
+              </div>
+              <a href="#" class="enlace-imagen mt-auto">
+                <img
+                  src="https://images.genius.com/bbbc2b58f259ef0950eb00665a3ad8c9.516x516x1.png"
+                  class="card-img-bottom"
+                  alt="Jung Kook and CODE KUNST - Love Is Blind" />
+              </a>
+            </article>
+
+            <!-- Separador vertical negro (oculto en móvil/tablet con d-none d-lg-block) -->
+            <div class="raya d-none d-lg-block" aria-hidden="true"></div>
+
+            <!-- Tarjeta 2 -->
+            <article class="card-abajo">
+              <div class="card-body px-0 pt-0">
+                <p class="categoria-card">NEWS</p>
+                <h2 class="card-title">
+                  <a href="#">Read All The Lyrics To Slayyyter’s New Album ‘wor$t man in america’</a>
+                </h2>
+                <p class="autor-fecha">by Ken Partridge / Dec. 4, 2026</p>
+              </div>
+              <a href="#" class="enlace-imagen mt-auto">
+                <img
+                  src="https://images.genius.com/c0037dfefd7af50a04c95330e3d32b34.600x600x1.png"
+                  class="card-img-bottom"
+                  alt="Slayyyter - wor$t man in america" />
+              </a>
+            </article>
+
+            <div class="raya d-none d-lg-block" aria-hidden="true"></div>
+
+            <!-- Tarjeta 3 -->
+            <article class="card-abajo">
+              <div class="card-body px-0 pt-0">
+                <p class="categoria-card">NEWS</p>
+                <h2 class="card-title">
+                  <a href="#">Read All The Lyrics To 2 Chainz’s New Album ‘Playaz Only Live Once’</a>
+                </h2>
+                <p class="autor-fecha">by Ken Partridge / Dec. 4, 2026</p>
+              </div>
+              <a href="#" class="enlace-imagen mt-auto">
+                <img
+                  src="https://images.genius.com/3ceed445d4914488ed106b93b669f1ba.600x600x1.png"
+                  class="card-img-bottom"
+                  alt="2 Chainz - Playaz Only Live Once" />
+              </a>
+            </article>
+
+            <div class="raya d-none d-lg-block" aria-hidden="true"></div>
+
+            <!-- Tarjeta 4 -->
+            <article class="card-abajo">
+              <div class="card-body px-0 pt-0">
+                <p class="categoria-card">FEATURE</p>
+                <h2 class="card-title">
+                  <a href="#">James Reid Finds His Way Home</a>
+                </h2>
+                <p class="autor-fecha">by Sofia Sayson / Dec. 3, 2026</p>
+              </div>
+              <a href="#" class="enlace-imagen mt-auto">
+                <img
+                  src="https://images.genius.com/6b3e7d3f99832af7908774af7470ab0e.3200x2135x1.jpg"
+                  class="card-img-bottom"
+                  alt="James Reid feature portrait" />
+              </a>
+            </article>
+          </section>
+        </header>
+      </div>
+
+      <!-- ====================================================================
+           ZONA 3: CHARTS (RANKING DE CANCIONES MÁS BUSCADAS)
+           ==================================================================== -->
+      <section id="charts" class="seccion-charts container">
+        <!-- Cabecera de Charts: título gigante a la izquierda y botón selector a la derecha -->
+        <div class="charts">
+          <h2>CHARTS</h2>
+          <button type="button" class="filtro-charts">
+            SONGS / ALL GENRES / TODAY
+            <span aria-hidden="true">&#9662;</span>
+          </button>
+        </div>
+
+        <!-- Lista de filas de canciones (.lista -> .fila) -->
+        <div class="lista">
+          <!-- Canción 1 -->
+          <a href="#" class="fila">
+            <span class="puesto">1</span>
+            <img src="https://images.genius.com/5a47106697dcd773d0982ff8870dd402.300x300x1.png" alt="Portada Love is Blind" class="portada-cancion" />
+            <span class="titulo">
+              Love is Blind
+              <small class="etiqueta-lyrics">LYRICS</small>
+            </span>
+            <span class="artista">CODE KUNST</span>
+            <div class="estadisticas">
+              <span class="racha">
+                <img src="img/icono-fuego.svg" alt="Tendencia" />
+                81
+              </span>
+              <span class="visualizaciones">
+                <img src="img/icono-ojo.svg" alt="Visitas" />
+                165.3K
+              </span>
+            </div>
+          </a>
+
+          <!-- Canción 2 -->
+          <a href="#" class="fila">
+            <span class="puesto">2</span>
+            <img src="https://images.genius.com/1727870e4325463d791110422c863c32.300x300x1.png" alt="Portada Last Christmas" class="portada-cancion" />
+            <span class="titulo">
+              Last Christmas
+              <small class="etiqueta-lyrics">LYRICS</small>
+            </span>
+            <span class="artista">Wham!</span>
+            <div class="estadisticas">
+              <span class="racha">
+                <img src="img/icono-fuego.svg" alt="Tendencia" />
+                112
+              </span>
+              <span class="visualizaciones">
+                <img src="img/icono-ojo.svg" alt="Visitas" />
+                6.4M
+              </span>
+            </div>
+          </a>
+
+          <!-- Canción 3 -->
+          <a href="#" class="fila">
+            <span class="puesto">3</span>
+            <img src="https://images.genius.com/5cbaa82eea944e78e6795d33fbd4db3c.300x300x1.png" alt="Portada Ako ang bagyo" class="portada-cancion" />
+            <span class="titulo">
+              Ako ang bagyo
+              <small class="etiqueta-lyrics">LYRICS</small>
+            </span>
+            <span class="artista">SHEAN</span>
+            <div class="estadisticas">
+              <span class="racha">
+                <img src="img/icono-fuego.svg" alt="Tendencia" />
+                66
+              </span>
+              <span class="visualizaciones">
+                <img src="img/icono-ojo.svg" alt="Visitas" />
+                984.4K
+              </span>
+            </div>
+          </a>
+
+          <!-- Canción 4 -->
+          <a href="#" class="fila">
+            <span class="puesto">4</span>
+            <img src="https://images.genius.com/bec73a1feb36ab2f0ab1932590ac2b55.516x516x1.png" alt="Portada Calico Christmas" class="portada-cancion" />
+            <span class="titulo">
+              Calico Christmas
+              <small class="etiqueta-lyrics">LYRICS</small>
+            </span>
+            <span class="artista">Lana Del Rey</span>
+            <div class="estadisticas">
+              <span class="racha">
+                <img src="img/icono-fuego.svg" alt="Tendencia" />
+                54
+              </span>
+              <span class="visualizaciones">
+                <img src="img/icono-ojo.svg" alt="Visitas" />
+                412.8K
+              </span>
+            </div>
+          </a>
+
+          <!-- Canción 5 -->
+          <a href="#" class="fila">
+            <span class="puesto">5</span>
+            <img src="https://images.genius.com/81d762394e07c380824097223df89de2.600x600x1.png" alt="Portada NITROUS" class="portada-cancion" />
+            <span class="titulo">
+              NITROUS
+              <small class="etiqueta-lyrics">LYRICS</small>
+            </span>
+            <span class="artista">Don Toliver</span>
+            <div class="estadisticas">
+              <span class="racha">
+                <img src="img/icono-fuego.svg" alt="Tendencia" />
+                49
+              </span>
+              <span class="visualizaciones">
+                <img src="img/icono-ojo.svg" alt="Visitas" />
+                298.1K
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Botón reutilizable .cargar-mas -->
+        <button type="button" class="cargar-mas">LOAD MORE</button>
+      </section>
+
+      <!-- ====================================================================
+           ZONA 4: VIDEOS — BANDA NEGRA A ANCHO COMPLETO (.banda-negra)
+           Usa container-fluid para pintar negro de borde a borde, y dentro un
+           container normal para centrar el contenido igual que el resto.
+           ==================================================================== -->
+      <section id="videos" class="banda-negra container-fluid">
+        <div class="container">
+          <!-- Título centrado de la sección -->
+          <div class="videos">
+            <h2>VIDEOS</h2>
+            <p>GENIUS ORIGINAL SERIES</p>
+          </div>
+
+          <!-- Bloque principal: miniatura grande a la izquierda + tarjeta lateral derecha -->
+          <div class="main-banda-negra">
+            <!-- Miniatura de vídeo con botón de Play centrado encima -->
+            <a href="#" class="video-portada" aria-label="Watch Arin Ray perform Cheap Champagne Live">
+              <img src="https://images.genius.com/650092e07234adddee364173ed671c18.1000x563x1.jpg" alt="Arin Ray Performs Cheap Champagne Live" />
+              <span class="boton-play" aria-hidden="true">&#9654;</span>
+            </a>
+
+            <!-- Tarjeta lateral con información del episodio y patrocinador -->
+            <div class="tarjeta-lateral">
+              <div class="raya-blanca"></div>
+              <img src="img/icono-openmic.svg" alt="Open Mic" class="open-mic" />
+
+              <a href="#" class="titulo-video">Arin Ray Performs “Cheap Champagne” Live</a>
+              <p class="descripcion-video">Watch him perform the song on the latest episode of ‘Open Mic.’</p>
+
+              <!-- Bloque inferior pegado al pie de la tarjeta con margin-top: auto -->
+              <div class="pie-video">
+                <p class="etiqueta-patrocinio">PRESENTED BY</p>
+                <img src="https://images.genius.com/826f049f0d59b1a3ac0b0751d31b4688.1979x357x1.png" alt="Rabanne" class="rabanne" />
+                <p class="autor-video">by Genius / Dec. 5, 2026</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón blanco sobre fondo negro (reutiliza .cargar-mas + modificador .cargar-mas-blanco) -->
+          <button type="button" class="cargar-mas cargar-mas-blanco">LOAD MORE</button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           ZONA 5: LATEST — CUADRÍCULA DE 8 NOTICIAS RECIENTES (.seccion-recuadros)
+           Usa el Grid de Bootstrap: 1 col móvil, 2 cols tablet, 4 cols escritorio
+           ==================================================================== -->
+      <section id="latest" class="seccion-recuadros container">
+        <div class="latest">
+          <h2>LATEST</h2>
+          <p>MOST RECENT NEWS</p>
+        </div>
+
+        <div class="recuadros">
+          <!-- gx-4: separación horizontal entre columnas | gy-5: separación vertical entre filas -->
+          <div class="row gx-4 gy-5">
+            <!-- Recuadro 1 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>NEWS</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/bbbc2b58f259ef0950eb00665a3ad8c9.516x516x1.png" alt="Jung Kook and CODE KUNST" />
+              </a>
+              <a href="#" class="titulo-recuadro">Jung Kook Wrestles With Temptation On CODE KUNST’s New Song “Love Is Blind”</a>
+              <p class="texto-recuadro">by Ken Partridge / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 2 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>VIDEO</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/f093b28e3ada0e02bd9e94f8f3b6a253.1920x1080x1.jpg" alt="Guitarricadelafuente La Nieve" />
+              </a>
+              <a href="#" class="titulo-recuadro">Guitarricadelafuente Breaks Down The Meaning Of “La Nieve”</a>
+              <p class="texto-recuadro">by Genius / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 3 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>NEWS</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/3ceed445d4914488ed106b93b669f1ba.600x600x1.png" alt="2 Chainz Playaz Only Live Once" />
+              </a>
+              <a href="#" class="titulo-recuadro">Read All The Lyrics To 2 Chainz’s New Album ‘Playaz Only Live Once’</a>
+              <p class="texto-recuadro">by Ken Partridge / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 4 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>NEWS</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/bec73a1feb36ab2f0ab1932590ac2b55.516x516x1.png" alt="Lana Del Rey Calico Christmas" />
+              </a>
+              <a href="#" class="titulo-recuadro">Lana Del Rey Celebrates The Season With “Calico Christmas”</a>
+              <p class="texto-recuadro">by Ken Partridge / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 5 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>NEWS</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/81d762394e07c380824097223df89de2.600x600x1.png" alt="Don Toliver NITROUS" />
+              </a>
+              <a href="#" class="titulo-recuadro">Read All The Lyrics To Don Toliver’s New Album ‘NITROUS’</a>
+              <p class="texto-recuadro">by Ken Partridge / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 6 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>NEWS</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/c0037dfefd7af50a04c95330e3d32b34.600x600x1.png" alt="Slayyyter wor$t man in america" />
+              </a>
+              <a href="#" class="titulo-recuadro">Read All The Lyrics To Slayyyter’s New Album ‘wor$t man in america’</a>
+              <p class="texto-recuadro">by Ken Partridge / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 7 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>VIDEO</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/650092e07234adddee364173ed671c18.1000x563x1.jpg" alt="Arin Ray Cheap Champagne Live" />
+              </a>
+              <a href="#" class="titulo-recuadro">Arin Ray Performs “Cheap Champagne” Live</a>
+              <p class="texto-recuadro">by Genius / Dec. 4, 2026</p>
+            </article>
+
+            <!-- Recuadro 8 -->
+            <article class="recuadro col-12 col-sm-6 col-lg-3">
+              <div class="superior-recuadro">
+                <p>FEATURE</p>
+                <div class="raya-negra"></div>
+              </div>
+              <a href="#" class="enlace-imagen">
+                <img src="https://images.genius.com/6b3e7d3f99832af7908774af7470ab0e.3200x2135x1.jpg" alt="James Reid Finds His Way Home" />
+              </a>
+              <a href="#" class="titulo-recuadro">James Reid Finds His Way Home</a>
+              <p class="texto-recuadro">by Sofia Sayson / Dec. 3, 2026</p>
+            </article>
+          </div>
+        </div>
+
+        <button type="button" class="cargar-mas">LOAD MORE</button>
+      </section>
+
+      <!-- ====================================================================
+           ZONA 6: COMMUNITY + RANKING DE TOP SCHOLARS (.community-grupo)
+           ==================================================================== -->
+      <section id="community" class="community-grupo container">
+        <!-- Parte superior: título, frase rosa y 2 botones -->
+        <div class="community">
+          <div class="superior-community">
+            <h2>COMMUNITY</h2>
+            <p>Genius’s community of contributors powers the world’s biggest collection of song lyrics and musical knowledge.</p>
+          </div>
+
+          <div class="inferior-community">
+            <button type="button">JOIN OUR COMMUNITY</button>
+            <button type="button">LEARN HOW GENIUS WORKS</button>
+          </div>
+        </div>
+
+        <!-- Cabecera de la tabla de ranking -->
+        <div class="ranking">
+          <div class="ranking-izquierda">
+            <p>RANK</p>
+            <p>TOP SCHOLARS TODAY</p>
+          </div>
+          <div class="ranking-derecha">
+            <p>IQ EARNED TODAY</p>
+          </div>
+        </div>
+
+        <!-- Puesto 1 -->
+        <a href="#" class="ranking-puestos">
+          <div class="ranking-puesto-nombre">
+            <span class="numero-ranking">1</span>
+            <img src="https://images.genius.com/avatars/medium/981605b56878ef16a812df453300d0fc" alt="Avatar SmashBeezy" class="avatar-ranking" />
+            <div class="ranking-nombre">
+              <h3>SmashBeezy</h3>
+              <p>
+                EDITOR
+                <img src="img/icono-ranking-1.svg" alt="" />
+              </p>
+            </div>
+          </div>
+          <div class="ranking-iq">
+            <p>13,159</p>
+          </div>
+        </a>
+
+        <!-- Puesto 2 -->
+        <a href="#" class="ranking-puestos">
+          <div class="ranking-puesto-nombre">
+            <span class="numero-ranking">2</span>
+            <img src="https://images.genius.com/avatars/medium/3d50802ccdd22be1b87b8ab580217077" alt="Avatar sloniu_1001" class="avatar-ranking" />
+            <div class="ranking-nombre">
+              <h3>sloniu_1001</h3>
+              <p>
+                CONTRIBUTOR
+                <img src="img/icono-ranking-2.svg" alt="" />
+              </p>
+            </div>
+          </div>
+          <div class="ranking-iq">
+            <p>6,426</p>
+          </div>
+        </a>
+
+        <!-- Puesto 3 -->
+        <a href="#" class="ranking-puestos">
+          <div class="ranking-puesto-nombre">
+            <span class="numero-ranking">3</span>
+            <img src="https://images.genius.com/avatars/medium/cf617eec1264d468ff8788a4d0f90583" alt="Avatar BehindthMask" class="avatar-ranking" />
+            <div class="ranking-nombre">
+              <h3>BehindthMask</h3>
+              <p>
+                MODERATOR
+                <img src="img/icono-ranking-3.svg" alt="" />
+              </p>
+            </div>
+          </div>
+          <div class="ranking-iq">
+            <p>5,575</p>
+          </div>
+        </a>
+
+        <button type="button" class="cargar-mas">LOAD MORE</button>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         ZONA 7: FOOTER — PIE DE PÁGINA NEGRO (.footer)
+         Parte superior con lema + redes + 2 columnas de enlaces,
+         separador gris (.raya-blanca-footer) y barra inferior A-Z de artistas.
+         ==================================================================== -->
+    <footer class="footer container-fluid">
+      <div class="container">
+        <div class="row gy-4">
+          <!-- Columna izquierda: lema + iconos sociales (ocupa 12 cols en móvil, 6 en escritorio) -->
+          <div class="footer-izquierda col-12 col-lg-6">
+            <h2>Genius is the world’s biggest collection of song lyrics and musical knowledge</h2>
+            <div class="redes-footer">
+              <a href="#" aria-label="Facebook"><img src="img/icono-facebook.svg" alt="Facebook" /></a>
+              <a href="#" aria-label="X / Twitter"><img src="img/icono-x.svg" alt="X" /></a>
+              <a href="#" aria-label="Instagram"><img src="img/icono-ig.svg" alt="Instagram" /></a>
+              <a href="#" aria-label="Snapchat"><img src="img/icono-snapchat.svg" alt="Snapchat" /></a>
+              <a href="#" aria-label="TikTok"><img src="img/icono-tiktok.svg" alt="TikTok" /></a>
+              <a href="#" aria-label="YouTube"><img src="img/icono-youtube.svg" alt="YouTube" /></a>
+            </div>
+          </div>
+
+          <!-- Columna central de enlaces -->
+          <div class="columnas col-6 col-lg-3">
+            <ul>
+              <li><a href="#">About Genius</a></li>
+              <li><a href="#">Contributor Guidelines</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Advertise</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Privacy Preferences</a></li>
+              <li><a href="#">Do Not Sell My Personal Information</a></li>
+              <li><a href="#">DSA Contact Information</a></li>
+            </ul>
+            <p class="copyright-footer">&copy; 2026 ML Genius Holdings, LLC</p>
+          </div>
+
+          <!-- Columna derecha de enlaces -->
+          <div class="columnas col-6 col-lg-3">
+            <ul>
+              <li><a href="#">Licensing</a></li>
+              <li><a href="#">Jobs</a></li>
+              <li><a href="#">Developers</a></li>
+              <li><a href="#">Copyright Policy</a></li>
+              <li><a href="#">Contact Us</a></li>
+              <li><a href="#">Security</a></li>
+              <li><a href="#">Sign In</a></li>
+            </ul>
+            <p class="copyright-footer"><a href="#">Terms of Use</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Línea divisoria horizontal a lo ancho del footer -->
+      <div class="raya-blanca-footer"></div>
+
+      <!-- Barra inferior clásica de Genius: índice alfabético de artistas -->
+      <div class="container">
+        <div class="footer-artistas">
+          <span class="etiqueta-artistas">VERIFIED ARTISTS</span>
+          <span class="separador-artistas" aria-hidden="true">&bull;</span>
+          <span class="etiqueta-artistas">ALL ARTISTS:</span>
+          <div class="letras-artistas">
+            <a href="#">A</a>
+            <a href="#">B</a>
+            <a href="#">C</a>
+            <a href="#">D</a>
+            <a href="#">E</a>
+            <a href="#">F</a>
+            <a href="#">G</a>
+            <a href="#">H</a>
+            <a href="#">I</a>
+            <a href="#">J</a>
+            <a href="#">K</a>
+            <a href="#">L</a>
+            <a href="#">M</a>
+            <a href="#">N</a>
+            <a href="#">O</a>
+            <a href="#">P</a>
+            <a href="#">Q</a>
+            <a href="#">R</a>
+            <a href="#">S</a>
+            <a href="#">T</a>
+            <a href="#">U</a>
+            <a href="#">V</a>
+            <a href="#">W</a>
+            <a href="#">X</a>
+            <a href="#">Y</a>
+            <a href="#">Z</a>
+            <a href="#">#</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 Bundle JS al final del <body> para no bloquear la carga de la página -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local (descomentar si falla el CDN) -->
+    <!-- <script src="../../01-plantilla-base/js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>

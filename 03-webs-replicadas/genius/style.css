@@ -1,0 +1,1090 @@
+/* ============================================================================
+   ÍNDICE DE ZONAS DEL CSS (coincide exacto con index.html)
+   ----------------------------------------------------------------------------
+   0. VARIABLES (:root), FUENTES (@font-face) Y ESTILOS BASE
+   1. ZONA 1 -> Barra de navegación amarilla (.nav-amarilla)
+   2. ZONA 2 -> Cabecera: noticia principal + 4 tarjetas inferiores (.cards2)
+   3. ZONA 3 -> Charts: cabecera, lista de canciones (.fila) y botón LOAD MORE
+   4. ZONA 4 -> Videos: banda negra a ancho completo (.banda-negra)
+   5. ZONA 5 -> Latest: cuadrícula de 8 noticias (.seccion-recuadros)
+   6. ZONA 6 -> Community: presentación, botones y tabla de ranking
+   7. ZONA 7 -> Footer: pie negro, redes, columnas y barra A-Z
+   8. ZONA 8 -> Responsive (@media queries para móvil y tablet)
+   ============================================================================ */
+
+
+/* ============================================================================
+   0. VARIABLES (:root), FUENTES (@font-face) Y ESTILOS BASE
+   ============================================================================ */
+
+/* :root guarda colores que se repiten por toda la web.
+   Si luego quieres cambiar un color, solo lo cambias aquí una vez. */
+:root {
+  --amarillo: rgb(255, 255, 100);     /* Amarillo icónico de Genius (navbar y subtítulo Videos) */
+  --rosa: rgb(255, 20, 100);          /* Rosa/magenta de Genius (subtítulos, fuego, IQ) */
+  --negro: #000000;
+  --blanco: #ffffff;
+  --gris-texto: #9a9a9a;              /* Textos secundarios (autores, fechas, roles, copyright) */
+  --gris-borde: #e9e9e9;              /* Líneas finas separadoras en listas */
+  --gris-hover: rgba(154, 154, 154, 0.16); /* Fondo suave al pasar el ratón por una fila */
+}
+
+/* @font-face carga la tipografía oficial de Genius ("Programme") en sus 3 pesos.
+   font-display: swap evita que el texto quede invisible mientras descarga la fuente. */
+@font-face {
+  font-family: "Programme";
+  src: url("https://assets.genius.com/fonts/programme_light.woff2") format("woff2");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Programme";
+  src: url("https://assets.genius.com/fonts/programme_normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Programme";
+  src: url("https://assets.genius.com/fonts/programme_bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* box-sizing: border-box hace que padding y border entren DENTRO del width/height.
+   IMPORTANTE: No ponemos margin:0 / padding:0 en * porque rompería los paddings
+   de .container y .row de Bootstrap. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* Desplazamiento suave al hacer clic en los enlaces #charts, #videos... */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Programme", Arial, sans-serif; /* Fuente principal con respaldo sans-serif */
+  color: var(--negro);
+  background-color: var(--blanco);
+}
+
+/* Evita que cualquier imagen se salga de su contenedor */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Quita el subrayado azul por defecto de los enlaces */
+a {
+  text-decoration: none;
+  color: inherit; /* Hereda el color del contenedor (negro en fondo blanco, blanco en fondo negro) */
+}
+
+/* Utilidad para animar suavemente las fotos dentro de tarjetas al pasar el ratón */
+.enlace-imagen {
+  display: block;
+  overflow: hidden; /* Recorta la imagen si hace zoom hacia fuera */
+}
+
+.enlace-imagen img {
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.enlace-imagen:hover img {
+  transform: scale(1.03); /* Pequeño zoom elegante */
+  opacity: 0.92;
+}
+
+
+/* ============================================================================
+   1. ZONA 1: BARRA DE NAVEGACIÓN AMARILLA (.nav-amarilla)
+   ============================================================================ */
+
+.nav-amarilla {
+  position: sticky;                 /* Se queda pegada arriba al bajar por la página */
+  top: 0;
+  z-index: 1000;                    /* Por encima del resto de elementos */
+  display: flex;                    /* Coloca bloque izquierdo y derecho en la misma fila */
+  justify-content: space-between;   /* Empuja uno a cada extremo */
+  align-items: center;              /* Centra todo verticalmente */
+  padding: 0 24px;                  /* Espacio a izquierda y derecha */
+  background-color: var(--amarillo);
+  height: 48px;                     /* Altura fija tipo barra superior */
+}
+
+/* Tamaño exacto del SVG del logo de Genius */
+.logo-genius {
+  height: 15px;
+  width: auto;
+}
+
+/* Contenedor izquierdo: logo + menú de enlaces */
+.enlaces-izquierda {
+  display: flex;
+  align-items: center;
+  gap: 36px;                        /* Separación entre el logo y los enlaces */
+}
+
+/* Enlaces del menú superior */
+.enlaces {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.75rem;               /* 12px: texto pequeño y limpio */
+  font-weight: 700;
+  text-transform: uppercase;        /* Todo en mayúsculas */
+  letter-spacing: 1px;              /* Aire entre letras (muy característico de Genius) */
+}
+
+.enlaces a:hover,
+.enlaces-derecha > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;       /* Separa ligeramente el subrayado del texto */
+}
+
+/* Contenedor derecho: buscador + Sign Up / Sign In */
+.enlaces-derecha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Caja blanca del buscador dentro de la navbar */
+.buscador {
+  display: flex;
+  align-items: center;
+  background-color: var(--blanco);
+  padding: 4px 10px;
+  height: 30px;
+  width: 220px;
+}
+
+.buscador input {
+  border: none;                     /* Quita el borde gris feo del navegador */
+  outline: none;                    /* Quita el halo azul al escribir */
+  background: transparent;
+  font-size: 0.75rem;
+  width: 100%;                      /* Ocupa todo el espacio menos el icono de la lupa */
+  font-family: inherit;
+}
+
+.buscador button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+}
+
+.buscador img {
+  height: 14px;
+  width: 14px;
+}
+
+
+/* ============================================================================
+   2. ZONA 2: CABECERA (NOTICIA PRINCIPAL + 4 TARJETAS INFERIORES)
+   ============================================================================ */
+
+/* --- 2A. Noticia principal --- */
+
+/* Foto principal del coche / Don Toliver */
+.img-coche {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;                /* Rellena la caja recortando sin deformar la foto */
+}
+
+.news {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.titulo-principal {
+  font-size: 2rem;                  /* 32px */
+  font-weight: 400;
+  line-height: 1.15;                /* Interlineado apretado estilo editorial */
+  margin-bottom: 12px;
+}
+
+.titulo-principal a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.subtitulo-principal {
+  font-size: 0.95rem;
+  font-weight: 100;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+/* Estilo reutilizado para autor + fecha en la cabecera */
+.autor-fecha {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+}
+
+/* --- 2B. Fila de 4 tarjetas inferiores (.cards2) --- */
+
+.cards2 {
+  display: flex;                    /* Pone las 4 tarjetas y sus separadores .raya en fila */
+  justify-content: space-between;
+  align-items: stretch;             /* Todas las tarjetas miden el mismo alto */
+  gap: 20px;
+}
+
+/* Cada una de las 4 tarjetas inferiores */
+.card-abajo {
+  flex: 1 1 0;                      /* Las 4 tarjetas se reparten el ancho a partes iguales */
+  display: flex;
+  flex-direction: column;           /* Apila el texto arriba y la imagen abajo */
+  min-width: 0;                     /* Evita desbordamientos en Flexbox */
+}
+
+.categoria-card {
+  margin: 0 0 8px 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-abajo .card-title {
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.card-abajo .card-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Las imágenes de las 4 tarjetas tienen altura idéntica y se empujan al fondo con mt-auto */
+.cards2 img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;                /* Recorta la imagen manteniendo proporción */
+  margin-top: 16px;
+}
+
+/* Línea vertical fina entre tarjetas */
+.raya {
+  width: 1px;
+  background-color: var(--negro);
+  flex-shrink: 0;                   /* Impide que Flexbox encoja la línea a 0px */
+}
+
+
+/* ============================================================================
+   3. ZONA 3: CHARTS (RANKING DE CANCIONES + BOTÓN LOAD MORE)
+   ============================================================================ */
+
+.seccion-charts {
+  margin-top: 80px;
+}
+
+/* Cabecera de Charts: título gigante a la izquierda y filtro a la derecha */
+.charts {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;                  /* Si no cabe en móvil, el botón baja debajo del título */
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.charts h2 {
+  font-weight: 700;
+  /* clamp(mínimo, preferido, máximo): se encoge en móvil y llega a 80px en PC */
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+/* Botón selector "SONGS / ALL GENRES / TODAY" */
+.filtro-charts {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 24px;
+  border: 2px solid var(--negro);
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.filtro-charts:hover {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+/* Cada fila de canción dentro de .lista */
+.fila {
+  display: flex;
+  align-items: center;              /* Centra verticalmente puesto, foto, textos e iconos */
+  gap: 16px;
+  border-bottom: 1px solid var(--gris-borde);
+  padding: 12px 8px;
+  min-height: 76px;
+  transition: background-color 0.15s ease;
+}
+
+.fila:hover {
+  background-color: var(--gris-hover); /* Resalta la fila entera al pasar el cursor */
+}
+
+/* Número de puesto (1, 2, 3...) */
+.puesto {
+  width: 36px;                      /* Ancho fijo para que todas las portadas queden alineadas */
+  flex-shrink: 0;
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Portada cuadrada de la canción */
+.portada-cancion {
+  height: 60px;
+  width: 60px;
+  object-fit: cover;
+  flex-shrink: 0;                   /* Nunca se aplasta al reducir la pantalla */
+}
+
+/* Título de la canción: ocupa el espacio principal */
+.titulo {
+  flex: 2;                          /* Crece el doble que el nombre del artista */
+  font-size: 1.35rem;
+  font-weight: 700;
+  min-width: 0;
+}
+
+/* Palabra pequeña "LYRICS" junto al título (como en la web real) */
+.etiqueta-lyrics {
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--gris-texto);
+  letter-spacing: 1px;
+  margin-left: 6px;
+}
+
+/* Nombre del artista */
+.artista {
+  flex: 1.5;
+  font-size: 1.25rem;
+  font-weight: 100;
+  color: #333333;
+}
+
+/* Bloque derecho de estadísticas: llama de tendencia + visitas */
+.estadisticas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.racha,
+.visualizaciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  min-width: 68px;                  /* Mantiene las columnas de iconos alineadas */
+}
+
+.racha {
+  color: var(--rosa);               /* Número rosa a juego con el icono del fuego */
+  font-weight: 700;
+}
+
+.racha img,
+.visualizaciones img {
+  height: 16px;
+  width: 16px;
+  object-fit: contain;
+}
+
+/* --- Botón reutilizable "LOAD MORE" (usado en Charts, Videos, Latest y Community) --- */
+.cargar-mas {
+  min-width: 150px;
+  height: 44px;
+  padding: 0 24px;
+  border: 2px solid var(--negro);
+  margin: 48px auto 0;              /* auto a izquierda y derecha lo centra horizontalmente */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  color: var(--negro);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.cargar-mas:hover {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+
+/* ============================================================================
+   4. ZONA 4: VIDEOS — BANDA NEGRA A ANCHO COMPLETO (.banda-negra)
+   ============================================================================ */
+
+.banda-negra {
+  background-color: var(--negro);
+  color: var(--blanco);
+  margin-top: 80px;
+  padding: 70px 0 80px;             /* Aire arriba y abajo dentro de la franja negra */
+}
+
+/* Cabecera centrada de Videos */
+.videos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.videos h2 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin: 0 0 12px 0;
+}
+
+.videos p {
+  color: var(--amarillo);           /* Subtítulo amarillo sobre fondo negro */
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* Bloque principal de vídeo: miniatura + ficha lateral */
+.main-banda-negra {
+  display: flex;
+  flex-wrap: wrap;                  /* Si la pantalla es estrecha, la ficha baja debajo del vídeo */
+  justify-content: center;
+  align-items: stretch;             /* Alinea la línea blanca superior y el pie de la ficha con la foto del vídeo */
+  gap: 40px;
+}
+
+/* Contenedor de la foto del vídeo (position: relative sirve para centrar el botón Play) */
+.video-portada {
+  position: relative;
+  flex: 1 1 560px;                  /* Crece hasta ocupar la zona grande del vídeo */
+  max-width: 760px;
+  overflow: hidden;
+}
+
+.video-portada img {
+  width: 100%;
+  aspect-ratio: 16 / 9;             /* Proporción panorámica exacta de vídeo */
+  object-fit: cover;
+  transition: transform 0.35s ease, filter 0.25s ease;
+}
+
+.video-portada:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.85);         /* Oscurece un poco al pasar el cursor para destacar el Play */
+}
+
+/* Botón Play circular centrado sobre la miniatura */
+.boton-play {
+  position: absolute;               /* Posicionado respecto a .video-portada */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Centrado exacto en X e Y */
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.72);
+  border: 2px solid var(--blanco);
+  color: var(--blanco);
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 4px;                /* Pequeño ajuste visual del triángulo Play */
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.video-portada:hover .boton-play {
+  background-color: var(--amarillo);
+  border-color: var(--amarillo);
+  color: var(--negro);
+}
+
+/* Ficha lateral derecha dentro de la banda negra */
+.tarjeta-lateral {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 300px;                  /* Ancho ideal de columna lateral */
+}
+
+/* Línea blanca decorativa superior */
+.raya-blanca {
+  border-top: 2px solid var(--blanco);
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* Pastilla blanca con el logotipo de Open Mic */
+.open-mic {
+  width: 144px;
+  height: auto;
+  background-color: var(--blanco);
+  border-radius: 4px;
+  padding: 4px 10px;
+  margin-bottom: 20px;
+}
+
+/* Título del vídeo (en blanco para que contraste sobre el fondo negro) */
+.titulo-video {
+  color: var(--blanco);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.titulo-video:hover {
+  color: var(--amarillo);
+}
+
+.descripcion-video {
+  font-size: 0.95rem;
+  font-weight: 100;
+  line-height: 1.45;
+  color: #dcdcdc;
+  margin-bottom: 24px;
+}
+
+/* Empuja el patrocinador y autor hacia la parte inferior de la tarjeta lateral */
+.pie-video {
+  margin-top: auto;
+}
+
+.etiqueta-patrocinio {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--gris-texto);
+  margin-bottom: 8px;
+}
+
+/* Logo del patrocinador sobre cajita blanca para que se lea bien */
+.rabanne {
+  width: 138px;
+  height: auto;
+  background-color: var(--blanco);
+  padding: 4px 8px;
+  margin-bottom: 20px;
+}
+
+.autor-video {
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+  margin: 0;
+}
+
+/* Variante del botón .cargar-mas para fondos negros */
+.cargar-mas-blanco {
+  border-color: var(--blanco);
+  color: var(--blanco);
+}
+
+.cargar-mas-blanco:hover {
+  background-color: var(--blanco);
+  color: var(--negro);
+}
+
+
+/* ============================================================================
+   5. ZONA 5: LATEST — CUADRÍCULA DE 8 NOTICIAS (.seccion-recuadros)
+   ============================================================================ */
+
+.seccion-recuadros {
+  margin-top: 80px;
+}
+
+/* Cabecera centrada "LATEST / MOST RECENT NEWS" */
+.latest {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.latest h2 {
+  color: var(--negro);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin: 0 0 12px 0;
+}
+
+.latest p {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rosa);
+  margin: 0;
+}
+
+/* Cabecera de cada tarjeta: etiqueta "NEWS"/"VIDEO" + línea negra horizontal */
+.superior-recuadro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.superior-recuadro p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+/* Truco Flexbox: flex: 1 hace que la línea rellene todo el ancho que sobra a la derecha */
+.raya-negra {
+  border-top: 2px solid var(--negro);
+  flex: 1;
+}
+
+/* Cada tarjeta dentro del grid de 4 columnas */
+.recuadro {
+  display: flex;
+  flex-direction: column;           /* Apila cabecera, imagen, título y autor */
+  gap: 12px;
+}
+
+.recuadro img {
+  width: 100%;
+  aspect-ratio: 16 / 9;             /* Proporción panorámica idéntica en todas las tarjetas */
+  object-fit: cover;                /* Recorta sin deformar aunque la foto original sea cuadrada */
+}
+
+.titulo-recuadro {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.titulo-recuadro:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* margin-top: auto empuja la línea del autor abajo del todo,
+   alineando horizontalmente el pie de las 4 tarjetas aunque tengan títulos de distinta altura */
+.texto-recuadro {
+  margin: auto 0 0 0;
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+}
+
+
+/* ============================================================================
+   6. ZONA 6: COMMUNITY + TABLA DE RANKING (.community-grupo)
+   ============================================================================ */
+
+.community-grupo {
+  margin-top: 90px;
+  margin-bottom: 90px;
+}
+
+.community {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Título y texto descriptivo rosa centrados */
+.superior-community {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.superior-community h2 {
+  color: var(--negro);
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 2px;
+  margin: 0 0 14px 0;
+}
+
+.superior-community p {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.45;                /* Aire entre líneas para que se lea cómodo */
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rosa);
+  max-width: 600px;                 /* Limita el ancho para que quede en 2 líneas bonitas */
+  margin: 0;
+}
+
+/* Contenedor de los 2 botones de Community */
+.inferior-community {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;                  /* En móvil los botones se apilan sin salirse */
+  gap: 24px;
+}
+
+.inferior-community button {
+  border: 2px solid var(--negro);
+  color: var(--negro);
+  background-color: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 14px 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.inferior-community button:hover {
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+/* Cabecera de columnas del ranking (RANK / TOP SCHOLARS TODAY / IQ EARNED TODAY) */
+.ranking {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 56px;
+  padding: 0 8px 10px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+}
+
+.ranking p {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--negro);
+}
+
+.ranking-izquierda {
+  display: flex;
+  gap: 28px;
+}
+
+/* Cada fila de usuario del ranking */
+.ranking-puestos {
+  min-height: 80px;
+  border-bottom: 1px solid var(--gris-borde);
+  display: flex;
+  justify-content: space-between;   /* Usuario a la izquierda, puntos IQ a la derecha */
+  align-items: center;
+  padding: 10px 8px;
+  transition: background-color 0.15s ease;
+}
+
+.ranking-puestos:hover {
+  background-color: var(--gris-hover);
+}
+
+/* Agrupa el número + foto redonda + nombre/rol */
+.ranking-puesto-nombre {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.numero-ranking {
+  width: 28px;                      /* Ancho fijo para alinear los avatares en columna */
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Foto de perfil circular */
+.avatar-ranking {
+  height: 56px;
+  width: 56px;
+  object-fit: cover;
+  border-radius: 50%;               /* 50% convierte cualquier cuadrado en círculo perfecto */
+  flex-shrink: 0;
+}
+
+.ranking-nombre {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ranking-nombre h3 {
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Rol + insignia SVG (estrella, triángulo o rombo) alineados en fila */
+.ranking-nombre p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--gris-texto);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  margin: 0;
+}
+
+.ranking-nombre p img {
+  width: 11px;
+  height: 11px;
+}
+
+/* Puntuación IQ en rosa a la derecha */
+.ranking-iq p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--rosa);
+}
+
+
+/* ============================================================================
+   7. ZONA 7: FOOTER — PIE DE PÁGINA NEGRO (.footer)
+   ============================================================================ */
+
+.footer {
+  padding-top: 64px;
+  padding-bottom: 32px;
+  background-color: var(--negro);
+  color: var(--blanco);
+}
+
+/* Lema grande de la izquierda */
+.footer-izquierda {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footer-izquierda h2 {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 100;
+  line-height: 1.2;
+  margin-bottom: 2rem;
+  max-width: 480px;
+}
+
+/* Fila de iconos de redes sociales */
+.redes-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* filter: brightness(0) invert(1) convierte iconos SVG negros en BLANCOS sin editar el archivo */
+.footer img {
+  filter: brightness(0) invert(1);
+  height: 20px;
+  width: 20px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.redes-footer a:hover img {
+  opacity: 0.7;
+  transform: translateY(-2px);
+}
+
+.footer a {
+  color: var(--blanco);
+  transition: color 0.15s ease;
+}
+
+.footer a:hover {
+  color: var(--amarillo);           /* Detalle amarillo de Genius al pasar el cursor */
+}
+
+/* Columnas de listas de enlaces del footer */
+.columnas {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer ul {
+  list-style: none;                 /* Quita los puntitos de la lista */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.9rem;
+  font-weight: 100;
+}
+
+/* Copyright y Terms of Use pegados al fondo de cada columna con margin-top: auto */
+.copyright-footer {
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+  margin: auto 0 0 0;
+  padding-top: 28px;
+}
+
+.copyright-footer a {
+  color: var(--gris-texto);
+}
+
+/* Línea divisoria fina horizontal que separa las columnas de la barra A-Z */
+.raya-blanca-footer {
+  border-top: 1px solid #333333;
+  margin: 40px 0 24px;
+}
+
+/* Barra inferior de índice alfabético de artistas (A-Z #) */
+.footer-artistas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+  color: var(--gris-texto);
+}
+
+.etiqueta-artistas {
+  font-weight: 700;
+  color: var(--blanco);
+}
+
+.letras-artistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.letras-artistas a {
+  color: var(--gris-texto);
+  font-weight: 400;
+}
+
+.letras-artistas a:hover {
+  color: var(--amarillo);
+}
+
+
+/* ============================================================================
+   8. ZONA 8: RESPONSIVE (MEDIA QUERIES PARA TABLET Y MÓVIL)
+   ============================================================================ */
+
+/* --- Tablet y pantallas medianas (< 992px, breakpoint lg de Bootstrap) --- */
+@media (max-width: 991.98px) {
+  /* Las 4 tarjetas de la cabecera pasan a 2 columnas (2 arriba y 2 abajo) */
+  .cards2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 20px;
+  }
+
+  .img-coche {
+    height: 300px;
+  }
+
+  /* La ficha lateral del vídeo se ensancha cuando baja debajo de la miniatura */
+  .tarjeta-lateral {
+    flex: 1 1 100%;
+    max-width: 760px;
+  }
+}
+
+/* --- Móvil (< 768px, breakpoint md de Bootstrap) --- */
+@media (max-width: 767.98px) {
+  .nav-amarilla {
+    padding: 0 14px;
+  }
+
+  /* El buscador se hace más compacto en móvil para no empujar el logo */
+  .buscador {
+    width: 150px;
+  }
+
+  /* Las 4 tarjetas de cabecera pasan a 1 columna */
+  .cards2 {
+    grid-template-columns: 1fr;
+  }
+
+  .img-coche {
+    height: 230px;
+  }
+
+  .titulo-principal {
+    font-size: 1.5rem;
+  }
+
+  /* En Charts (móvil), ocultamos las estadísticas largas y ajustamos tamaños
+     para que puesto + portada + canción + artista se lean sin amontonarse */
+  .fila {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .titulo {
+    flex: 1 1 140px;
+    font-size: 1rem;
+  }
+
+  .artista {
+    flex: 1 1 100%;
+    padding-left: 106px;            /* Alinea el artista debajo del título en móvil */
+    margin-top: -12px;
+    font-size: 0.9rem;
+  }
+
+  .estadisticas {
+    display: none;
+  }
+}
