@@ -1,0 +1,606 @@
+/* ==========================================================================
+   1. FUENTES PERSONALIZADAS (@font-face)
+   Cargamos la tipografía SF Pro Text de Apple en dos pesos:
+   - 400 (Regular): textos normales, subtítulos y botones.
+   - 600 (Semibold): títulos grandes (Apple usa 600, no 700, para los titulares).
+   font-display: swap evita que el texto sea invisible mientras descarga la fuente.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Apple";
+  src: url("https://www.apple.com/wss/fonts/SF-Pro-Text/v3/sf-pro-text_regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Apple";
+  src: url("https://www.apple.com/wss/fonts/SF-Pro-Text/v3/sf-pro-text_semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   2. VARIABLES GLOBALES (:root)
+   Centralizar colores, fuentes y medidas aquí permite cambiar toda la web
+   tocando una sola línea (muy valorado en exámenes de DIW).
+   ========================================================================== */
+:root {
+  /* Colores principales de marca (azul oficial de botones y enlaces de Apple) */
+  --color-primary: #0071e3;
+  --color-primary-hover: #0077ed;
+  --color-primary-dark-bg: #2997ff;
+  --color-secondary: #6e6e73;
+  --color-accent: #ffff64;
+
+  /* Fondos y superficies */
+  --bg-body: #ffffff;
+  --bg-surface: #f5f5f7;
+  --bg-dark: #000000;
+
+  /* Textos */
+  --text-main: #1d1d1f;
+  --text-muted: #6e6e73;
+  --text-inverse: #ffffff;
+
+  /* Bordes y radios */
+  --border-color: #d2d2d7;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 980px; /* Radio gigante para botones tipo píldora */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+  /* Tipografía: si falla la fuente externa "Apple", cae a -apple-system (San Francisco en Mac) */
+  --font-sans: "Apple", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Transiciones y separación blanca entre secciones (marca visual de Apple) */
+  --transition-fast: 0.2s ease;
+  --section-gap: 12px;
+}
+
+/* ==========================================================================
+   3. RESET / ESTILOS BASE
+   Reglas generales que afectan a toda la página antes de estilos concretos.
+   ========================================================================== */
+
+/* border-box hace que el padding y el border NO sumen tamaño extra al width/height */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Hace que al pulsar los enlaces del menú (#iphone, #ipad...) baje suavemente */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Sticky footer layout: body en flex-column + main con flex: 1 empuja el footer abajo */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased; /* Suaviza el renderizado de letras en pantallas Retina */
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /* Quita el pequeño espacio fantasma debajo de las imágenes inline */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* ==========================================================================
+   4. HEADER / BARRA DE NAVEGACIÓN FIJA (.nav-gris) Y BANNER (.debajo-nav)
+   ========================================================================== */
+
+/* Al estar en <header> (hijo directo de <body>), sticky se queda pegado al hacer scroll */
+.nav-gris {
+  position: sticky;
+  top: 0;
+  z-index: 1000; /* Siempre por encima de fotos, tarjetas y carrusel */
+  background-color: rgba(251, 251, 253, 0.82); /* Blanco translúcido estilo Apple */
+  backdrop-filter: saturate(180%) blur(20px); /* Efecto cristal esmerilado al pasar texto detrás */
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Centra horizontal y verticalmente todos los ítems de la barra */
+.enlaces {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 34px;
+  height: 44px; /* Altura oficial de la navbar de Apple */
+  padding: 0 22px;
+}
+
+.enlaces a {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: rgba(0, 0, 0, 0.82);
+}
+
+.enlaces a:hover {
+  color: #000000;
+  opacity: 0.65;
+}
+
+/* Franja blanca de financiación debajo de la barra de navegación */
+.debajo-nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 13px 16px;
+  font-size: 14px;
+  text-align: center;
+  background-color: var(--bg-body);
+}
+
+/* Quitamos el margin-bottom que Bootstrap mete por defecto a todos los <p> */
+.debajo-nav p {
+  margin: 0;
+}
+
+.boton-comprar {
+  color: var(--color-primary);
+}
+
+.boton-comprar:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   5. BOTONES REUTILIZABLES (.mas-info y .comprar)
+   Definimos los estilos comunes de los dos tipos de botón de Apple una sola vez
+   y luego los reutilizamos en iPhone, iPad y todas las tarjetas.
+   ========================================================================== */
+
+.mas-info,
+.comprar {
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 11px 21px;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+/* Botón primario relleno azul */
+.mas-info {
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+.mas-info:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+/* Botón secundario transparente con borde y texto azul (se rellena al pasar el ratón) */
+.comprar {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.comprar:hover {
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+/* Contenedor flex reutilizable para poner dos botones en fila con separación */
+.botones-iphone,
+.botones {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ==========================================================================
+   6. TIPOGRAFÍA COMÚN DE LOS BLOQUES HERO (iPhone, Regalos, iPad)
+   Agrupar selectores evita repetir código y mantiene coherencia visual.
+   ========================================================================== */
+
+.iphone h1,
+.regalos h1,
+.ipad h1 {
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.005em;
+  margin-bottom: 8px;
+}
+
+/* Importante: ponemos font-weight: 400 en h3 para anular el 500 que Bootstrap pone a los títulos */
+.contenedor-iphone p,
+.regalos h3,
+.texto-ipad h3 {
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.004em;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   7. SECCIÓN HERO 1: iPHONE (.iphone)
+   - background-position: center bottom + background-size: cover mantiene los iPhone
+     a su tamaño real recortando los bordes grises de la imagen (3008x580).
+   - scroll-margin-top: 44px evita que la navbar sticky tape el inicio al pulsar #iphone.
+   ========================================================================== */
+
+.iphone {
+  background-color: var(--bg-surface);
+  background-image: url("img/iphone18.jpg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  min-height: 660px;
+  padding-top: 55px;
+  margin-bottom: var(--section-gap);
+  scroll-margin-top: 44px;
+}
+
+.contenedor-iphone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==========================================================================
+   8. SECCIÓN HERO 2: HOLIDAYS / REGALOS (.holidays / .regalos)
+   - El recuadro verde ocupa exactamente la mitad inferior de heroHolidays.jpg.
+   - justify-content: flex-end empuja el bloque de texto abajo, y padding-bottom
+     lo centra verticalmente dentro del recuadro verde (nunca usar padding-top en %,
+     porque en CSS los % de padding se calculan sobre el ANCHO, no sobre el alto).
+   ========================================================================== */
+
+.holidays {
+  margin-bottom: var(--section-gap);
+  scroll-margin-top: 44px;
+}
+
+.regalos {
+  background-color: #174038; /* Color de respaldo idéntico al recuadro verde */
+  background-image: url("img/heroHolidays.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 24px 62px;
+  text-align: center;
+  color: var(--text-inverse);
+}
+
+.regalos button {
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+  padding: 11px 22px;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.022em;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.regalos button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* ==========================================================================
+   9. SECCIÓN HERO 3: iPAD (.ipad)
+   - En heroipad.jpg los iPad están anclados al centro (50%) hacia la izquierda.
+   - Por eso usamos padding-left: calc(50% + 40px): así el texto SIEMPRE empieza
+     40px a la derecha del centro, pegado a los iPad en cualquier ancho de pantalla.
+   ========================================================================== */
+
+.ipad {
+  background-color: var(--bg-surface);
+  background-image: url("img/heroipad.jpg");
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  min-height: 640px;
+  display: flex;
+  align-items: center; /* Centra el bloque verticalmente */
+  padding-left: calc(50% + 40px);
+  padding-right: 24px;
+  margin-bottom: var(--section-gap);
+  scroll-margin-top: 44px;
+}
+
+.texto-ipad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center; /* Centra también las líneas múltiples del h3 */
+  max-width: 440px;
+}
+
+.texto-ipad h3 {
+  font-size: 24px;
+}
+
+/* ==========================================================================
+   10. GRID DE 6 TARJETAS PROMOCIONALES (.cards / .tarjetas)
+   - En vez de repetir 10 propiedades en cada tarjeta, usamos .tarjetas > div
+     para dar la estructura, altura, centrado y separación blanca a las 6 a la vez.
+   - border: 6px solid #fff simula un gap de 12px entre columnas sin romper
+     el width: 50% de col-6 de Bootstrap.
+   ========================================================================== */
+
+.cards {
+  padding: 0 6px; /* 6px aquí + 6px de borde de cada tarjeta = 12px en los bordes exteriores */
+  margin-bottom: var(--section-gap);
+}
+
+.tarjetas {
+  margin: 0; /* Anula el margen negativo por defecto de .row de Bootstrap */
+}
+
+/* Regla común para las 6 tarjetas */
+.tarjetas > div {
+  min-height: 580px; /* Altura estándar de las tarjetas promo de Apple */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px 0;
+  background-color: var(--bg-surface);
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: cover;
+  border: 6px solid var(--bg-body); /* Separación blanca limpia entre tarjetas */
+  scroll-margin-top: 44px;
+}
+
+/* Tipografía de tarjetas (algo más compacta que los h1 de portada para encajar en 2 columnas) */
+.tarjetas h2 {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  margin-bottom: 6px;
+}
+
+.tarjetas p {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  max-width: 430px; /* Evita líneas demasiado largas */
+  margin-bottom: 18px;
+}
+
+/* Botones ligeramente más compactos dentro de las tarjetas, igual que en Apple */
+.tarjetas .mas-info,
+.tarjetas .comprar {
+  padding: 8px 17px;
+  font-size: 14px;
+}
+
+/* Fondo específico de cada tarjeta (ya no hace falta repetir min-height ni flex) */
+.airpods {
+  background-image: url("img/airpods.jpg");
+}
+
+/* Tarjeta oscura: usamos .tarjetas .applewatch para tener más especificidad que .tarjetas > div */
+.tarjetas .applewatch {
+  background-color: var(--bg-dark);
+  background-image: url("img/appleWatch.jpg");
+  background-size: auto 430px; /* Deja zona negra limpia arriba para título y botones */
+  color: #f5f5f7;
+}
+
+/* Contraste del botón "Comprar" sobre fondo negro (azul brillante en vez de oscuro) */
+.tarjetas .applewatch .comprar {
+  color: var(--color-primary-dark-bg);
+  border-color: var(--color-primary-dark-bg);
+}
+
+.tarjetas .applewatch .comprar:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+.macbookneo {
+  background-image: url("img/macbookNeo.jpg");
+}
+
+.ipadair {
+  background-image: url("img/ipadAir.jpg");
+}
+
+.ipadmini {
+  background-image: url("img/ipadmini.jpg");
+}
+
+.tradein {
+  background-image: url("img/tradein.jpg");
+}
+
+/* ==========================================================================
+   11. CARRUSEL BOOTSTRAP (.carrusel)
+   - Fijamos altura + object-fit: cover para que todas las fotos midan lo mismo.
+   - Añadimos fondo oscuro semitransparente a flechas, indicadores y captions
+     para que se lean bien tanto sobre diapositivas claras como oscuras.
+   ========================================================================== */
+
+.carrusel {
+  max-width: 1260px;
+  margin: 12px auto 32px;
+  padding: 0 12px;
+  scroll-margin-top: 56px;
+}
+
+.carrusel .carousel-inner {
+  border-radius: var(--radius-lg);
+  overflow: hidden; /* Recorta las esquinas de las imágenes según el border-radius */
+  box-shadow: var(--shadow-md);
+}
+
+.carrusel .carousel-item img {
+  height: 520px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Etiqueta inferior sobre cada diapositiva con efecto cristal oscuro para asegurar legibilidad */
+.carrusel .carousel-caption {
+  background: rgba(29, 29, 31, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--radius-md);
+  padding: 12px 24px;
+  bottom: 44px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85%;
+}
+
+.carrusel .carousel-caption h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.carrusel .carousel-caption p {
+  font-size: 15px;
+  margin-bottom: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Círculo oscuro tras las flechas para que nunca desaparezcan sobre fondos claros */
+.carrusel .carousel-control-prev-icon,
+.carrusel .carousel-control-next-icon {
+  background-color: rgba(29, 29, 31, 0.65);
+  border-radius: 50%;
+  background-size: 55%;
+  width: 44px;
+  height: 44px;
+}
+
+/* Indicadores oscuros/visibles sobre cualquier diapositiva */
+.carrusel .carousel-indicators [data-bs-target] {
+  background-color: #1d1d1f;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================================================
+   12. FOOTER LEGAL ESTILO APPLE
+   - Fondo gris claro a todo lo ancho (#f5f5f7) y texto contenido dentro de .container.
+   ========================================================================== */
+
+footer {
+  background-color: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 32px 0 28px;
+}
+
+footer p,
+footer li {
+  margin-bottom: 10px;
+}
+
+footer ol {
+  padding-left: 18px;
+  margin-bottom: 12px;
+}
+
+/* Fila superior de modelos de iPad separada con línea fina */
+.lista-ipads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  font-size: 13px;
+  color: var(--text-main);
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lista-ipads .ipads {
+  margin-bottom: 0;
+}
+
+/* Franja final de copyright y enlaces legales alineada con Flexbox */
+.footer-legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-legal p {
+  margin: 0;
+}
+
+.footer-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-enlaces a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}

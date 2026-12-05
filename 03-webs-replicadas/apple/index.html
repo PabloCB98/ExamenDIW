@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Configuración básica obligatoria: codificación UTF-8 y viewport para que se escale bien -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple (España) - Plantilla DIW</title>
+
+    <!-- 1º Bootstrap 5.3.3 CSS (CDN): se carga ANTES que style.css para poder sobreescribir sus estilos -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local (descomentar si en el examen no hay internet) -->
+    <!-- <link rel="stylesheet" href="css/bootstrap.min.css"> -->
+
+    <!-- Bootstrap Icons (opcional, útil si necesitas iconos rápidos sin descargar SVG) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- 2º Hoja de estilos propia: SIEMPRE después de Bootstrap para que tus reglas tengan prioridad -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========================================================================
+         HEADER / BARRA DE NAVEGACIÓN FIJA (STICKY)
+         Nota para el examen: ponemos SOLO la barra de navegación dentro de <header>
+         para que position: sticky la mantenga fija durante TODA la página al hacer scroll.
+         ======================================================================== -->
+    <header class="nav-gris">
+      <nav aria-label="Navegación principal">
+        <!-- Contenedor flex centrado con el logo, los enlaces y los iconos -->
+        <div class="enlaces">
+          <a href="#iphone" aria-label="Inicio Apple">
+            <img src="img/logo-apple.svg" alt="Apple" class="logo-apple" />
+          </a>
+          <a href="#tienda">Tienda</a>
+          <a href="#mac">Mac</a>
+          <a href="#ipad">iPad</a>
+          <a href="#iphone">iPhone</a>
+          <a href="#airpods">AirPods</a>
+          <a href="#casa">Casa</a>
+          <a href="#entretenimiento">Entretenimiento</a>
+          <a href="#accesorios">Accesorios</a>
+          <a href="#soporte">Soporte</a>
+          <a href="#buscar" aria-label="Buscar">
+            <img src="img/lupa.svg" alt="Buscar" />
+          </a>
+          <a href="#bolsa" aria-label="Bolsa de compra">
+            <img src="img/carrito.svg" alt="Carrito" />
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ========================================================================
+         MAIN: CONTENIDO PRINCIPAL DE LA PÁGINA
+         Cada gran bloque visual va en su propia etiqueta semántica <section>.
+         ======================================================================== -->
+    <main>
+      <!-- FRANJA INFORMATIVA BAJO LA NAVBAR (se queda arriba y no tapa la pantalla al hacer scroll) -->
+      <div class="debajo-nav">
+        <p>Paga tus nuevos productos Apple a tu ritmo con la financiación flexible.*</p>
+        <a href="#comprar" class="boton-comprar">Comprar &rsaquo;</a>
+      </div>
+
+      <!-- ======================================================================
+           SECCIÓN HERO 1: iPHONE
+           - La imagen panorámica (3008x580) va como background-image en CSS (.iphone)
+             para que se recorte por los lados en vez de encogerse.
+           - Usamos <div> en vez de <a> envolviendo a los <button> porque en HTML5
+             es inválido meter un elemento interactivo (<button>) dentro de otro (<a>).
+           ====================================================================== -->
+      <section class="iphone" id="iphone">
+        <div class="contenedor-iphone container">
+          <h1>iPhone</h1>
+          <p>Descubre la gama de iPhone más potente hasta la fecha.</p>
+          <div class="botones-iphone">
+            <button type="button" class="mas-info">Más información</button>
+            <button type="button" class="comprar">Comprar un iPhone</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECCIÓN HERO 2: HOLIDAYS / REGALOS
+           - El fondo tiene el recuadro verde en la mitad inferior.
+           - En CSS (.regalos) usamos justify-content: flex-end + padding-bottom
+             para apoyar el texto y el botón dentro de ese recuadro verde.
+           ====================================================================== -->
+      <section class="holidays" id="tienda">
+        <div class="enlace-holidays">
+          <div class="regalos">
+            <h1>Regalos que ilusionan.</h1>
+            <h3>Encuentra lo que les va a encantar.</h3>
+            <button type="button">Ver regalos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECCIÓN HERO 3: iPAD
+           - En heroipad.jpg los iPad están en el centro-izquierda, así que en CSS (.ipad)
+             anclamos .texto-ipad al centro + 40px (padding-left: calc(50% + 40px))
+             para que quede siempre a la derecha de los iPad sin descuadrarse.
+           ====================================================================== -->
+      <section class="ipad" id="ipad">
+        <div class="enlace-ipad">
+          <div class="texto-ipad">
+            <h1>iPad.</h1>
+            <h3>Ahora con el chip A16 ultrarrápido y el doble de capacidad mínima.</h3>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECCIÓN DE TARJETAS PROMOCIONALES (GRID 2 COLUMNAS CON BOOTSTRAP)
+           - container-fluid: ocupa el 100% del ancho de pantalla.
+           - row + col-6: reparte las tarjetas en 2 columnas iguales (50% cada una).
+           - Todas las tarjetas comparten la misma estructura: título (h2), subtítulo (p)
+             y contenedor .botones, para dar estilo a las 6 de golpe desde CSS (.tarjetas > div).
+           ====================================================================== -->
+      <section class="cards container-fluid">
+        <div class="tarjetas row">
+          <!-- Tarjeta 1: AirPods Pro 3 -->
+          <div class="airpods col-6" id="airpods">
+            <h2>AirPods Pro 3</h2>
+            <p>Los auriculares in-ear con la mejor cancelación activa de ruido del mundo.</p>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Apple Watch (fondo oscuro -> texto blanco y botón claro en CSS) -->
+          <div class="applewatch col-6">
+            <h2>WATCH SERIES 12</h2>
+            <p>La medición de frecuencia cardiaca más precisa en un wearable.<sup>1</sup></p>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: MacBook Neo -->
+          <div class="macbookneo col-6" id="mac">
+            <h2>MacBook Neo</h2>
+            <p>Un Mac impresionante. Un precio sorprendente.</p>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: iPad Air -->
+          <div class="ipadair col-6">
+            <h2>iPad Air</h2>
+            <p>Ahora superpotenciado con el chip M4.</p>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 5: iPad mini -->
+          <div class="ipadmini col-6">
+            <h2>iPad mini</h2>
+            <p>Menudo gigante.</p>
+            <div class="botones">
+              <button type="button" class="mas-info">Más información</button>
+              <button type="button" class="comprar">Comprar</button>
+            </div>
+          </div>
+
+          <!-- Tarjeta 6: Trade In -->
+          <div class="tradein col-6" id="comprar">
+            <h2>Trade In</h2>
+            <p>Llévate entre 155 y 1.050 € de descuento al entregar un iPhone 13 o posterior.<sup>2</sup></p>
+            <div class="botones">
+              <button type="button" class="mas-info">Ver estimación</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SECCIÓN CARRUSEL (COMPONENTE DE BOOTSTRAP 5)
+           - data-bs-ride="carousel": activa el paso automático de diapositivas (usa el JS de abajo).
+           - El id="carouselExampleIndicators" debe coincidir con todos los data-bs-target.
+           - Cada slide lleva un .carousel-caption para que destaque el producto mostrado.
+           ====================================================================== -->
+      <section class="carrusel" id="entretenimiento">
+        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+          <!-- Puntitos indicadores inferiores -->
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#carouselExampleIndicators"
+              data-bs-slide-to="0"
+              class="active"
+              aria-current="true"
+              aria-label="Diapositiva 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+          </div>
+
+          <!-- Diapositivas (la primera SIEMPRE debe llevar la clase active) -->
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="img/ipadAir.jpg" class="d-block w-100" alt="iPad Air con chip M4" />
+              <div class="carousel-caption">
+                <h3>iPad Air</h3>
+                <p>Potencia M4 en un diseño ultraligero.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/ipadmini.jpg" class="d-block w-100" alt="iPad mini" />
+              <div class="carousel-caption">
+                <h3>iPad mini</h3>
+                <p>Toda la potencia de Apple en la palma de tu mano.</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="img/appleWatch.jpg" class="d-block w-100" alt="Apple Watch Series 12" />
+              <div class="carousel-caption">
+                <h3>Apple Watch Series 12</h3>
+                <p>Salud, deporte y precisión en tu muñeca.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flechas anterior / siguiente -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         FOOTER: NOTAS LEGALES Y PIE DE PÁGINA ESTILO APPLE
+         Truco clave: el fondo gris (#f5f5f7) va en <footer> (100% de ancho)
+         y el .container va DENTRO para limitar y centrar el ancho del texto.
+         ======================================================================== -->
+    <footer class="border-top mt-auto" id="soporte">
+      <div class="container">
+        <!-- Fila superior de modelos destacados -->
+        <div class="lista-ipads">
+          <p class="ipads">iPad Air 11” (M4) (Wi-Fi)</p>
+          <p class="ipads">iPad (A16) (Wi-Fi)</p>
+          <p class="ipads">iPad mini (A20 Pro) (Wi-Fi)</p>
+        </div>
+
+        <!-- Textos legales y notas al pie -->
+        <p><b>* Financiación flexible</b></p>
+        <p>
+          Condiciones de la financiación flexible: La financiación para particulares de la tienda online de Apple es un servicio organizado y gestionado por
+          Apple Distribution International Limited, Hollyhill Industrial Estate, Cork, Irlanda, que actúa como intermediario de crédito (no exclusivamente) y no
+          como entidad crediticia. Apple ofrece financiación por parte de un número limitado de proveedores, entre ellos Banco Cetelem, S.A.U. Paseo de los
+          Melancólicos, 14A, 28005-MADRID (que opera bajo el nombre Cetelem). Oferta sujeta a solicitud, estado y requisitos. Consulta las condiciones.
+        </p>
+        <p>
+          Si se aprueba tu solicitud, se te puede ofrecer un préstamo con pago a plazos o una línea de crédito en función de los productos que hayas
+          seleccionado. La línea de crédito es flexible, de modo que, una vez abierta, se puede reutilizar para hacer más compras a Apple y elegir la duración
+          de las cuotas en función de la disponibilidad y la solicitud. Más información en https://www.apple.com/es/shop/browse/financing/terms.
+        </p>
+        <p>
+          Los productos y las ofertas de financiación disponibles en la tienda pueden variar. Las ofertas disponibles con financiación flexible están sujetas a
+          cambios. Las ofertas que se muestran actualmente solo están disponibles para clientes que realizan una compra válida en el Apple Store para
+          particulares.
+        </p>
+        <p>Se aplica un límite mínimo de transacción de 150 € y un límite máximo de 4.000 €.</p>
+
+        <p><b>Renovación de tu dispositivo con la financiación flexible</b></p>
+        <p>
+          Tu valor de renovación se puede aplicar a la compra de un nuevo dispositivo válido o a la liquidación del plan que tengas asociado. El valor real
+          reconocido se basa en la recepción de un dispositivo válido que coincida con la descripción proporcionada durante la estimación. Si no envías tu
+          dispositivo de renovación en un plazo de 14 días o decides aceptar una estimación modificada del valor de renovación, Cetelem añadirá un saldo extra
+          a tu línea de crédito de la financiación flexible u otro préstamo con pago a plazos (dependiendo de tu plan de financiación flexible actual) que
+          ajustará las cuotas mensuales teniendo en cuenta el coste íntegro sin el valor de renovación o bien el valor de renovación modificado.
+        </p>
+        <p>
+          Si prefieres utilizar el valor de renovación para liquidar tu plan de financiación, se aplicará a tu plan actual de cuotas mensuales, y cualquier
+          cantidad sobrante se descontará de tu nuevo dispositivo. Si el valor de renovación estimado o un valor de renovación revisado es inferior a tu saldo
+          restante, tendrás que pagar las cuotas mensuales que queden del plan de financiación actual.
+        </p>
+
+        <!-- Notas numeradas con <ol> (corresponden a los <sup>1</sup> y <sup>2</sup> de las tarjetas) -->
+        <ol>
+          <li>
+            Según un estudio sobre la precisión de los datos de frecuencia cardiaca realizado por Apple en julio y agosto de 2026 con los wearables más
+            vendidos a fecha de junio de 2026. Más información en apple.com/HRAccuracy.
+          </li>
+          <li>
+            Los valores de renovación dependen del estado, el año y la configuración de tu dispositivo de renovación válido y el país/región en el que se
+            vendió originalmente. Para poder cambiar tu dispositivo por un descuento o una Apple Gift Card, tienes que ser mayor de edad. No todos los
+            dispositivos pueden acogerse a esta oferta. La entrega de ordenadores de mesa solo puede tramitarse por internet en estos momentos. Para obtener
+            más información sobre los dispositivos válidos y su reciclaje, consulta a nuestro socio. Puede haber restricciones y limitaciones. El pago
+            dependerá de que el estado del dispositivo coincida con el indicado durante la tasación. Apple se reserva el derecho a rechazar o limitar la
+            cantidad de dispositivos según su criterio. El valor de tu dispositivo se descontará del precio del producto Apple nuevo. Esta oferta puede no
+            estar disponible en todas las tiendas. Algunas tiendas pueden exigir más requisitos.
+          </li>
+        </ol>
+
+        <p>La app Constantes Vitales no está pensada para uso médico y solo debe utilizarse para cuidar el bienestar general.</p>
+        <p>Apple TV requiere suscripción.</p>
+        <p>Las prestaciones están sujetas a cambios. Algunas prestaciones, aplicaciones y servicios no están disponibles en todas las regiones o idiomas.</p>
+
+        <!-- Barra final de copyright y enlaces legales -->
+        <div class="footer-legal">
+          <p>Copyright &copy; 2026 Apple Inc. Todos los derechos reservados.</p>
+          <div class="footer-enlaces">
+            <a href="#privacidad">Política de privacidad</a>
+            <a href="#cookies">Uso de cookies</a>
+            <a href="#condiciones">Condiciones de uso</a>
+            <a href="#mapa">Mapa del sitio</a>
+          </div>
+          <p>España</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 Bundle JS (necesario para que funcione el carrusel y componentes interactivos) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local (descomentar si falla el CDN en el examen) -->
+    <!-- <script src="js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>
