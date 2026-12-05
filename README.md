@@ -4,6 +4,37 @@ Guía rápida y estructura base para el examen de Diseño de Interfaces Web (DIW
 
 ---
 
+## 🚀 Para comenzar (descargar el material en el examen en Windows)
+
+El día del examen en un ordenador con **Windows**, tienes dos formas rápidas de bajar todo este material desde GitHub (si el repositorio es público **ni siquiera necesitas iniciar sesión**):
+
+### Opción A — Descargar ZIP desde el navegador *(recomendada, no necesita Git)*
+
+1. Abre el repositorio en el navegador: https://github.com/PabloCB98/ExamenDIW
+2. Pulsa el botón verde **`<> Code`** (arriba a la derecha de los archivos) y haz clic en **`Download ZIP`**.
+3. Abre el Explorador de Windows (**`Win + E`**) → entra en **Descargas**.
+4. Haz clic derecho sobre `ExamenDIW-main.zip` → **`Extraer todo...`** → **`Extraer`**.
+   > ⚠️ **Importante:** descomprime siempre el `.zip` antes de trabajar. Si abres archivos desde dentro del `.zip` sin extraerlo, las rutas de `img/` y `style.css` fallarán.
+5. Entra en la carpeta extraída, **copia `01-plantilla-base`** al **Escritorio** y renómbrala con el nombre de tu entrega (por ejemplo `examen-diw`).
+6. Abre **VS Code** → **`Archivo` → `Abrir carpeta...`** (`Ctrl + K` y luego `Ctrl + O`) y selecciona la carpeta de tu examen.
+
+### Opción B — Clonar con `git clone` *(si Windows tiene Git instalado)*
+
+1. Abre el Explorador en el **Escritorio**, haz clic en la barra de dirección de arriba, escribe **`cmd`** y pulsa **`Enter`** (así abres la terminal ya colocada en el Escritorio sin pelearte con rutas de OneDrive).
+2. Ejecuta:
+   ```cmd
+   git clone https://github.com/PabloCB98/ExamenDIW.git
+   ```
+3. Duplica `01-plantilla-base` para tu entrega y ábrela en VS Code (puedes abrir la carpeta desde la misma terminal con `code ExamenDIW`).
+
+### Primeros pasos en VS Code (2 minutos)
+
+- **Arrancar vista previa:** clic derecho en `index.html` → **`Open with Live Server`** (o botón **Go Live** abajo a la derecha). Si no está instalado, haz doble clic en `index.html` desde el Explorador y recarga el navegador con **`Ctrl + Shift + R`**.
+- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code (o consulta `02-fragmentos/` y `03-webs-replicadas/apple/` y `genius/`) mientras trabajas en tu copia limpia del examen.
+- **Si no funciona internet / CDN de Bootstrap:** descomenta en `index.html` las líneas locales `css/bootstrap.min.css` y `js/bootstrap.bundle.min.js`.
+
+---
+
 ## ⏱️ Tiempos por fase (referencia orientativa)
 
 | Fase                            |  Tiempo aprox.  | Objetivo clave                                                                                                                                   |
@@ -116,7 +147,7 @@ Guía rápida y estructura base para el examen de Diseño de Interfaces Web (DIW
 │   └── chuleta-css.css       # Flex/Grid, overlays, object-fit, hovers, line-clamp, glassmorphism
 ├── 03-webs-replicadas/       # Proyectos completos de práctica
 │   ├── genius/               # Réplica completa y comentada (index.html, style.css, img/)
-│   ├── apple/
+│   ├── apple/                # Réplica completa y comentada (index.html, style.css, img/)
 │   └── booking/
 ├── 04-apuntes/               # PDFs de clase (Bootstrap, CSS, Flexbox/Grid)
 └── README.md                 # Esta guía rápida
