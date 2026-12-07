@@ -1,0 +1,1278 @@
+/* ============================================================================
+   ÍNDICE DE ZONAS DEL CSS - BOOKING.COM (coincide exacto con index.html)
+   ----------------------------------------------------------------------------
+    0. VARIABLES (:root), TIPOGRAFÍA Y RESET BASE
+    1. ZONA 1  -> HEADER: Barra superior (.nav-superior), Hero (.nav-inferior),
+                  Buscador flotante amarillo (.buscador) y Checkbox (.click)
+    2. ZONA 2  -> OFERTAS: Tarjetas horizontales (.ofertas / .tarjeta)
+    3. ZONA 3  -> DESTINOS DE MODA: Grid 2 + 3 con foto de fondo (.conjunto-destinos)
+    4. ZONA 4/5 -> CARRUSEL HORIZONTAL SIN JS (.carrusel / .card-carrusel)
+    5. ZONA 6  -> CARRUSEL COMPACTO (.carrusel-descubre / .card-carrusel-descubre)
+    6. ZONA 7  -> PLANIFICA FÁCIL Y RÁPIDO: Chips / pestañas (.filtros-viaje)
+    7. ZONA 8  -> CASAS QUE ENCANTAN: Tarjetas completas (corazón, Genius, nota, precio)
+    8. ZONA 9  -> ¿POR QUÉ BOOKING.COM?: 4 tarjetas con icono (.card-ventaja)
+    9. ZONA 10 -> BANNERS: Banner Genius (.banner-genius) + Banner círculo (.banner-casas)
+   10. ZONA 11 -> POPULAR ENTRE VIAJEROS: Grid de enlaces SEO (.enlaces-populares)
+   11. ZONA 12 -> FOOTER COMPLETO ESTILO BOOKING (.footer-booking)
+   12. RESPONSIVE (@media queries para móvil y tablet)
+   ============================================================================ */
+
+/* ============================================================================
+   0. VARIABLES GLOBALES (:root), TIPOGRAFÍA Y RESET BASE
+   Nota examen: Booking usa tipografía sans-serif del sistema (BlinkMacSystemFont /
+   Segoe UI / Roboto). Si en el examen te dan un archivo .woff2 en fonts/, puedes
+   cargarlo con @font-face (evita siempre rutas chrome-extension:// que no funcionan
+   en otros ordenadores).
+   ============================================================================ */
+:root {
+  /* Colores principales de marca Booking.com */
+  --color-azul: #003b95;           /* Azul oscuro del header, notas y botones */
+  --color-azul-btn: #006ce4;       /* Azul vibrante de botones CTA principales */
+  --color-primary-hover: #004cb8;  /* Hover más oscuro para botones azules */
+  --color-secondary: #595959;      /* Gris secundario para subtítulos */
+  --color-accent: #ffb700;         /* Amarillo icónico del buscador flotante */
+  --color-verde-oferta: #008234;   /* Verde etiqueta de oferta/ahorro */
+
+  /* Fondos y superficies */
+  --bg-body: #ffffff;
+  --bg-surface: #f5f5f5;
+  --bg-dark: #121212;
+
+  /* Textos */
+  --text-main: #1a1a1a;
+  --text-muted: #595959;
+  --text-inverse: #ffffff;
+
+  /* Bordes, radios y sombras */
+  --border-color: #e7e7e7;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.14);
+
+  /* Tipografía limpia y compatible en Windows y Mac */
+  --font-sans: "BlinkMacSystemFont", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+}
+
+/* border-box evita que padding y border aumenten el tamaño real de las cajas */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Layout sticky footer: body en flex-column + footer con mt-auto lo pega al fondo */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block; /* Elimina el hueco fantasma bajo imágenes inline */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* Ancho máximo unificado estilo Booking.com para alinear TODAS las secciones */
+.container {
+  max-width: 1108px;
+}
+
+/* ============================================================================
+   1. ZONA 1: HEADER (BARRA SUPERIOR + HERO AZUL + BUSCADOR FLOTANTE)
+   ============================================================================ */
+
+header a {
+  font-size: 14px;
+}
+
+/* 1A. Barra superior azul: min-height (nunca height fijo) para evitar desbordes en móvil */
+.nav-superior {
+  background-color: var(--color-azul);
+  min-height: 124px;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-inverse);
+  padding: 16px 0 12px;
+  gap: 20px;
+}
+
+.barra-logo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo-booking {
+  height: 24px;
+  width: auto;
+}
+
+/* Botones de la esquina superior derecha (EUR, bandera, ayuda, perfil) */
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.perfil a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.perfil a:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.bandera-circular {
+  height: 22px;
+  width: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Botón "Perfil" destacado en blanco (como los CTA de cuenta en Booking) */
+.perfil a.btn-perfil {
+  background-color: var(--text-inverse);
+  color: var(--color-azul-btn);
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-weight: 700;
+}
+
+.perfil a.btn-perfil:hover {
+  background-color: #eef5ff;
+  color: var(--color-azul);
+}
+
+/* Fila de categorías (Alojamiento, Vuelos...): scroll horizontal limpio en pantallas pequeñas */
+.seleccion {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  overflow-x: auto;
+  scrollbar-width: none; /* Oculta scrollbar en Firefox */
+}
+
+.seleccion::-webkit-scrollbar {
+  display: none; /* Oculta scrollbar en Chrome/Safari */
+}
+
+/* Truco examen: borde transparente en reposo para que los botones NO salten al hacer :hover */
+.seleccion a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 50px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  white-space: nowrap; /* Impide que "Alquiler de coches" se parta en 2 líneas */
+  flex-shrink: 0;      /* Evita que flexbox aplaste las píldoras */
+}
+
+.seleccion a:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Convierte los iconos SVG negros a blanco puro sin editar los archivos */
+.seleccion a img {
+  height: 20px;
+  width: 20px;
+  filter: brightness(0) invert(1);
+}
+
+/* Pestaña activa (.alojamiento): se escribe .seleccion a.alojamiento para ganar
+   en especificidad a .seleccion a (ver apuntes #5 Especificidad) */
+.seleccion a.alojamiento {
+  border-color: var(--text-inverse);
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* 1B. Hero azul inferior */
+.nav-inferior {
+  background-color: var(--color-azul);
+  min-height: 230px;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-inverse);
+  justify-content: center;
+  padding: 28px 0 64px; /* Padding extra abajo para que el buscador amarillo no tape el subtítulo */
+}
+
+.nav-inferior h1 {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.nav-inferior p {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 0;
+  opacity: 0.95;
+}
+
+/* 1C. Buscador flotante con marco amarillo montado a caballo con margin-top negativo */
+.buscador {
+  background-color: var(--color-accent);
+  padding: 4px;
+  border-radius: 8px;
+  display: flex;
+  gap: 4px;
+  margin-top: -32px; /* Sube la caja encima del corte entre el azul y el blanco */
+  box-shadow: var(--shadow-sm);
+}
+
+.buscador > a {
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  border-radius: 5px;
+  flex: 1;
+  min-width: 0; /* Obligatorio en flexbox para que text-overflow: ellipsis funcione */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+}
+
+.buscador > a:hover {
+  border-color: var(--color-azul-btn);
+}
+
+.buscador img {
+  height: 22px;
+  width: 22px;
+  flex-shrink: 0;
+  opacity: 0.72;
+}
+
+.buscador h5 {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.buscador p {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* Quitamos el margin-bottom que Bootstrap pone a h5 y p para centrar bien el texto */
+.buscador h5,
+.buscador p {
+  margin: 0;
+  line-height: 1.25;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nombre-interior {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Botón azul principal "Buscar" */
+.buscador > .buscar {
+  border: none;
+  border-radius: 5px;
+  background-color: var(--color-azul-btn);
+  color: var(--text-inverse);
+  font-weight: 700;
+  font-size: 18px;
+  padding: 10px 28px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast);
+}
+
+.buscador > button.buscar:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Casillas inferiores ("Viajo por trabajo" / "Busco vuelos") */
+.opciones-buscador {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 14px;
+}
+
+.click {
+  display: inline-flex;
+  font-size: 14px;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.click input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-azul-btn); /* Colorea el tick al marcarlo */
+  cursor: pointer;
+}
+
+/* ============================================================================
+   2. ZONA 2: OFERTAS (TARJETAS HORIZONTALES CON FOTO A LA DERECHA)
+   ============================================================================ */
+
+main {
+  margin-top: 32px;
+  flex: 1;
+}
+
+/* Cabecera común para secciones principales */
+.ofertas h2,
+.buscar h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.ofertas p,
+.subtitulo-seccion {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+.enlace-azul {
+  color: var(--color-azul-btn);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.enlace-azul:hover {
+  text-decoration: underline;
+  color: var(--color-primary-hover);
+}
+
+/* Tarjeta horizontal: texto a la izquierda y foto cuadrada fija a la derecha */
+.tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-body);
+  padding: 18px;
+  gap: 16px;
+  min-height: 186px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow var(--transition-fast);
+}
+
+.tarjeta:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+/* flex-shrink: 0 + object-fit: cover evitan que la foto se aplaste o deforme */
+.tarjeta img {
+  height: 112px;
+  width: 112px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.oferta-texto {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.oferta-texto p {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.oferta-texto h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.oferta-texto h5 {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+/* width: fit-content evita que el botón se estire al 100% dentro de flex-column;
+   margin-top: auto lo empuja siempre al borde inferior */
+.tarjeta button {
+  border: none;
+  background-color: var(--color-azul-btn);
+  color: var(--text-inverse);
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  width: fit-content;
+  margin-top: auto;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.tarjeta button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* ============================================================================
+   3. ZONA 3: DESTINOS DE MODA (GRID ASIMÉTRICO 2 + 3 CON FOTO DE FONDO)
+   ============================================================================ */
+
+.conjunto-destinos {
+  display: block;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 270px;
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  border: 2px solid transparent; /* Borde transparente para hover sin saltos */
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Al pasar el ratón aparece el clásico borde dorado de Booking */
+.conjunto-destinos:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Flex en el título para que el nombre y la bandera salgan en la misma línea */
+.conjunto-destinos h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-inverse);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  margin: 0;
+}
+
+.conjunto-destinos img {
+  max-height: 22px;
+  width: auto;
+  border-radius: 3px;
+}
+
+/* Degradado negro superior + foto local para garantizar contraste del texto blanco */
+.madrid {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)), url("img/madrid.jpg");
+}
+
+.londres {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)), url("img/londres.jpg");
+}
+
+.paris {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)), url("img/paris.jpg");
+}
+
+.lisboa {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)), url("img/lisboa.jpg");
+}
+
+.roma {
+  background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)), url("img/roma.jpg");
+}
+
+/* ============================================================================
+   4. ZONA 4 Y 5: CARRUSEL HORIZONTAL SIN JS (.carrusel / .card-carrusel)
+   ============================================================================ */
+
+.carrusel {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;              /* Activa el scroll horizontal */
+  scroll-snap-type: x mandatory; /* Encaja cada tarjeta limpiamente al deslizar */
+  scrollbar-width: none;         /* Oculta la barra en Firefox */
+  padding-bottom: 8px;
+}
+
+.carrusel::-webkit-scrollbar {
+  display: none;                 /* Oculta la barra en Chrome/Safari */
+}
+
+.card-carrusel {
+  flex: 0 0 260px; /* Ancho fijo sin encogerse (clave para que no se aplasten) */
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor .marco-img con overflow: hidden para hacer zoom suave sin salirse del radio */
+.marco-img {
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.card-carrusel img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-carrusel:hover img,
+.card-carrusel-descubre:hover img {
+  transform: scale(1.05);
+}
+
+.card-carrusel h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.card-carrusel p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============================================================================
+   5. ZONA 6: CARRUSEL COMPACTO (.carrusel-descubre / .card-carrusel-descubre)
+   ============================================================================ */
+
+.carrusel-descubre {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.carrusel-descubre::-webkit-scrollbar {
+  display: none;
+}
+
+.card-carrusel-descubre {
+  flex: 0 0 205px; /* Algo más compactas para mostrar 5 tarjetas por fila en escritorio */
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-carrusel-descubre img {
+  width: 100%;
+  height: 137px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-carrusel-descubre h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+}
+
+.card-carrusel-descubre p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============================================================================
+   6. ZONA 7: PESTAÑAS / CHIPS DE FILTRO (.filtros-viaje)
+   ============================================================================ */
+
+.filtros-viaje {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtros-viaje::-webkit-scrollbar {
+  display: none;
+}
+
+.filtros-viaje .nav-link {
+  border-radius: 50px;
+  border: 1px solid transparent;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.filtros-viaje .nav-link:hover {
+  background-color: rgba(0, 108, 228, 0.08);
+  color: var(--color-azul-btn);
+}
+
+/* Estado activo gestionado automáticamente por Bootstrap data-bs-toggle="pill" */
+.filtros-viaje .nav-link.active {
+  background-color: rgba(0, 108, 228, 0.1);
+  border-color: var(--color-azul-btn);
+  color: var(--color-azul-btn);
+  font-weight: 600;
+}
+
+/* ============================================================================
+   7. ZONA 8: CASAS QUE ENCANTAN A LOS CLIENTES (.card-alojamiento)
+   ============================================================================ */
+
+.card-alojamiento {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--bg-body);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition:
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.card-alojamiento:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* position: relative permite anclar el corazón y las etiquetas encima de la foto */
+.media-alojamiento {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-alojamiento img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-alojamiento:hover .media-alojamiento img {
+  transform: scale(1.05);
+}
+
+/* Etiquetas flotantes en esquina superior izquierda */
+.etiqueta-genius,
+.etiqueta-oferta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--text-inverse);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.01em;
+}
+
+.etiqueta-genius {
+  background-color: var(--color-azul);
+}
+
+.etiqueta-oferta {
+  background-color: var(--color-verde-oferta);
+}
+
+/* Botón corazón circular flotante en esquina superior derecha */
+.btn-favorito {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition:
+    transform 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn-favorito:hover {
+  color: #dc3545;
+  transform: scale(1.08);
+}
+
+.cuerpo-alojamiento {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Hace que el cuerpo rellene la altura completa de la tarjeta */
+}
+
+.cuerpo-alojamiento h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+
+.ubicacion-alojamiento {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 10px;
+}
+
+.valoracion-alojamiento {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* Insignia azul oficial de puntuación Booking (3 esquinas redondeadas + 1 cuadrada) */
+.nota-booking {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  background-color: var(--color-azul);
+  color: var(--text-inverse);
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 6px 6px 6px 0;
+}
+
+.texto-nota {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.num-comentarios {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Bloque de precio siempre alineado al fondo derecho de la tarjeta */
+.precio-alojamiento {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #f0f0f0;
+  text-align: right;
+}
+
+.etiqueta-desde {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.precio-anterior {
+  font-size: 13px;
+  color: #cc0000;
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+
+.precio-actual {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* ============================================================================
+   8. ZONA 9: ¿POR QUÉ BOOKING.COM? (4 TARJETAS DE VENTAJAS)
+   ============================================================================ */
+
+.card-ventaja {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icono-ventaja {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: rgba(0, 108, 228, 0.12);
+  color: var(--color-azul-btn);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.card-ventaja h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.card-ventaja p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* ============================================================================
+   9. ZONA 10: BANNERS PROMOCIONALES (GENIUS + BANNER AZUL CON CÍRCULO)
+   ============================================================================ */
+
+/* 10A. Banner de fidelización Genius */
+.banner-genius {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  background-color: var(--bg-body);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.banner-genius-texto h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.banner-genius-texto p {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+  max-width: 560px;
+}
+
+.banner-genius-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn-azul {
+  display: inline-block;
+  background-color: var(--color-azul-btn);
+  color: var(--text-inverse);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 6px;
+}
+
+.btn-azul:hover {
+  background-color: var(--color-primary-hover);
+  color: var(--text-inverse);
+}
+
+.btn-azul-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--color-azul-btn);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 6px;
+}
+
+.btn-azul-outline:hover {
+  background-color: rgba(0, 108, 228, 0.08);
+  color: var(--color-azul-btn);
+}
+
+/* Tarjeta-insignia visual de Genius creada con CSS puro */
+.insignia-genius {
+  background: linear-gradient(135deg, var(--color-azul) 0%, var(--color-azul-btn) 100%);
+  color: var(--text-inverse);
+  border-radius: 14px;
+  padding: 18px 24px;
+  min-width: 175px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 59, 149, 0.25);
+}
+
+.insignia-icono {
+  font-size: 28px;
+  color: var(--color-accent);
+  line-height: 1;
+}
+
+.insignia-marca {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.insignia-nivel {
+  font-size: 12px;
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 3px 10px;
+  border-radius: 50px;
+}
+
+/* 10B. Banner visual "Encuentra casas para tu próximo viaje" con círculo decorativo */
+.banner-casas {
+  position: relative;
+  overflow: hidden; /* Recorta el círculo azul gigante dentro del borde redondeado */
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-body);
+  min-height: 245px;
+  padding: 28px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+}
+
+/* Círculo azul grande de fondo a la izquierda */
+.banner-casas::before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background-color: var(--color-azul-btn);
+  left: -90px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+/* Circulito amarillo característico en la esquina inferior izquierda */
+.banner-casas::after {
+  content: "";
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  left: -20px;
+  bottom: 24px;
+  z-index: 0;
+}
+
+.banner-casas-texto {
+  position: relative;
+  z-index: 1;
+  color: var(--text-inverse);
+  max-width: 400px;
+}
+
+.banner-casas-texto h3 {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+
+.banner-casas-texto p {
+  font-size: 15px;
+  margin: 0 0 18px;
+  opacity: 0.92;
+}
+
+.btn-blanco {
+  display: inline-block;
+  background-color: var(--text-inverse);
+  color: var(--color-azul-btn);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 22px;
+  border-radius: 6px;
+}
+
+.btn-blanco:hover {
+  background-color: #eef5ff;
+  color: var(--color-azul);
+}
+
+.banner-casas-imagen {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.banner-casas-imagen img {
+  width: 300px;
+  height: 185px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ============================================================================
+   10. ZONA 11: POPULAR ENTRE LA COMUNIDAD VIAJERA (.enlaces-populares)
+   ============================================================================ */
+
+.enlaces-populares .col-6 {
+  display: flex;
+  flex-direction: column;
+}
+
+.enlaces-populares a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.enlaces-populares a:hover {
+  color: var(--color-azul-btn);
+  text-decoration: underline;
+}
+
+.enlaces-populares span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============================================================================
+   11. ZONA 12: FOOTER COMPLETO ESTILO BOOKING.COM (.footer-booking)
+   ============================================================================ */
+
+.footer-booking {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding: 44px 0 32px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+.footer-columnas h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.footer-columnas ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-columnas a {
+  color: var(--text-muted);
+}
+
+.footer-columnas a:hover {
+  color: var(--color-azul-btn);
+  text-decoration: underline;
+}
+
+.footer-idioma {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.footer-moneda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.footer-legal {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.footer-legal p {
+  margin-bottom: 4px;
+}
+
+/* Tira final con las marcas de Booking Holdings */
+.footer-marcas {
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.marca-booking {
+  color: var(--color-azul);
+}
+
+.marca-priceline {
+  color: #0068ef;
+}
+
+.marca-kayak {
+  background-color: #ff690f;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+
+.marca-agoda {
+  color: #5392f9;
+}
+
+.marca-opentable {
+  color: #da3743;
+}
+
+/* ============================================================================
+   12. MEDIA QUERIES RESPONSIVE (MÓVIL Y TABLET)
+   - < 992px (lg): el buscador pasa de fila horizontal a columna vertical limpia.
+   - < 768px (md): reducimos el tamaño del h1 y adaptamos banners y tarjetas.
+   ============================================================================ */
+
+@media (max-width: 991.98px) {
+  .buscador {
+    flex-direction: column;
+  }
+
+  .buscador > .buscar {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .banner-casas::before {
+    width: 440px;
+    height: 440px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .nav-inferior {
+    min-height: 180px;
+    padding: 20px 0 54px;
+  }
+
+  .nav-inferior h1 {
+    font-size: 32px;
+  }
+
+  .nav-inferior p {
+    font-size: 17px;
+  }
+
+  .banner-genius {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .insignia-genius {
+    width: 100%;
+  }
+
+  .banner-casas {
+    flex-direction: column;
+    text-align: center;
+    background-color: var(--color-azul-btn);
+    padding: 26px 20px;
+  }
+
+  /* En móvil el fondo entero es azul para que se lea perfecto sin círculo recortado */
+  .banner-casas::before,
+  .banner-casas::after {
+    display: none;
+  }
+
+  .banner-casas-texto h3 {
+    font-size: 24px;
+  }
+
+  .banner-casas-imagen img {
+    width: 100%;
+    max-width: 340px;
+  }
+}

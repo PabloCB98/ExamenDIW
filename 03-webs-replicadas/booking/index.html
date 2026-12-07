@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- Configuración básica obligatoria: UTF-8 para tildes/ñ y viewport para responsive -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking.com | Sitio oficial | Hoteles, vuelos, coches y alojamientos</title>
+
+    <!--
+      ========================================================================
+      MAPA DE ZONAS DE ESTA PLANTILLA BOOKING.COM (para ubicarte en el examen):
+      ------------------------------------------------------------------------
+      ZONA 1  -> HEADER: Barra superior azul (.nav-superior), Hero (.nav-inferior)
+                 y buscador flotante amarillo (.buscador) + checkbox (.click)
+      ZONA 2  -> OFERTAS: 2 tarjetas horizontales (texto izq + foto der) (.tarjeta)
+      ZONA 3  -> DESTINOS DE MODA: Grid asimétrico 2 + 3 con foto de fondo (.conjunto-destinos)
+      ZONA 4  -> BUSCA POR TIPO DE ALOJAMIENTO: Carrusel horizontal CSS sin JS (.carrusel)
+      ZONA 5  -> ¿TE VAS A ESQUIAR?: Carrusel horizontal temático con nieve (.carrusel)
+      ZONA 6  -> DESCUBRE REINO UNIDO: Carrusel compacto de destinos (.carrusel-descubre)
+      ZONA 7  -> PLANIFICA FÁCIL Y RÁPIDO: Pestañas filtro interactivas (Bootstrap pills)
+      ZONA 8  -> CASAS QUE ENCANTAN A LOS CLIENTES: Tarjetas completas (corazón, Genius, nota, precio)
+      ZONA 9  -> ¿POR QUÉ BOOKING.COM?: 4 tarjetas de ventajas con icono (.ventajas)
+      ZONA 10 -> BANNERS PROMOCIONALES: Banner fidelización Genius + Banner azul con círculo (.banner-casas)
+      ZONA 11 -> POPULAR ENTRE VIAJEROS: Pestañas + grid de enlaces SEO en 4 columnas
+      ZONA 12 -> FOOTER COMPLETO: 5 columnas responsive, moneda/bandera, legal y marcas del grupo
+      ========================================================================
+    -->
+
+    <!-- 1º Bootstrap 5.3.3 CSS (CDN): se carga ANTES que style.css para poder sobreescribirlo -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local (descomentar si en el examen no hay conexión a internet) -->
+    <!-- <link rel="stylesheet" href="../../01-plantilla-base/css/bootstrap.min.css" /> -->
+
+    <!-- Bootstrap Icons: iconos vectoriales rápidos (<i class="bi bi-heart"></i>) sin descargar SVGs -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- 2º Hoja de estilos propia: SIEMPRE después de Bootstrap para que tus reglas manden -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========================================================================
+         ZONA 1: HEADER COMPLETO (BARRA SUPERIOR + HERO AZUL + BUSCADOR FLOTANTE)
+         Estructura en 3 bloques dentro de <header>:
+         1A. .nav-superior -> Fondo azul corporativo (#003b95), logo + perfil + categorías
+         1B. .nav-inferior -> Titular grande y subtítulo sobre fondo azul
+         1C. .buscador     -> Caja con borde amarillo montada encima con margin-top negativo (-30px)
+         ======================================================================== -->
+    <header>
+      <!-- 1A. BARRA SUPERIOR AZUL: Logo, acciones de usuario y categorías de viaje -->
+      <section class="nav-superior">
+        <!-- Fila superior: logo a la izquierda y moneda/idioma/cuenta a la derecha -->
+        <div class="barra-logo container">
+          <a href="#" aria-label="Inicio Booking.com">
+            <img src="img/logoBooking.svg" alt="Logo de Booking.com" class="logo-booking" />
+          </a>
+
+          <div class="perfil">
+            <a href="#eur" title="Selecciona tu moneda">EUR</a>
+            <a href="#espana" title="Selecciona tu idioma">
+              <img
+                src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Es@3x.png"
+                alt="Bandera de España"
+                class="bandera-circular" />
+            </a>
+            <a href="#ayuda" class="d-none d-md-inline-flex" aria-label="Atención al cliente" title="Atención al cliente">
+              <i class="bi bi-question-circle fs-5"></i>
+            </a>
+            <a href="#registraTuAlojamiento" class="d-none d-sm-inline-flex">Registra tu alojamiento</a>
+            <!-- Botón estilo cuenta/perfil destacado en blanco (como en Booking real) -->
+            <a href="#perfil" class="btn-perfil">
+              <i class="bi bi-person-circle"></i>
+              <span>Perfil</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Fila inferior de categorías: en móvil permite deslizar horizontalmente (overflow-x: auto) -->
+        <nav class="seleccion container" aria-label="Categorías de viaje">
+          <!-- La clase .alojamiento marca la pestaña activa con borde blanco y fondo translúcido -->
+          <a href="#alojamiento" class="alojamiento">
+            <img src="img/iconoAlojamiento.svg" alt="" />
+            Alojamiento
+          </a>
+          <a href="#vuelos">
+            <img src="img/iconoAvion.svg" alt="" />
+            Vuelos
+          </a>
+          <a href="#vueloHotel">
+            <img src="img/iconoVueloHotel.svg" alt="" />
+            Vuelo + Hotel
+          </a>
+          <a href="#alquilerCoche">
+            <img src="img/iconoCoche.svg" alt="" />
+            Alquiler de coches
+          </a>
+          <a href="#atracciones">
+            <img src="img/iconoAtracciones.svg" alt="" />
+            Atracciones
+          </a>
+          <a href="#traslados">
+            <img src="img/iconoTraslados.svg" alt="" />
+            Traslados
+          </a>
+        </nav>
+      </section>
+
+      <!-- 1B. HERO AZUL: Título principal y subtítulo -->
+      <section class="nav-inferior">
+        <div class="container texto">
+          <h1>Encuentra tu próxima estancia</h1>
+          <p>Busca ofertas en hoteles, casas y mucho más...</p>
+        </div>
+      </section>
+
+      <!-- 1C. BUSCADOR FLOTANTE CON MARCO AMARILLO + CASILLA "VIAJO POR TRABAJO"
+           Truco examen: el buscador NO lleva .container directamente; va DENTRO de
+           <section class="container"> para no romper los 12px de padding lateral de Bootstrap -->
+      <section class="container">
+        <div class="buscador" role="search" aria-label="Buscador de alojamientos">
+          <a href="#nombre" class="nombre">
+            <img src="img/iconoLupa.svg" alt="" />
+            <div class="nombre-interior">
+              <h5>¿Adónde vas?</h5>
+              <p>Apartamentos que admiten mascotas, playas, centro...</p>
+            </div>
+          </a>
+
+          <a href="#fecha" class="fecha">
+            <img src="img/iconoFecha.svg" alt="" />
+            <div class="nombre-interior">
+              <h5>Selecciona fechas</h5>
+              <p>Fecha de entrada — Fecha de salida</p>
+            </div>
+          </a>
+
+          <a href="#huesped" class="huespedes">
+            <img src="img/iconoHuesped.svg" alt="" />
+            <div class="nombre-interior">
+              <h5>Selecciona la ocupación</h5>
+              <p>2 adultos · 0 niños · 1 habitación <i class="bi bi-chevron-down ms-1"></i></p>
+            </div>
+          </a>
+
+          <button type="button" class="buscar">Buscar</button>
+        </div>
+
+        <!-- Casilla de verificación envuelta en <label> para poder marcarla clicando en el texto -->
+        <div class="opciones-buscador">
+          <label class="click">
+            <input type="checkbox" />
+            Viajo por trabajo
+          </label>
+          <label class="click">
+            <input type="checkbox" />
+            Busco vuelos
+          </label>
+        </div>
+      </section>
+    </header>
+
+    <!-- ========================================================================
+         CONTENIDO PRINCIPAL (<main class="main container">)
+         Todas las secciones principales comparten el mismo ancho máximo (1108px)
+         definido en .container para que toda la página quede perfectamente alineada.
+         ======================================================================== -->
+    <main class="main container">
+      <!-- ======================================================================
+           ZONA 2: OFERTAS (2 TARJETAS HORIZONTALES EN GRID BOOTSTRAP)
+           - row g-3: separación limpia entre columnas (nunca gap de CSS en .row).
+           - col-12 col-md-6: 1 columna en móvil, 2 columnas iguales desde tablet (768px).
+           - h-100 en .tarjeta: iguala la altura de ambas tarjetas aunque el texto cambie.
+           ====================================================================== -->
+      <section class="bloque-seccion mb-5" id="ofertas">
+        <div class="row g-3">
+          <div class="ofertas col-12">
+            <h2>Ofertas</h2>
+            <p>Promociones, descuentos y ofertas especiales para ti</p>
+          </div>
+
+          <!-- Tarjeta oferta 1 -->
+          <div class="col-12 col-md-6">
+            <article class="tarjeta h-100">
+              <div class="oferta-texto">
+                <p>Oferta de finales de año</p>
+                <h3>Ahorra un 15 % para finales de año</h3>
+                <h5>Escápate por menos con las Ofertas de finales de año. Reserva hasta el 07/01/27 para estancias entre el 01/10/26 y el 07/01/27.</h5>
+                <button type="button">Buscar ofertas</button>
+              </div>
+              <img src="img/imagenOferta1.jpeg" alt="Viajeros disfrutando de la oferta de finales de año" />
+            </article>
+          </div>
+
+          <!-- Tarjeta oferta 2 -->
+          <div class="col-12 col-md-6">
+            <article class="tarjeta h-100">
+              <div class="oferta-texto">
+                <p>Oferta de principios de año</p>
+                <h3>-15 % o más en estancias</h3>
+                <h5>Reserva ahora a un precio más bajo y alójate del 1 de enero al 1 de abril de 2027 en alojamientos seleccionados.</h5>
+                <button type="button">Descubre las ofertas</button>
+              </div>
+              <img src="img/imagenOferta2.jpeg" alt="Alojamiento con descuento de principios de año" />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 3: DESTINOS DE MODA (GRID ASIMÉTRICO 2 + 3 CON FOTO DE FONDO)
+           - Fila superior: 2 tarjetas grandes -> col-12 col-md-6 (50% + 50%).
+           - Fila inferior: 3 tarjetas medianas -> col-12 col-md-4 (33% + 33% + 33%).
+           - Las fotos van por CSS como background-image con un linear-gradient negro
+             arriba para que el título blanco y la bandera siempre se lean con nitidez.
+           ====================================================================== -->
+      <section class="bloque-seccion mb-5" id="destinos-moda">
+        <div class="row g-3">
+          <div class="ofertas col-12">
+            <h2>Destinos de moda</h2>
+            <p>Opciones más populares entre la comunidad viajera de España</p>
+          </div>
+
+          <!-- Fila 1: 2 destinos grandes (col-md-6) -->
+          <div class="col-12 col-md-6">
+            <a href="#madrid" class="conjunto-destinos madrid h-100">
+              <h3>
+                Madrid
+                <img src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Es@3x.png" alt="Bandera de España" />
+              </h3>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <a href="#londres" class="conjunto-destinos londres h-100">
+              <h3>
+                Londres
+                <img src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Gb.png" alt="Bandera de Reino Unido" />
+              </h3>
+            </a>
+          </div>
+
+          <!-- Fila 2: 3 destinos medianos (col-md-4) -->
+          <div class="col-12 col-md-4">
+            <a href="#paris" class="conjunto-destinos paris h-100">
+              <h3>
+                París
+                <img src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Fr.png" alt="Bandera de Francia" />
+              </h3>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <a href="#lisboa" class="conjunto-destinos lisboa h-100">
+              <h3>
+                Lisboa
+                <img src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Pt.png" alt="Bandera de Portugal" />
+              </h3>
+            </a>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <a href="#roma" class="conjunto-destinos roma h-100">
+              <h3>
+                Roma
+                <img src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/It.png" alt="Bandera de Italia" />
+              </h3>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 4: BUSCA POR TIPO DE ALOJAMIENTO (CARRUSEL HORIZONTAL CSS PURO)
+           - NO necesita JavaScript: .carrusel usa display: flex + overflow-x: auto
+             + scroll-snap-type: x mandatory.
+           - Truco clave: cada .card-carrusel lleva flex: 0 0 260px para que nunca
+             se aplaste y todas mantengan exactamente el mismo ancho.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="tipos-alojamiento">
+        <h2>Busca por tipo de alojamiento</h2>
+        <div class="carrusel mt-3">
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/hoteles.jpeg" alt="Hoteles" /></div>
+            <h3>Hoteles</h3>
+            <p>1.200 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/apartamentos.jpeg" alt="Apartamentos" /></div>
+            <h3>Apartamentos</h3>
+            <p>850 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/villas.jpeg" alt="Villas" /></div>
+            <h3>Villas</h3>
+            <p>250 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/chalets.jpeg" alt="Chalets" /></div>
+            <h3>Chalets</h3>
+            <p>300 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/casas.jpeg" alt="Casas" /></div>
+            <h3>Casas</h3>
+            <p>160 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/pensiones.jpeg" alt="Pensiones" /></div>
+            <h3>Pensiones</h3>
+            <p>80 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/albergues.jpeg" alt="Albergues" /></div>
+            <h3>Albergues</h3>
+            <p>39 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/bedAndBreakfast.jpeg" alt="Bed and Breakfasts" /></div>
+            <h3>Bed and Breakfasts</h3>
+            <p>18 alojamientos</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 5: ¿TE VAS A ESQUIAR? (REUTILIZACIÓN DEL COMPONENTE .carrusel)
+           - Ejemplo perfecto para el examen: una vez creado .carrusel y .card-carrusel
+             en CSS, puedes reutilizarlo en varias secciones sin escribir CSS duplicado.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="esqui">
+        <h2>¿Te vas a esquiar?</h2>
+        <p class="subtitulo-seccion">Descubre resorts, alojamientos a pie de pista y más para empezar a hacer planes</p>
+        <div class="carrusel mt-3">
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/esqui-sierra-nevada.jpg" alt="Estación de esquí de Sierra Nevada" /></div>
+            <h3>Sierra Nevada</h3>
+            <p>Granada, España · 285 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/esqui-baqueira.jpg" alt="Estación de esquí de Baqueira Beret" /></div>
+            <h3>Baqueira Beret</h3>
+            <p>Pirineo catalán · 194 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/esqui-andorra.jpg" alt="Grandvalira en Andorra" /></div>
+            <h3>Grandvalira</h3>
+            <p>Andorra · 412 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/esqui-chamonix.jpg" alt="Chamonix Mont-Blanc en los Alpes" /></div>
+            <h3>Chamonix-Mont-Blanc</h3>
+            <p>Alpes franceses · 630 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/chalets.jpeg" alt="Chalets en Formigal" /></div>
+            <h3>Formigal</h3>
+            <p>Pirineo aragonés · 148 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel">
+            <div class="marco-img"><img src="img/casas.jpeg" alt="Casas de montaña en Candanchú" /></div>
+            <h3>Candanchú</h3>
+            <p>Huesca, España · 96 alojamientos</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 6: DESCUBRE REINO UNIDO (CARRUSEL COMPACTO .carrusel-descubre)
+           - Variante más compacta del carrusel: fotos más bajitas (137px) y tarjetas
+             algo más estrechas (210px) para que quepan 5 visibles en escritorio.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="reino-unido">
+        <h2>Descubre Reino Unido</h2>
+        <p class="subtitulo-seccion">Estos destinos populares tienen mucho que ofrecer</p>
+        <div class="carrusel-descubre mt-3">
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/londres.jpg" alt="Londres" /></div>
+            <h3>Londres</h3>
+            <p>14.520 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/uk-edimburgo.jpg" alt="Edimburgo" /></div>
+            <h3>Edimburgo</h3>
+            <p>3.240 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/uk-manchester.jpg" alt="Mánchester" /></div>
+            <h3>Mánchester</h3>
+            <p>1.180 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/uk-bath.jpg" alt="Bath" /></div>
+            <h3>Bath</h3>
+            <p>690 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/uk-oxford.jpg" alt="Oxford" /></div>
+            <h3>Oxford</h3>
+            <p>540 alojamientos</p>
+          </a>
+          <a href="#" class="card-carrusel-descubre">
+            <div class="marco-img"><img src="img/hoteles.jpeg" alt="Liverpool" /></div>
+            <h3>Liverpool</h3>
+            <p>915 alojamientos</p>
+          </a>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 7: PLANIFICA FÁCIL Y RÁPIDO (PESTAÑAS / CHIPS INTERACTIVOS BOOTSTRAP)
+           - Funciona al 100% sin escribir JS propio gracias a Bootstrap 5:
+             data-bs-toggle="pill" + data-bs-target="#tab-..." enlaza cada botón con su panel.
+           - Patrón muy frecuente en exámenes para filtrar categorías o estilos de viaje.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="planifica">
+        <h2>Planifica fácil y rápido</h2>
+        <p class="subtitulo-seccion">Elige un estilo de viaje y explora los mejores destinos de España y Europa</p>
+
+        <!-- Barra de chips/pestañas con scroll horizontal en móvil -->
+        <ul class="nav filtros-viaje mt-3 mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-playa" type="button" role="tab" aria-selected="true">
+              <i class="bi bi-umbrella"></i> Playa
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-ciudad" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-buildings"></i> Ciudad
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-naturaleza" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-tree"></i> Naturaleza
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-romance" type="button" role="tab" aria-selected="false">
+              <i class="bi bi-heart"></i> Romance
+            </button>
+          </li>
+        </ul>
+
+        <!-- Contenido cambiante según la pestaña activa -->
+        <div class="tab-content">
+          <!-- Panel 1: Playa (activo por defecto con show active) -->
+          <div class="tab-pane fade show active" id="tab-playa" role="tabpanel">
+            <div class="carrusel-descubre">
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/espana-mallorca.jpg" alt="Mallorca" /></div>
+                <h3>Mallorca</h3>
+                <p>A 548 km de Madrid</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/espana-sansebastian.jpg" alt="San Sebastián" /></div>
+                <h3>San Sebastián</h3>
+                <p>A 354 km de Madrid</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/villas.jpeg" alt="Málaga" /></div>
+                <h3>Málaga</h3>
+                <p>A 416 km de Madrid</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/lisboa.jpg" alt="Algarve" /></div>
+                <h3>Algarve</h3>
+                <p>A 510 km de Madrid</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/apartamentos.jpeg" alt="Valencia" /></div>
+                <h3>Valencia</h3>
+                <p>A 302 km de Madrid</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 2: Ciudad -->
+          <div class="tab-pane fade" id="tab-ciudad" role="tabpanel">
+            <div class="carrusel-descubre">
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/madrid.jpg" alt="Madrid" /></div>
+                <h3>Madrid</h3>
+                <p>Escapada cultural y gastronómica</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/paris.jpg" alt="París" /></div>
+                <h3>París</h3>
+                <p>A 2 h en vuelo directo</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/roma.jpg" alt="Roma" /></div>
+                <h3>Roma</h3>
+                <p>Historia en cada esquina</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/londres.jpg" alt="Londres" /></div>
+                <h3>Londres</h3>
+                <p>Museos, musicales y compras</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/uk-edimburgo.jpg" alt="Edimburgo" /></div>
+                <h3>Edimburgo</h3>
+                <p>Arquitectura medieval única</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 3: Naturaleza -->
+          <div class="tab-pane fade" id="tab-naturaleza" role="tabpanel">
+            <div class="carrusel-descubre">
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/esqui-baqueira.jpg" alt="Valle de Arán" /></div>
+                <h3>Valle de Arán</h3>
+                <p>Pirineos · Rutas y montaña</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/esqui-sierra-nevada.jpg" alt="Sierra Nevada" /></div>
+                <h3>Sierra Nevada</h3>
+                <p>Parque Nacional y nieve</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/casas.jpeg" alt="Picos de Europa" /></div>
+                <h3>Picos de Europa</h3>
+                <p>Asturias y Cantabria</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/esqui-chamonix.jpg" alt="Chamonix" /></div>
+                <h3>Chamonix</h3>
+                <p>Mont-Blanc · Naturaleza alpina</p>
+              </a>
+            </div>
+          </div>
+
+          <!-- Panel 4: Romance -->
+          <div class="tab-pane fade" id="tab-romance" role="tabpanel">
+            <div class="carrusel-descubre">
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/paris.jpg" alt="París" /></div>
+                <h3>París</h3>
+                <p>La ciudad del amor</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/roma.jpg" alt="Roma" /></div>
+                <h3>Roma</h3>
+                <p>Atardeceres en Trastevere</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/espana-sansebastian.jpg" alt="San Sebastián" /></div>
+                <h3>San Sebastián</h3>
+                <p>Bahía de La Concha</p>
+              </a>
+              <a href="#" class="card-carrusel-descubre">
+                <div class="marco-img"><img src="img/uk-bath.jpg" alt="Bath" /></div>
+                <h3>Bath</h3>
+                <p>Termas históricas y encanto</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 8: CASAS QUE ENCANTAN A LOS CLIENTES (TARJETAS DE ALOJAMIENTO COMPLETAS)
+           Patrón ESTRELLA para el examen (vale para hoteles, e-commerce, inmobiliaria...):
+           - Grid 1 col móvil / 2 tablet / 4 escritorio (col-12 col-sm-6 col-lg-3).
+           - .media-alojamiento usa position: relative para posicionar encima:
+             1) Etiqueta azul .etiqueta-genius (top: 10px; left: 10px)
+             2) Botón circular favorito .btn-favorito (top: 10px; right: 10px)
+           - .nota-booking crea el cuadradito azul de Booking (border-radius: 6px 6px 6px 0).
+           - .precio-alojamiento lleva margin-top: auto para alinear todos los precios abajo.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="casas-destacadas">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-3">
+          <div>
+            <h2 class="mb-1">Casas que encantan a los clientes</h2>
+            <p class="subtitulo-seccion mb-0">Alojamientos mejor valorados con cancelación flexible</p>
+          </div>
+          <a href="#" class="enlace-azul">Ver más alojamientos &rsaquo;</a>
+        </div>
+
+        <div class="row g-3">
+          <!-- Alojamiento 1 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card-alojamiento h-100">
+              <div class="media-alojamiento">
+                <img src="img/casa-destacada-1.jpg" alt="Aparthotel Stare Miasto en Cracovia" />
+                <span class="etiqueta-genius">Genius</span>
+                <button type="button" class="btn-favorito" aria-label="Añadir a favoritos">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+              <div class="cuerpo-alojamiento">
+                <h3>Aparthotel Stare Miasto</h3>
+                <p class="ubicacion-alojamiento">Centro histórico, Polonia, Cracovia</p>
+                <div class="valoracion-alojamiento">
+                  <span class="nota-booking">8,9</span>
+                  <span class="texto-nota">Fabuloso</span>
+                  <span class="num-comentarios">· 1.942 comentarios</span>
+                </div>
+                <div class="precio-alojamiento">
+                  <span class="etiqueta-desde">A partir de</span>
+                  <span class="precio-anterior">145 €</span>
+                  <span class="precio-actual">118 €</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Alojamiento 2 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card-alojamiento h-100">
+              <div class="media-alojamiento">
+                <img src="img/casa-destacada-2.jpg" alt="Cheval Three Quays en Londres" />
+                <span class="etiqueta-genius">Genius</span>
+                <button type="button" class="btn-favorito" aria-label="Añadir a favoritos">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+              <div class="cuerpo-alojamiento">
+                <h3>Cheval Three Quays</h3>
+                <p class="ubicacion-alojamiento">City de Londres, Reino Unido</p>
+                <div class="valoracion-alojamiento">
+                  <span class="nota-booking">9,4</span>
+                  <span class="texto-nota">Fantástico</span>
+                  <span class="num-comentarios">· 784 comentarios</span>
+                </div>
+                <div class="precio-alojamiento">
+                  <span class="etiqueta-desde">A partir de</span>
+                  <span class="precio-actual">265 €</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Alojamiento 3 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card-alojamiento h-100">
+              <div class="media-alojamiento">
+                <img src="img/villas.jpeg" alt="Villa Sunset Paradise en Mallorca" />
+                <span class="etiqueta-oferta">Oferta Escapada</span>
+                <button type="button" class="btn-favorito" aria-label="Añadir a favoritos">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+              <div class="cuerpo-alojamiento">
+                <h3>Villa Sunset Paradise</h3>
+                <p class="ubicacion-alojamiento">Palma de Mallorca, España</p>
+                <div class="valoracion-alojamiento">
+                  <span class="nota-booking">9,2</span>
+                  <span class="texto-nota">Fantástico</span>
+                  <span class="num-comentarios">· 412 comentarios</span>
+                </div>
+                <div class="precio-alojamiento">
+                  <span class="etiqueta-desde">A partir de</span>
+                  <span class="precio-anterior">230 €</span>
+                  <span class="precio-actual">184 €</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Alojamiento 4 -->
+          <div class="col-12 col-sm-6 col-lg-3">
+            <article class="card-alojamiento h-100">
+              <div class="media-alojamiento">
+                <img src="img/apartamentos.jpeg" alt="7Seasons Apartments en Budapest" />
+                <span class="etiqueta-genius">Genius</span>
+                <button type="button" class="btn-favorito" aria-label="Añadir a favoritos">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+              <div class="cuerpo-alojamiento">
+                <h3>7Seasons Apartments</h3>
+                <p class="ubicacion-alojamiento">Terézváros, Hungría, Budapest</p>
+                <div class="valoracion-alojamiento">
+                  <span class="nota-booking">8,8</span>
+                  <span class="texto-nota">Fabuloso</span>
+                  <span class="num-comentarios">· 11.420 comentarios</span>
+                </div>
+                <div class="precio-alojamiento">
+                  <span class="etiqueta-desde">A partir de</span>
+                  <span class="precio-anterior">158 €</span>
+                  <span class="precio-actual">129 €</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 9: ¿POR QUÉ BOOKING.COM? (4 TARJETAS DE VENTAJAS CON ICONO)
+           - Grid responsive de 4 columnas iguales: col-12 (móvil), col-sm-6 (tablet),
+             col-lg-3 (escritorio). Muy habitual en webs de servicios y SaaS.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="ventajas">
+        <h2 class="mb-3">¿Por qué Booking.com?</h2>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card-ventaja h-100">
+              <div class="icono-ventaja"><i class="bi bi-calendar2-check"></i></div>
+              <h3>Reserva ahora, paga en el alojamiento</h3>
+              <p>Cancelación GRATIS en la mayoría de habitaciones para viajar sin preocupaciones.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card-ventaja h-100">
+              <div class="icono-ventaja"><i class="bi bi-chat-square-heart"></i></div>
+              <h3>Más de 300 millones de comentarios</h3>
+              <p>Información fiable y valoraciones reales de personas viajeras como tú.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card-ventaja h-100">
+              <div class="icono-ventaja"><i class="bi bi-globe-europe-africa"></i></div>
+              <h3>Más de 2 millones de alojamientos</h3>
+              <p>Hoteles, hostales, apartamentos, villas y alojamientos únicos en todo el mundo.</p>
+            </div>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card-ventaja h-100">
+              <div class="icono-ventaja"><i class="bi bi-headset"></i></div>
+              <h3>Atención al cliente 24/7 fiable</h3>
+              <p>Siempre estamos disponibles para ayudarte antes, durante y después de tu viaje.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 10: BANNERS PROMOCIONALES (GENIUS + BANNER AZUL CON CÍRCULO)
+           - 10A (.banner-genius): Caja con borde suave, texto + 2 botones CTA a la
+             izquierda e insignia Genius decorativa a la derecha.
+           - 10B (.banner-casas): Demuestra cómo hacer formas geométricas decorativas
+             con ::before y ::after recortadas con overflow: hidden (cero imágenes extra).
+           ====================================================================== -->
+      <section class="buscar mb-5" id="genius">
+        <h2 class="mb-3">Viaja más, gasta menos</h2>
+
+        <!-- 10A. Banner de fidelización Genius -->
+        <div class="banner-genius mb-4">
+          <div class="banner-genius-texto">
+            <h3>Inicia sesión y ahorra</h3>
+            <p>Ahorra un 10 % o más en los alojamientos participantes: solo tienes que buscar la etiqueta azul de Genius.</p>
+            <div class="banner-genius-botones">
+              <a href="#perfil" class="btn-azul">Inicia sesión</a>
+              <a href="#perfil" class="btn-azul-outline">Hazte una cuenta</a>
+            </div>
+          </div>
+          <!-- Insignia visual Genius hecha con CSS puro -->
+          <div class="insignia-genius" aria-hidden="true">
+            <span class="insignia-icono"><i class="bi bi-award-fill"></i></span>
+            <span class="insignia-marca">Genius</span>
+            <span class="insignia-nivel">Nivel 1 · 10 % dto.</span>
+          </div>
+        </div>
+
+        <!-- 10B. Banner visual promocional "Encuentra casas para tu próximo viaje" -->
+        <div class="banner-casas">
+          <div class="banner-casas-texto">
+            <h3>Encuentra casas para tu próximo viaje</h3>
+            <p>Villas con piscina, cabañas en la montaña y apartamentos con encanto listos para ti.</p>
+            <a href="#casas-destacadas" class="btn-blanco">Descubre casas</a>
+          </div>
+          <div class="banner-casas-imagen">
+            <img src="img/casas.jpeg" alt="Casa vacacional recomendada" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 11: POPULAR ENTRE LA COMUNIDAD VIAJERA DE ESPAÑA (PESTAÑAS + ENLACES)
+           - Combina Bootstrap Tabs (.filtros-viaje) con un grid de enlaces en
+             4 columnas (col-6 col-md-4 col-lg-3). Ideal para directorios y enlaces SEO.
+           ====================================================================== -->
+      <section class="buscar mb-5" id="destinos-populares">
+        <h2 class="mb-3">Popular entre la comunidad viajera de España</h2>
+
+        <ul class="nav filtros-viaje mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pop-nacionales" type="button" role="tab">
+              Ciudades nacionales
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pop-internacionales" type="button" role="tab">
+              Ciudades internacionales
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pop-regiones" type="button" role="tab">
+              Regiones
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pop-paises" type="button" role="tab">
+              Países
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content enlaces-populares">
+          <!-- Pestaña 1: Ciudades nacionales -->
+          <div class="tab-pane fade show active" id="pop-nacionales" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Madrid</a><span>4.210 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Barcelona</a><span>3.890 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Sevilla</a><span>2.640 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Valencia</a><span>2.190 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Málaga</a><span>2.850 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Granada</a><span>1.730 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Bilbao</a><span>840 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en San Sebastián</a><span>920 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Benidorm</a><span>1.510 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Toledo</a><span>510 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Córdoba</a><span>780 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Zaragoza</a><span>495 alojamientos</span></div>
+            </div>
+          </div>
+
+          <!-- Pestaña 2: Ciudades internacionales -->
+          <div class="tab-pane fade" id="pop-internacionales" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Londres</a><span>14.520 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en París</a><span>8.940 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Roma</a><span>11.230 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Lisboa</a><span>5.610 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Ámsterdam</a><span>2.180 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Nueva York</a><span>1.890 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Oporto</a><span>3.420 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Hoteles en Tokio</a><span>4.870 alojamientos</span></div>
+            </div>
+          </div>
+
+          <!-- Pestaña 3: Regiones -->
+          <div class="tab-pane fade" id="pop-regiones" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Andalucía</a><span>34.200 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Islas Canarias</a><span>28.140 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Islas Baleares</a><span>16.450 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Costa del Sol</a><span>19.320 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Galicia</a><span>8.740 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Asturias</a><span>5.610 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Cataluña</a><span>24.900 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">País Vasco</a><span>3.890 alojamientos</span></div>
+            </div>
+          </div>
+
+          <!-- Pestaña 4: Países -->
+          <div class="tab-pane fade" id="pop-paises" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">España</a><span>165.400 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Italia</a><span>198.200 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Francia</a><span>142.800 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Portugal</a><span>48.900 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Reino Unido</a><span>96.150 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Alemania</a><span>84.300 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Grecia</a><span>52.600 alojamientos</span></div>
+              <div class="col-6 col-md-4 col-lg-3"><a href="#">Japón</a><span>39.400 alojamientos</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         ZONA 12: FOOTER COMPLETO ESTILO BOOKING.COM
+         - Fondo gris claro (#f5f5f5) ocupando el 100% del ancho de pantalla y
+           .container DENTRO para alinear las columnas con el resto de la página.
+         - row-cols-2 row-cols-md-3 row-cols-lg-5 crea automáticamente 5 columnas
+           iguales en escritorio, 3 en tablet y 2 en móvil.
+         ======================================================================== -->
+    <footer class="footer-booking mt-auto">
+      <div class="container">
+        <!-- 5 columnas principales de enlaces -->
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4 footer-columnas">
+          <div class="col">
+            <h4>Ayuda</h4>
+            <ul>
+              <li><a href="#">Gestiona tus viajes</a></li>
+              <li><a href="#">Contacta con Atención al cliente</a></li>
+              <li><a href="#">Centro de recursos sobre seguridad</a></li>
+            </ul>
+          </div>
+
+          <div class="col">
+            <h4>Descubre</h4>
+            <ul>
+              <li><a href="#">Programa de fidelización Genius</a></li>
+              <li><a href="#">Ofertas de temporada y vacaciones</a></li>
+              <li><a href="#">Artículos de viaje</a></li>
+              <li><a href="#">Booking.com for Business</a></li>
+              <li><a href="#">Traveller Review Awards</a></li>
+              <li><a href="#">Alquiler de coches</a></li>
+            </ul>
+          </div>
+
+          <div class="col">
+            <h4>Términos y configuración</h4>
+            <ul>
+              <li><a href="#">Privacidad y cookies</a></li>
+              <li><a href="#">Términos y condiciones</a></li>
+              <li><a href="#">Declaración de accesibilidad</a></li>
+              <li><a href="#">Resolución de litigios</a></li>
+              <li><a href="#">Ley de Servicios Digitales (DSA)</a></li>
+            </ul>
+          </div>
+
+          <div class="col">
+            <h4>Colaboradores</h4>
+            <ul>
+              <li><a href="#">Acceso a la extranet</a></li>
+              <li><a href="#">Ayuda para colaboradores</a></li>
+              <li><a href="#">Registra tu alojamiento</a></li>
+              <li><a href="#">Afíliate</a></li>
+            </ul>
+          </div>
+
+          <div class="col">
+            <h4>Acerca de</h4>
+            <ul>
+              <li><a href="#">Sobre Booking.com</a></li>
+              <li><a href="#">Cómo trabajamos</a></li>
+              <li><a href="#">Sostenibilidad</a></li>
+              <li><a href="#">Centro de prensa</a></li>
+              <li><a href="#">Empleo</a></li>
+              <li><a href="#">Relación con inversores</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Selector rápido de idioma y divisa -->
+        <div class="footer-idioma">
+          <span class="footer-moneda">
+            <img
+              src="https://t-cf.bstatic.com/design-assets/assets/v3.210.0/images-flags/Es@3x.png"
+              alt="España"
+              class="bandera-circular" />
+            <span>EUR</span>
+          </span>
+        </div>
+
+        <!-- Texto legal y copyright -->
+        <div class="footer-legal">
+          <p>Booking.com forma parte de Booking Holdings Inc., líder mundial en viajes online y servicios relacionados.</p>
+          <p>Copyright &copy; 1996–2026 Booking.com&trade;. Todos los derechos reservados.</p>
+        </div>
+
+        <!-- Fila de marcas del grupo Booking Holdings -->
+        <div class="footer-marcas" aria-label="Marcas de Booking Holdings">
+          <span class="marca-booking">Booking.com</span>
+          <span class="marca-priceline">priceline</span>
+          <span class="marca-kayak">KAYAK</span>
+          <span class="marca-agoda">agoda</span>
+          <span class="marca-opentable">OpenTable</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 Bundle JS (necesario para que funcionen las pestañas/pills interactivas) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local (descomentar si falla el CDN en el examen) -->
+    <!-- <script src="../../01-plantilla-base/js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>

@@ -1,59 +1,223 @@
 <!-- =========================================================================
-     BLOQUES HTML LISTOS PARA COPIAR Y PEGAR (Bootstrap 5.3)
+     BLOQUES HTML LISTOS PARA COPIAR Y PEGAR (Bootstrap 5.3 + chuleta-css.css)
+     -------------------------------------------------------------------------
+     CONSEJO EXAMEN: Abre "02-fragmentos/catalogo-visual.html" en el navegador
+     para VER visualmente cada plantilla, localizar su código (ej: 1C, 3D...)
+     y copiar el bloque exacto de aquí abajo.
+
+     ÍNDICE DE PLANTILLAS:
+     -------------------------------------------------------------------------
+     GRUPO 1 - ENCABEZADOS / HEADERS
+       1A. Navbar clásica responsive Bootstrap (logo, enlaces, dropdown, buscador, CTA)
+       1B. Header minimalista sticky cristal + franja promo (estilo Apple)
+       1C. Header 2 pisos con categorías + buscador flotante (estilo Booking)
+       1D. Header corporativo con topbar de contacto + navbar principal
+
+     GRUPO 2 - HERO / PORTADAS
+       2A. Hero 2 columnas (texto + botones | imagen)
+       2B. Hero con imagen de fondo completa + overlay oscuro
+       2C. Hero centrado con buscador / suscripción integrado
+
+     GRUPO 3 - TARJETAS DE DISTINTO TIPO
+       3A. Tarjeta vertical clásica en grid responsive (1 / 2 / 3 columnas)
+       3B. Tarjeta horizontal oferta (texto izquierda + foto cuadrada derecha)
+       3C. Tarjeta con imagen de fondo + degradado + texto encima + bandera/badge
+       3D. Tarjeta de producto / alojamiento (corazón favorito, badge, nota 9,1, precio)
+       3E. Tarjeta de ventajas / características con icono (4 columnas)
+       3F. Tarjetas de precios / planes (Pricing table con plan destacado)
+       3G. Tarjeta de testimonio / reseña de cliente (estrellas + cita + avatar)
+
+     GRUPO 4 - GRIDS ASIMÉTRICOS Y LISTADOS
+       4A. Grid asimétrico 2 + 3 (arriba 2 grandes col-md-6, abajo 3 medianas col-md-4)
+       4B. Lista / Ranking horizontal numerado (estilo Genius Charts / Spotify)
+       4C. Mosaico Bento Grid (CSS Grid: 1 grande a la izquierda + 2 a la derecha)
+
+     GRUPO 5 - CARRUSELES, PESTAÑAS Y COMPONENTES INTERACTIVOS BOOTSTRAP 5
+       5A. Carrusel horizontal deslizable con CSS puro (sin JS - estilo Booking)
+       5B. Carrusel de diapositivas Bootstrap 5 (indicadores, captions, flechas)
+       5C. Pestañas / Chips de filtro interactivas (nav-pills + tab-content)
+       5D. Acordeón / Preguntas frecuentes (FAQ)
+       5E. Modal / Ventana emergente (login, aviso o detalle rápido)
+       5F. Offcanvas / Menú lateral deslizable (móvil o carrito de compra)
+
+     GRUPO 6 - BANNERS CTA, FORMULARIOS Y FOOTERS
+       6A. Banner promocional con círculo decorativo (estilo Booking / Genius)
+       6B. Formulario de contacto / registro responsive
+       6C. Footer multicolumna oscuro con newsletter
+       6D. Footer claro de 5 columnas + selector idioma/moneda + notas legales
      ========================================================================= -->
 
-<!-- ==================== 1. NAVBAR RESPONSIVE CON BUSCADOR Y CTA ==================== -->
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+
+<!-- =========================================================================
+     GRUPO 1: ENCABEZADOS / HEADERS
+     ========================================================================= -->
+
+<!-- ==================== 1A. NAVBAR CLÁSICA RESPONSIVE BOOTSTRAP ==================== -->
+<!-- Incluye: logo, menú hamburguesa en móvil, enlaces, dropdown, buscador y botones CTA -->
+<header>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+        <img src="img/logo.svg" alt="Logo" height="28" />
+        <span>Marca</span>
+      </a>
+
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navPrincipal"
+        aria-controls="navPrincipal"
+        aria-expanded="false"
+        aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Características</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              Más
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Opción 1</a></li>
+              <li><a class="dropdown-item" href="#">Opción 2</a></li>
+              <li><hr class="dropdown-divider" /></li>
+              <li><a class="dropdown-item" href="#">Opción 3</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search">
+          <input class="form-control form-control-sm me-2" type="search" placeholder="Buscar..." aria-label="Buscar" />
+          <button class="btn btn-outline-dark btn-sm" type="submit">Buscar</button>
+        </form>
+
+        <div class="d-flex gap-2">
+          <a href="#" class="btn btn-outline-secondary btn-sm">Entrar</a>
+          <a href="#" class="btn btn-primary btn-sm">Empezar</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+
+<!-- ==================== 1B. HEADER MINIMALISTA STICKY CRISTAL (ESTILO APPLE) ==================== -->
+<!-- Requiere .navbar-glass y .nav-apple-enlaces de chuleta-css.css -->
+<header class="navbar-glass sticky-top">
+  <nav class="nav-apple-enlaces" aria-label="Navegación principal">
+    <a href="#" class="fw-bold"><i class="bi bi-apple"></i></a>
+    <a href="#tienda">Tienda</a>
+    <a href="#productos">Productos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#soporte">Soporte</a>
+    <a href="#buscar" aria-label="Buscar"><i class="bi bi-search"></i></a>
+    <a href="#bolsa" aria-label="Bolsa"><i class="bi bi-bag"></i></a>
+  </nav>
+</header>
+<!-- Franja informativa opcional debajo del header -->
+<div class="bg-light text-center py-2 px-3 small border-bottom">
+  Envío gratuito y financiación en 12 meses. <a href="#" class="text-primary fw-semibold">Más información &rsaquo;</a>
+</div>
+
+
+<!-- ==================== 1C. HEADER 2 PISOS + BUSCADOR FLOTANTE (ESTILO BOOKING) ==================== -->
+<!-- Requiere .header-dos-pisos, .barra-categorias, .pill-categoria y .buscador-flotante -->
+<header>
+  <div class="header-dos-pisos">
+    <div class="container">
+      <!-- Piso 1: Logo a la izquierda y acciones de usuario a la derecha -->
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+        <a href="#" class="fs-4 fw-bold text-white text-decoration-none">Booking.com</a>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <a href="#" class="btn btn-sm text-white fw-semibold">EUR</a>
+          <a href="#" class="btn btn-sm text-white fw-semibold">Registra tu alojamiento</a>
+          <a href="#" class="btn btn-sm btn-light text-primary fw-semibold">Inicia sesión</a>
+        </div>
+      </div>
+
+      <!-- Piso 2: Pestañas tipo píldora con scroll horizontal en móvil -->
+      <nav class="barra-categorias mb-4" aria-label="Categorías">
+        <a href="#" class="pill-categoria activa"><i class="bi bi-building"></i> Alojamiento</a>
+        <a href="#" class="pill-categoria"><i class="bi bi-airplane"></i> Vuelos</a>
+        <a href="#" class="pill-categoria"><i class="bi bi-car-front"></i> Alquiler de coches</a>
+        <a href="#" class="pill-categoria"><i class="bi bi-ticket-perforated"></i> Atracciones</a>
+      </nav>
+
+      <!-- Titular del Hero integrado en el header -->
+      <h1 class="fw-bold display-6 mb-1">Encuentra tu próxima estancia</h1>
+      <p class="fs-5 opacity-75 mb-0">Busca ofertas en hoteles, casas y mucho más...</p>
+    </div>
+  </div>
+
+  <!-- Buscador flotante montado con margin-top negativo -->
   <div class="container">
-    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-      <img src="img/logo.svg" alt="Logo" height="28">
-      <span>Marca</span>
-    </a>
+    <form class="buscador-flotante">
+      <div class="campo-buscador">
+        <i class="bi bi-search text-secondary"></i>
+        <input type="text" class="form-control border-0 p-0 shadow-none" placeholder="¿Adónde vas?" />
+      </div>
+      <div class="campo-buscador">
+        <i class="bi bi-calendar3 text-secondary"></i>
+        <span class="small text-secondary">Fecha entrada — Fecha salida</span>
+      </div>
+      <div class="campo-buscador">
+        <i class="bi bi-person text-secondary"></i>
+        <span class="small text-secondary">2 adultos · 0 niños · 1 habitación</span>
+      </div>
+      <button type="submit" class="btn-buscar">Buscar</button>
+    </form>
+  </div>
+</header>
 
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navPrincipal"
-      aria-controls="navPrincipal"
-      aria-expanded="false"
-      aria-label="Abrir navegación"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
 
-    <div class="collapse navbar-collapse" id="navPrincipal">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Características</a></li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-            Más
-          </a>
-          <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="#">Opción 1</a></li>
-            <li><a class="dropdown-item" href="#">Opción 2</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Opción 3</a></li>
-          </ul>
-        </li>
-      </ul>
-
-      <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search">
-        <input class="form-control form-control-sm me-2" type="search" placeholder="Buscar..." aria-label="Buscar">
-        <button class="btn btn-outline-dark btn-sm" type="submit">Buscar</button>
-      </form>
-
-      <div class="d-flex gap-2">
-        <a href="#" class="btn btn-outline-secondary btn-sm">Entrar</a>
-        <a href="#" class="btn btn-primary btn-sm">Empezar</a>
+<!-- ==================== 1D. HEADER CORPORATIVO CON TOPBAR + NAVBAR ==================== -->
+<!-- Requiere .topbar-info de chuleta-css.css -->
+<header>
+  <!-- Franja superior oscura de contacto y redes -->
+  <div class="topbar-info">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2">
+      <div class="d-flex gap-3">
+        <span><i class="bi bi-telephone me-1"></i> +34 900 123 456</span>
+        <span class="d-none d-sm-inline"><i class="bi bi-envelope me-1"></i> hola@empresa.es</span>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
       </div>
     </div>
   </div>
-</nav>
+
+  <!-- Barra de navegación principal -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">EmpresaPro</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCorp">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navCorp">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Contacto</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm px-3" href="#">Pedir presupuesto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
 
 
-<!-- ==================== 2. HERO 2 COLUMNAS (TEXTO + IMAGEN) ==================== -->
+<!-- =========================================================================
+     GRUPO 2: HERO / PORTADAS
+     ========================================================================= -->
+
+<!-- ==================== 2A. HERO 2 COLUMNAS (TEXTO + IMAGEN) ==================== -->
 <section class="py-5 bg-light">
   <div class="container">
     <div class="row align-items-center g-5">
@@ -69,18 +233,19 @@
         </div>
       </div>
       <div class="col-12 col-lg-6">
-        <img src="img/hero.jpg" alt="Imagen destacada" class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover">
+        <img src="img/hero.jpg" alt="Imagen destacada" class="img-fluid rounded-4 shadow-sm w-100 object-fit-cover" />
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ==================== 3. HERO CON IMAGEN DE FONDO Y OVERLAY ==================== -->
+<!-- ==================== 2B. HERO CON IMAGEN DE FONDO Y OVERLAY OSCURO ==================== -->
+<!-- Requiere .hero-overlay de chuleta-css.css -->
 <section class="hero-overlay text-white d-flex align-items-center">
   <div class="container position-relative z-1 py-5 text-center">
     <h1 class="display-4 fw-bold mb-3">Hero con fondo completo</h1>
-    <p class="lead mx-auto mb-4" style="max-width: 600px;">
+    <p class="lead mx-auto mb-4" style="max-width: 600px">
       Texto legible sobre imagen gracias al degradado oscuro en CSS (.hero-overlay).
     </p>
     <a href="#" class="btn btn-light btn-lg px-4 fw-semibold">Explorar</a>
@@ -88,7 +253,28 @@
 </section>
 
 
-<!-- ==================== 4. GRID DE CARDS RESPONSIVE (1 / 2 / 3 COLS) ==================== -->
+<!-- ==================== 2C. HERO CENTRADO CON FORMULARIO / BUSCADOR ==================== -->
+<section class="py-5 bg-dark text-white text-center">
+  <div class="container py-4">
+    <span class="badge rounded-pill text-bg-warning mb-3">Lanzamiento 2026</span>
+    <h1 class="display-5 fw-bold mb-3">Encuentra todo lo que necesitas en segundos</h1>
+    <p class="lead text-white-50 mx-auto mb-4" style="max-width: 620px">
+      Ideal para portales, buscadores, academias o landing pages con llamada a la acción directa.
+    </p>
+    <form class="d-flex flex-column flex-sm-row gap-2 justify-content-center mx-auto" style="max-width: 520px">
+      <input type="email" class="form-control form-control-lg" placeholder="Introduce tu correo electrónico" />
+      <button type="submit" class="btn btn-primary btn-lg flex-shrink-0 px-4">Empezar gratis</button>
+    </form>
+  </div>
+</section>
+
+
+<!-- =========================================================================
+     GRUPO 3: TARJETAS DE DISTINTO TIPO
+     ========================================================================= -->
+
+<!-- ==================== 3A. TARJETA VERTICAL ESTÁNDAR (GRID 1 / 2 / 3 COLS) ==================== -->
+<!-- h-100 + d-flex flex-column + flex-grow-1 igualan todas las tarjetas y alinean los botones abajo -->
 <section class="py-5">
   <div class="container">
     <div class="d-flex justify-content-between align-items-end mb-4">
@@ -102,7 +288,9 @@
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       <div class="col">
         <article class="card h-100 border-0 shadow-sm card-hover">
-          <img src="img/card-1.jpg" class="card-img-top img-cover-16-9" alt="Tarjeta 1">
+          <div class="img-zoom-wrap rounded-top">
+            <img src="img/card-1.jpg" class="card-img-top img-cover-16-9" alt="Tarjeta 1" />
+          </div>
           <div class="card-body d-flex flex-column">
             <span class="text-uppercase small fw-semibold text-primary mb-1">Categoría</span>
             <h3 class="card-title h5 fw-bold">Título de la tarjeta</h3>
@@ -119,14 +307,215 @@
 </section>
 
 
-<!-- ==================== 5. LISTA / RANKING HORIZONTAL (ESTILO CHARTS) ==================== -->
+<!-- ==================== 3B. TARJETA HORIZONTAL OFERTA (ESTILO BOOKING) ==================== -->
+<!-- Requiere .tarjeta-horizontal y .tarjeta-horizontal-texto de chuleta-css.css -->
+<section class="py-4">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <article class="tarjeta-horizontal h-100">
+          <div class="tarjeta-horizontal-texto">
+            <span class="small text-secondary mb-1">Oferta de temporada</span>
+            <h3 class="h5 fw-bold mb-2">Ahorra un 15 % en tu próxima reserva</h3>
+            <p class="small text-secondary mb-3">
+              Escápate por menos reservando antes de fin de mes en alojamientos seleccionados.
+            </p>
+            <a href="#" class="btn btn-primary btn-sm align-self-start mt-auto">Buscar ofertas</a>
+          </div>
+          <img src="img/oferta.jpg" alt="Oferta destacada" />
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 3C. TARJETA CON IMAGEN DE FONDO + DEGRADADO + BANDERA ==================== -->
+<!-- Requiere .tarjeta-foto-fondo de chuleta-css.css -->
+<div
+  class="tarjeta-foto-fondo"
+  style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.15)), url('img/madrid.jpg')">
+  <h3 class="h4 fw-bold d-flex align-items-center gap-2 mb-0">
+    Madrid
+    <img src="img/bandera-es.png" alt="España" width="24" height="18" />
+  </h3>
+  <span class="badge text-bg-dark bg-opacity-75 align-self-start">1.240 alojamientos</span>
+</div>
+
+
+<!-- ==================== 3D. TARJETA DE PRODUCTO / ALOJAMIENTO (FAVORITO + NOTA + PRECIO) ==================== -->
+<!-- Requiere .tarjeta-alojamiento, .btn-favorito, .badge-flotante, .nota-badge y .precio-bloque -->
+<article class="tarjeta-alojamiento h-100">
+  <div class="tarjeta-alojamiento-media img-zoom-wrap">
+    <img src="img/hotel-1.jpg" alt="Aparthotel Stare Miasto" />
+    <span class="badge-flotante">Genius</span>
+    <button type="button" class="btn-favorito" aria-label="Guardar en favoritos">
+      <i class="bi bi-heart"></i>
+    </button>
+  </div>
+
+  <div class="tarjeta-alojamiento-cuerpo">
+    <h3 class="h6 fw-bold mb-1">Aparthotel Stare Miasto</h3>
+    <p class="small text-secondary mb-2">Centro histórico, Cracovia</p>
+
+    <!-- Bloque de puntuación -->
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <span class="nota-badge">8,9</span>
+      <span class="small fw-semibold">Fabuloso</span>
+      <span class="small text-secondary">· 1.842 comentarios</span>
+    </div>
+
+    <!-- Bloque de precio pegado abajo -->
+    <div class="precio-bloque">
+      <span class="small text-secondary d-block">A partir de</span>
+      <span class="precio-tachado">150 €</span>
+      <span class="precio-actual">118 €</span>
+    </div>
+  </div>
+</article>
+
+
+<!-- ==================== 3E. TARJETAS DE VENTAJAS / CARACTERÍSTICAS CON ICONO ==================== -->
+<!-- Requiere .tarjeta-ventaja y .tarjeta-ventaja-icono de chuleta-css.css -->
+<section class="py-4">
+  <div class="container">
+    <h2 class="h4 fw-bold mb-3">¿Por qué elegirnos?</h2>
+    <div class="row g-3">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-ventaja h-100">
+          <div class="tarjeta-ventaja-icono"><i class="bi bi-calendar-check"></i></div>
+          <h3 class="h6 fw-bold mb-0">Cancelación gratuita</h3>
+          <p class="small text-secondary mb-0">Cambia o cancela tu reserva sin gastos en la mayoría de opciones.</p>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-ventaja h-100">
+          <div class="tarjeta-ventaja-icono"><i class="bi bi-chat-heart"></i></div>
+          <h3 class="h6 fw-bold mb-0">Opiniones verificadas</h3>
+          <p class="small text-secondary mb-0">Más de 300 millones de valoraciones reales de clientes.</p>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-ventaja h-100">
+          <div class="tarjeta-ventaja-icono"><i class="bi bi-shield-check"></i></div>
+          <h3 class="h6 fw-bold mb-0">Pago 100 % seguro</h3>
+          <p class="small text-secondary mb-0">Tus datos protegidos con cifrado bancario en cada operación.</p>
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <div class="tarjeta-ventaja h-100">
+          <div class="tarjeta-ventaja-icono"><i class="bi bi-headset"></i></div>
+          <h3 class="h6 fw-bold mb-0">Soporte 24/7</h3>
+          <p class="small text-secondary mb-0">Equipo disponible todos los días del año en tu idioma.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 3F. TARJETAS DE PRECIOS / PLANES (PRICING TABLE) ==================== -->
+<!-- Requiere .card-precio y .card-precio.destacado de chuleta-css.css -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-12 col-md-4">
+        <div class="card-precio h-100">
+          <h3 class="h5 fw-bold">Básico</h3>
+          <p class="small text-secondary">Para proyectos personales</p>
+          <p class="display-6 fw-bold my-3">9 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
+            <li><i class="bi bi-check-lg text-success me-1"></i> 1 proyecto activo</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> 10 GB de almacenamiento</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> Soporte por correo</li>
+          </ul>
+          <a href="#" class="btn btn-outline-primary w-100 mt-auto">Elegir plan</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card-precio destacado h-100">
+          <span class="badge text-bg-primary align-self-start mb-2">Más popular</span>
+          <h3 class="h5 fw-bold">Profesional</h3>
+          <p class="small text-secondary">Ideal para equipos y negocios</p>
+          <p class="display-6 fw-bold my-3">29 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
+            <li><i class="bi bi-check-lg text-success me-1"></i> Proyectos ilimitados</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> 100 GB de almacenamiento</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> Soporte prioritario 24/7</li>
+          </ul>
+          <a href="#" class="btn btn-primary w-100 mt-auto">Empezar ahora</a>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <div class="card-precio h-100">
+          <h3 class="h5 fw-bold">Empresa</h3>
+          <p class="small text-secondary">A medida para grandes equipos</p>
+          <p class="display-6 fw-bold my-3">79 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+          <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
+            <li><i class="bi bi-check-lg text-success me-1"></i> Todo lo del plan Pro</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> Gestor dedicado</li>
+            <li><i class="bi bi-check-lg text-success me-1"></i> SLA garantizado 99,9 %</li>
+          </ul>
+          <a href="#" class="btn btn-outline-primary w-100 mt-auto">Contactar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 3G. TARJETA DE TESTIMONIO / RESEÑA ==================== -->
+<!-- Requiere .card-testimonio y .avatar-circulo de chuleta-css.css -->
+<article class="card-testimonio h-100">
+  <div class="text-warning small">
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+    <i class="bi bi-star-fill"></i>
+  </div>
+  <p class="small mb-0 flex-grow-1">
+    “La reserva fue rapidísima, el alojamiento era exactamente igual que en las fotos y nos ahorramos un 15 % con Genius.”
+  </p>
+  <div class="d-flex align-items-center gap-2 pt-2 border-top">
+    <img src="img/avatar.jpg" alt="Laura Gómez" class="avatar-circulo" />
+    <div>
+      <p class="small fw-bold mb-0">Laura Gómez</p>
+      <p class="small text-secondary mb-0">Madrid, España</p>
+    </div>
+  </div>
+</article>
+
+
+<!-- =========================================================================
+     GRUPO 4: GRIDS ASIMÉTRICOS Y LISTADOS
+     ========================================================================= -->
+
+<!-- ==================== 4A. GRID ASIMÉTRICO 2 + 3 (ESTILO DESTINOS DE MODA) ==================== -->
+<!-- Fila arriba: 2 cajas col-md-6 (50% cada una). Fila abajo: 3 cajas col-md-4 (33% cada una) -->
+<section class="py-4">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-12 col-md-6"><div class="tarjeta-foto-fondo h-100">Destino 1 (50%)</div></div>
+      <div class="col-12 col-md-6"><div class="tarjeta-foto-fondo h-100">Destino 2 (50%)</div></div>
+      <div class="col-12 col-md-4"><div class="tarjeta-foto-fondo h-100">Destino 3 (33%)</div></div>
+      <div class="col-12 col-md-4"><div class="tarjeta-foto-fondo h-100">Destino 4 (33%)</div></div>
+      <div class="col-12 col-md-4"><div class="tarjeta-foto-fondo h-100">Destino 5 (33%)</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 4B. LISTA / RANKING HORIZONTAL (ESTILO CHARTS) ==================== -->
 <section class="py-5">
   <div class="container">
     <h2 class="fw-bold mb-4">Top elementos</h2>
     <div class="list-group list-group-flush">
       <a href="#" class="list-group-item list-group-item-action py-3 d-flex align-items-center gap-3">
-        <span class="fs-4 fw-bold text-secondary" style="min-width: 2rem;">1</span>
-        <img src="img/thumb.jpg" alt="Portada" width="56" height="56" class="rounded object-fit-cover flex-shrink-0">
+        <span class="fs-4 fw-bold text-secondary" style="min-width: 2rem">1</span>
+        <img src="img/thumb.jpg" alt="Portada" width="56" height="56" class="rounded object-fit-cover flex-shrink-0" />
         <div class="flex-grow-1 min-w-0">
           <h3 class="h6 fw-bold mb-0 text-truncate">Título principal del elemento</h3>
           <p class="small text-secondary mb-0 text-truncate">Autor o subtítulo</p>
@@ -138,22 +527,71 @@
 </section>
 
 
-<!-- ==================== 6. CARRUSEL BOOTSTRAP ==================== -->
+<!-- ==================== 4C. MOSAICO BENTO GRID (CSS GRID) ==================== -->
+<!-- Requiere .bento-grid, .bento-item y .bento-grande de chuleta-css.css -->
+<div class="bento-grid">
+  <article class="bento-item bento-grande" style="background-image: url('img/foto1.jpg')">
+    <span class="badge text-bg-warning align-self-start mb-2">Destacado</span>
+    <h3 class="h4 fw-bold mb-1">Tarjeta grande a la izquierda</h3>
+    <p class="small mb-0 opacity-75">Ocupa las dos filas completas gracias a grid-row: span 2.</p>
+  </article>
+  <article class="bento-item" style="background-image: url('img/foto2.jpg')">
+    <h3 class="h5 fw-bold mb-0">Tarjeta superior derecha</h3>
+  </article>
+  <article class="bento-item" style="background-image: url('img/foto3.jpg')">
+    <h3 class="h5 fw-bold mb-0">Tarjeta inferior derecha</h3>
+  </article>
+</div>
+
+
+<!-- =========================================================================
+     GRUPO 5: CARRUSELES, PESTAÑAS Y COMPONENTES INTERACTIVOS
+     ========================================================================= -->
+
+<!-- ==================== 5A. CARRUSEL HORIZONTAL DESLIZABLE SIN JS (ESTILO BOOKING) ==================== -->
+<!-- Requiere .carrusel y .card-carrusel de chuleta-css.css -->
+<section class="py-5">
+  <div class="container">
+    <h2 class="fw-bold mb-1">Busca por tipo de alojamiento</h2>
+    <p class="text-secondary mb-4">Desliza horizontalmente para ver todas las opciones.</p>
+
+    <div class="carrusel">
+      <a href="#" class="card-carrusel">
+        <img src="img/card-1.jpg" alt="Hoteles" />
+        <h3>Hoteles</h3>
+        <p>1.200 alojamientos</p>
+      </a>
+      <a href="#" class="card-carrusel">
+        <img src="img/card-2.jpg" alt="Apartamentos" />
+        <h3>Apartamentos</h3>
+        <p>850 alojamientos</p>
+      </a>
+      <a href="#" class="card-carrusel">
+        <img src="img/card-3.jpg" alt="Villas" />
+        <h3>Villas</h3>
+        <p>410 alojamientos</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 5B. CARRUSEL DE DIAPOSITIVAS BOOTSTRAP 5 ==================== -->
 <div id="carouselEjemplo" class="carousel slide" data-bs-ride="carousel">
   <div class="carousel-indicators">
     <button type="button" data-bs-target="#carouselEjemplo" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
     <button type="button" data-bs-target="#carouselEjemplo" data-bs-slide-to="1" aria-label="Slide 2"></button>
   </div>
-  <div class="carousel-inner">
+  <div class="carousel-inner rounded-3 overflow-hidden">
     <div class="carousel-item active">
-      <img src="img/slide1.jpg" class="d-block w-100 img-cover-16-9" alt="Slide 1">
-      <div class="carousel-caption d-none d-md-block">
+      <img src="img/slide1.jpg" class="d-block w-100 img-cover-16-9" alt="Slide 1" />
+      <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 px-3">
         <h5>Primer titular</h5>
-        <p>Texto descriptivo del slide.</p>
+        <p class="mb-0">Texto descriptivo del slide.</p>
       </div>
     </div>
     <div class="carousel-item">
-      <img src="img/slide2.jpg" class="d-block w-100 img-cover-16-9" alt="Slide 2">
+      <img src="img/slide2.jpg" class="d-block w-100 img-cover-16-9" alt="Slide 2" />
     </div>
   </div>
   <button class="carousel-control-prev" type="button" data-bs-target="#carouselEjemplo" data-bs-slide="prev">
@@ -167,7 +605,38 @@
 </div>
 
 
-<!-- ==================== 7. ACORDEÓN / PREGUNTAS FRECUENTES ==================== -->
+<!-- ==================== 5C. PESTAÑAS / CHIPS DE FILTRO INTERACTIVAS (BOOTSTRAP 5) ==================== -->
+<!-- Requiere .chips-filtro de chuleta-css.css y bootstrap.bundle.min.js -->
+<section class="py-4">
+  <div class="container">
+    <ul class="nav chips-filtro gap-2 mb-3" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#panel-playa" type="button" role="tab">
+          <i class="bi bi-umbrella"></i> Playa
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#panel-ciudad" type="button" role="tab">
+          <i class="bi bi-buildings"></i> Ciudad
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#panel-montana" type="button" role="tab">
+          <i class="bi bi-tree"></i> Naturaleza
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="panel-playa" role="tabpanel">Contenido de destinos de playa...</div>
+      <div class="tab-pane fade" id="panel-ciudad" role="tabpanel">Contenido de escapadas urbanas...</div>
+      <div class="tab-pane fade" id="panel-montana" role="tabpanel">Contenido de naturaleza y montaña...</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==================== 5D. ACORDEÓN / PREGUNTAS FRECUENTES (FAQ) ==================== -->
 <div class="accordion" id="faqAccordion">
   <div class="accordion-item">
     <h2 class="accordion-header">
@@ -176,9 +645,7 @@
       </button>
     </h2>
     <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-      <div class="accordion-body">
-        Respuesta detallada a la primera pregunta.
-      </div>
+      <div class="accordion-body">Respuesta detallada a la primera pregunta.</div>
     </div>
   </div>
   <div class="accordion-item">
@@ -188,23 +655,83 @@
       </button>
     </h2>
     <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
-      <div class="accordion-body">
-        Respuesta detallada a la segunda pregunta.
+      <div class="accordion-body">Respuesta detallada a la segunda pregunta.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== 5E. MODAL / VENTANA EMERGENTE BOOTSTRAP 5 ==================== -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalEjemplo">
+  Abrir ventana modal
+</button>
+
+<div class="modal fade" id="modalEjemplo" tabindex="-1" aria-labelledby="modalEjemploTitulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="modalEjemploTitulo">Inicia sesión en tu cuenta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body">
+        <label for="modalEmail" class="form-label small fw-semibold">Correo electrónico</label>
+        <input type="email" class="form-control" id="modalEmail" placeholder="tu@correo.com" />
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn btn-primary">Continuar</button>
       </div>
     </div>
   </div>
 </div>
 
 
-<!-- ==================== 8. FORMULARIO / NEWSLETTER ==================== -->
+<!-- ==================== 5F. OFFCANVAS / MENÚ LATERAL DESLIZABLE ==================== -->
+<button class="btn btn-outline-dark" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuLateral">
+  <i class="bi bi-list"></i> Abrir panel lateral
+</button>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="menuLateral" aria-labelledby="menuLateralTitulo">
+  <div class="offcanvas-header border-bottom">
+    <h5 class="offcanvas-title fw-bold" id="menuLateralTitulo">Menú / Carrito</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column gap-3">
+    <a href="#" class="text-decoration-none text-dark fw-semibold">Inicio</a>
+    <a href="#" class="text-decoration-none text-dark fw-semibold">Mis reservas</a>
+    <a href="#" class="text-decoration-none text-dark fw-semibold">Favoritos</a>
+    <a href="#" class="btn btn-primary mt-auto">Cerrar sesión</a>
+  </div>
+</div>
+
+
+<!-- =========================================================================
+     GRUPO 6: BANNERS CTA, FORMULARIOS Y FOOTERS
+     ========================================================================= -->
+
+<!-- ==================== 6A. BANNER PROMOCIONAL CON CÍRCULO DECORATIVO (ESTILO BOOKING) ==================== -->
+<!-- Requiere .banner-circulo, .banner-circulo-contenido y .banner-circulo-media de chuleta-css.css -->
+<div class="banner-circulo">
+  <div class="banner-circulo-contenido">
+    <h2 class="h3 fw-bold mb-2">Encuentra casas para tu próximo viaje</h2>
+    <p class="small opacity-75 mb-3">Apartamentos, villas y alojamientos únicos con cancelación flexible.</p>
+    <a href="#" class="btn btn-light text-primary fw-semibold px-4">Descubre casas</a>
+  </div>
+  <div class="banner-circulo-media">
+    <img src="img/casas.jpeg" alt="Casas vacacionales" class="rounded-3 shadow-sm img-cover-16-9" />
+  </div>
+</div>
+
+
+<!-- ==================== 6B. FORMULARIO DE CONTACTO / REGISTRO RESPONSIVE ==================== -->
 <form class="row g-3" novalidate>
   <div class="col-12 col-md-6">
     <label for="inputNombre" class="form-label">Nombre</label>
-    <input type="text" class="form-control" id="inputNombre" placeholder="Tu nombre" required>
+    <input type="text" class="form-control" id="inputNombre" placeholder="Tu nombre" required />
   </div>
   <div class="col-12 col-md-6">
     <label for="inputEmail" class="form-label">Correo electrónico</label>
-    <input type="email" class="form-control" id="inputEmail" placeholder="nombre@ejemplo.com" required>
+    <input type="email" class="form-control" id="inputEmail" placeholder="nombre@ejemplo.com" required />
   </div>
   <div class="col-12">
     <label for="inputMensaje" class="form-label">Mensaje</label>
@@ -216,15 +743,13 @@
 </form>
 
 
-<!-- ==================== 9. FOOTER MULTICOLUMNA ==================== -->
+<!-- ==================== 6C. FOOTER MULTICOLUMNA OSCURO CON NEWSLETTER ==================== -->
 <footer class="bg-dark text-white py-5 mt-auto">
   <div class="container">
     <div class="row g-4">
       <div class="col-12 col-lg-4">
         <h5 class="fw-bold mb-3">Marca</h5>
-        <p class="text-white-50 small">
-          Descripción breve de la empresa o proyecto.
-        </p>
+        <p class="text-white-50 small">Descripción breve de la empresa o proyecto.</p>
       </div>
       <div class="col-6 col-md-4 col-lg-2">
         <h6 class="text-uppercase small fw-bold mb-3">Producto</h6>
@@ -244,18 +769,72 @@
       <div class="col-12 col-md-4 col-lg-4">
         <h6 class="text-uppercase small fw-bold mb-3">Newsletter</h6>
         <form class="d-flex gap-2">
-          <input type="email" class="form-control form-control-sm" placeholder="Tu email">
+          <input type="email" class="form-control form-control-sm" placeholder="Tu email" />
           <button type="submit" class="btn btn-primary btn-sm flex-shrink-0">Suscribir</button>
         </form>
       </div>
     </div>
-    <hr class="border-secondary my-4">
+    <hr class="border-secondary my-4" />
     <div class="d-flex flex-column flex-sm-row justify-content-between small text-white-50">
       <span>&copy; 2026 Marca. Todos los derechos reservados.</span>
       <div class="d-flex gap-3 mt-2 mt-sm-0">
         <a href="#" class="text-white-50">Privacidad</a>
         <a href="#" class="text-white-50">Términos</a>
       </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ==================== 6D. FOOTER CLARO 5 COLUMNAS + NOTAS LEGALES (ESTILO BOOKING) ==================== -->
+<footer class="bg-light border-top pt-5 pb-4 mt-auto">
+  <div class="container">
+    <!-- row-cols-2 en móvil, 3 en tablet y 5 en escritorio: 5 columnas iguales automáticamente -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-4 mb-4">
+      <div class="col">
+        <h6 class="fw-bold small mb-3">Ayuda</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a href="#" class="text-reset text-decoration-none">Gestiona tus viajes</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Atención al cliente</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Centro de seguridad</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h6 class="fw-bold small mb-3">Descubre</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a href="#" class="text-reset text-decoration-none">Programa Genius</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Ofertas de temporada</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Artículos de viaje</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h6 class="fw-bold small mb-3">Términos y configuración</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a href="#" class="text-reset text-decoration-none">Privacidad y cookies</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Términos y condiciones</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Accesibilidad</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h6 class="fw-bold small mb-3">Colaboradores</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a href="#" class="text-reset text-decoration-none">Acceso a la extranet</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Registra tu alojamiento</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Afíliate</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h6 class="fw-bold small mb-3">Acerca de</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 small text-secondary">
+          <li><a href="#" class="text-reset text-decoration-none">Sobre nosotros</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Cómo trabajamos</a></li>
+          <li><a href="#" class="text-reset text-decoration-none">Empleo</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-top pt-3 text-center small text-secondary">
+      <p class="mb-1">Copyright &copy; 1996–2026 Marca S.L. Todos los derechos reservados.</p>
     </div>
   </div>
 </footer>

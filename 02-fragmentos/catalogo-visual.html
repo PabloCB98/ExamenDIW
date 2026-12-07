@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catálogo Visual de Plantillas - Examen DIW</title>
+
+    <!-- Bootstrap 5.3.3 CSS (CDN) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local sin internet: descomentar la línea de abajo si falla el CDN -->
+    <!-- <link rel="stylesheet" href="../01-plantilla-base/css/bootstrap.min.css" /> -->
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Enlazamos directamente nuestra chuleta CSS para ver los estilos reales -->
+    <link rel="stylesheet" href="chuleta-css.css" />
+
+    <!-- Estilos solo para el marco de presentación del catálogo -->
+    <style>
+      body {
+        background-color: #f3f5f8;
+        color: #1a1a1a;
+      }
+
+      .barra-catalogo {
+        background-color: #0f172a;
+        color: #ffffff;
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .barra-catalogo a {
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 50px;
+        white-space: nowrap;
+      }
+
+      .barra-catalogo a:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+        color: #ffffff;
+      }
+
+      .grupo-titulo {
+        scroll-margin-top: 72px;
+        margin-top: 48px;
+        margin-bottom: 18px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #cbd5e1;
+      }
+
+      .demo-caja {
+        background-color: #ffffff;
+        border: 1px solid #dbe2ea;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 28px;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      }
+
+      .demo-cabecera {
+        background-color: #f8fafc;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 12px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .demo-codigo {
+        background-color: #003b95;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+
+      .demo-ref {
+        font-size: 12px;
+        color: #475569;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .demo-cuerpo {
+        padding: 20px;
+      }
+
+      .demo-cuerpo-flush {
+        padding: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== ÍNDICE RÁPIDO FIJO ARRIBA ==================== -->
+    <nav class="barra-catalogo py-2">
+      <div class="container d-flex justify-content-between align-items-center gap-3 overflow-auto">
+        <span class="fw-bold small text-warning text-nowrap"><i class="bi bi-grid-1x2-fill me-1"></i> Catálogo DIW</span>
+        <div class="d-flex gap-1">
+          <a href="#grupo-headers">1. Headers</a>
+          <a href="#grupo-heroes">2. Heroes</a>
+          <a href="#grupo-tarjetas">3. Tarjetas (7 tipos)</a>
+          <a href="#grupo-grids">4. Grids y Listas</a>
+          <a href="#grupo-interactivos">5. Interactivos</a>
+          <a href="#grupo-footers">6. Banners, Forms y Footers</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      <!-- Introducción rápida -->
+      <div class="alert alert-primary border-0 shadow-sm rounded-3 mb-4">
+        <h1 class="h4 fw-bold mb-1">Catálogo Visual de Fragmentos para el Examen DIW</h1>
+        <p class="small mb-0">
+          Mira aquí qué diseño se parece al examen, apunta su código (ej. <strong>1C</strong>, <strong>3D</strong>, <strong>5C</strong>) y copia el
+          código limpio desde <code>02-fragmentos/bloques-html.html</code> + <code>02-fragmentos/chuleta-css.css</code>.
+        </p>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 1: ENCABEZADOS / HEADERS
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-headers">1. Plantillas de Encabezados / Headers</h2>
+
+      <!-- 1A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 1A</span>
+            <strong class="small">Navbar clásica responsive Bootstrap (logo + dropdown + buscador + CTA)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #1A · Bootstrap puro</span>
+        </div>
+        <div class="demo-cuerpo-flush">
+          <nav class="navbar navbar-expand-lg bg-white">
+            <div class="container">
+              <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+                <i class="bi bi-layers-fill text-primary"></i>
+                <span>Marca</span>
+              </a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav1A">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="demoNav1A">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                  <li class="nav-item"><a class="nav-link active" href="#">Inicio</a></li>
+                  <li class="nav-item"><a class="nav-link" href="#">Características</a></li>
+                  <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Más</a>
+                    <ul class="dropdown-menu">
+                      <li><a class="dropdown-item" href="#">Opción 1</a></li>
+                      <li><a class="dropdown-item" href="#">Opción 2</a></li>
+                    </ul>
+                  </li>
+                </ul>
+                <form class="d-flex me-lg-3 mb-2 mb-lg-0" role="search">
+                  <input class="form-control form-control-sm me-2" type="search" placeholder="Buscar..." />
+                  <button class="btn btn-outline-dark btn-sm" type="submit">Buscar</button>
+                </form>
+                <div class="d-flex gap-2">
+                  <a href="#" class="btn btn-outline-secondary btn-sm">Entrar</a>
+                  <a href="#" class="btn btn-primary btn-sm">Empezar</a>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- 1B -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 1B</span>
+            <strong class="small">Header minimalista efecto cristal + franja promo (estilo Apple)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #1B · chuleta-css.css §4A</span>
+        </div>
+        <div class="demo-cuerpo-flush">
+          <div class="navbar-glass">
+            <nav class="nav-apple-enlaces">
+              <a href="#" class="fw-bold"><i class="bi bi-apple"></i></a>
+              <a href="#">Tienda</a>
+              <a href="#">Mac</a>
+              <a href="#">iPad</a>
+              <a href="#">iPhone</a>
+              <a href="#">Soporte</a>
+              <a href="#"><i class="bi bi-search"></i></a>
+              <a href="#"><i class="bi bi-bag"></i></a>
+            </nav>
+          </div>
+          <div class="bg-light text-center py-2 px-3 small">
+            Financiación flexible en 12 cuotas sin intereses. <a href="#" class="text-primary fw-semibold">Comprar &rsaquo;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1C -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 1C</span>
+            <strong class="small">Header 2 pisos con pestañas + buscador flotante (estilo Booking)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #1C · chuleta-css.css §4B</span>
+        </div>
+        <div class="demo-cuerpo-flush pb-4">
+          <div class="header-dos-pisos px-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+              <span class="fs-4 fw-bold text-white">Booking.com</span>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="#" class="btn btn-sm text-white fw-semibold">EUR</a>
+                <a href="#" class="btn btn-sm text-white fw-semibold">Registra tu alojamiento</a>
+                <a href="#" class="btn btn-sm btn-light text-primary fw-semibold">Inicia sesión</a>
+              </div>
+            </div>
+            <div class="barra-categorias mb-3">
+              <a href="#" class="pill-categoria activa"><i class="bi bi-building"></i> Alojamiento</a>
+              <a href="#" class="pill-categoria"><i class="bi bi-airplane"></i> Vuelos</a>
+              <a href="#" class="pill-categoria"><i class="bi bi-car-front"></i> Alquiler de coches</a>
+              <a href="#" class="pill-categoria"><i class="bi bi-ticket-perforated"></i> Atracciones</a>
+            </div>
+            <h3 class="fw-bold mb-1">Encuentra tu próxima estancia</h3>
+            <p class="opacity-75 mb-0">Busca ofertas en hoteles, casas y mucho más...</p>
+          </div>
+          <div class="px-4">
+            <div class="buscador-flotante">
+              <div class="campo-buscador">
+                <i class="bi bi-search text-secondary"></i>
+                <span class="small text-secondary">¿Adónde vas?</span>
+              </div>
+              <div class="campo-buscador">
+                <i class="bi bi-calendar3 text-secondary"></i>
+                <span class="small text-secondary">Fecha entrada — Fecha salida</span>
+              </div>
+              <div class="campo-buscador">
+                <i class="bi bi-person text-secondary"></i>
+                <span class="small text-secondary">2 adultos · 0 niños · 1 hab.</span>
+              </div>
+              <button type="button" class="btn-buscar">Buscar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1D -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 1D</span>
+            <strong class="small">Header corporativo con topbar de contacto + navbar principal</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #1D · chuleta-css.css §4C</span>
+        </div>
+        <div class="demo-cuerpo-flush">
+          <div class="topbar-info px-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div class="d-flex gap-3">
+                <span><i class="bi bi-telephone me-1"></i> +34 900 123 456</span>
+                <span><i class="bi bi-envelope me-1"></i> hola@empresa.es</span>
+              </div>
+              <div class="d-flex gap-3">
+                <a href="#"><i class="bi bi-instagram"></i></a>
+                <a href="#"><i class="bi bi-linkedin"></i></a>
+                <a href="#"><i class="bi bi-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+          <nav class="navbar navbar-expand-lg bg-white px-3">
+            <div class="container-fluid">
+              <a class="navbar-brand fw-bold text-primary" href="#">EmpresaPro</a>
+              <div class="d-flex align-items-center gap-3">
+                <a class="nav-link active small fw-semibold" href="#">Inicio</a>
+                <a class="nav-link small" href="#">Servicios</a>
+                <a class="nav-link small" href="#">Proyectos</a>
+                <a class="btn btn-primary btn-sm px-3" href="#">Presupuesto</a>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 2: HERO / PORTADAS
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-heroes">2. Plantillas de Hero / Portadas</h2>
+
+      <!-- 2A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 2A</span>
+            <strong class="small">Hero 2 columnas (texto + CTA a la izquierda, imagen a la derecha)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #2A · Bootstrap Grid</span>
+        </div>
+        <div class="demo-cuerpo bg-light">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-6">
+              <span class="badge text-bg-primary mb-2">Novedad</span>
+              <h3 class="display-6 fw-bold mb-2">Titular principal claro y directo</h3>
+              <p class="text-secondary mb-3">Subtítulo breve que explica la propuesta de valor en una o dos líneas.</p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="#" class="btn btn-primary px-4">Acción principal</a>
+                <a href="#" class="btn btn-outline-dark px-4">Saber más</a>
+              </div>
+            </div>
+            <div class="col-12 col-lg-6">
+              <img
+                src="../03-webs-replicadas/booking/img/espana-mallorca.jpg"
+                alt="Demo Hero"
+                class="img-fluid rounded-4 shadow-sm img-cover-16-9" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2B -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 2B</span>
+            <strong class="small">Hero con imagen de fondo completa + overlay degradado oscuro</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #2B · chuleta-css.css §5</span>
+        </div>
+        <div class="demo-cuerpo-flush">
+          <section
+            class="hero-overlay text-white d-flex align-items-center"
+            style="min-height: 300px; background-image: url('../03-webs-replicadas/booking/img/esqui-sierra-nevada.jpg')">
+            <div class="container position-relative z-1 py-5 text-center">
+              <h3 class="display-6 fw-bold mb-2">Hero con fondo fotográfico completo</h3>
+              <p class="mx-auto mb-3 opacity-75" style="max-width: 560px">
+                El pseudoelemento ::before aplica un degradado oscuro para que el texto blanco siempre sea legible.
+              </p>
+              <a href="#" class="btn btn-light px-4 fw-semibold">Explorar destinos</a>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- 2C -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 2C</span>
+            <strong class="small">Hero centrado oscuro con formulario / suscripción integrado</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #2C · Bootstrap puro</span>
+        </div>
+        <div class="demo-cuerpo bg-dark text-white text-center py-5">
+          <span class="badge rounded-pill text-bg-warning mb-2">Lanzamiento 2026</span>
+          <h3 class="display-6 fw-bold mb-2">Encuentra todo lo que necesitas en segundos</h3>
+          <p class="text-white-50 mx-auto mb-4" style="max-width: 540px">
+            Ideal para landing pages, newsletters, plataformas SaaS o portales de formación.
+          </p>
+          <form class="d-flex flex-column flex-sm-row gap-2 justify-content-center mx-auto" style="max-width: 480px">
+            <input type="email" class="form-control" placeholder="Introduce tu correo electrónico" />
+            <button type="button" class="btn btn-primary flex-shrink-0 px-4">Empezar gratis</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 3: TARJETAS DE DISTINTO TIPO (7 TIPOS)
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-tarjetas">3. Plantillas de Tarjetas de Distinto Tipo (7 variantes)</h2>
+
+      <!-- 3A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3A</span>
+            <strong class="small">Tarjeta vertical estándar (1 / 2 / 3 cols con altura igualada h-100)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3A · chuleta-css.css §3 y §6</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col">
+              <article class="card h-100 border-0 shadow-sm card-hover">
+                <div class="img-zoom-wrap rounded-top">
+                  <img src="../03-webs-replicadas/booking/img/uk-edimburgo.jpg" class="card-img-top img-cover-16-9" alt="Edimburgo" />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <span class="text-uppercase small fw-semibold text-primary mb-1">Guía de viaje</span>
+                  <h4 class="card-title h6 fw-bold">Qué ver en Edimburgo en 3 días</h4>
+                  <p class="card-text text-secondary small flex-grow-1">Ruta completa por el castillo, Royal Mile y miradores.</p>
+                  <a href="#" class="btn btn-outline-primary btn-sm align-self-start">Leer artículo</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100 border-0 shadow-sm card-hover">
+                <div class="img-zoom-wrap rounded-top">
+                  <img src="../03-webs-replicadas/booking/img/uk-oxford.jpg" class="card-img-top img-cover-16-9" alt="Oxford" />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <span class="text-uppercase small fw-semibold text-primary mb-1">Cultura</span>
+                  <h4 class="card-title h6 fw-bold">Las universidades históricas de Oxford</h4>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Incluso con textos más largos de varias líneas, el botón de todas las tarjetas queda siempre alineado abajo.
+                  </p>
+                  <a href="#" class="btn btn-outline-primary btn-sm align-self-start">Leer artículo</a>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100 border-0 shadow-sm card-hover">
+                <div class="img-zoom-wrap rounded-top">
+                  <img src="../03-webs-replicadas/booking/img/espana-sansebastian.jpg" class="card-img-top img-cover-16-9" alt="San Sebastián" />
+                </div>
+                <div class="card-body d-flex flex-column">
+                  <span class="text-uppercase small fw-semibold text-primary mb-1">Gastronomía</span>
+                  <h4 class="card-title h6 fw-bold">Escapada de pintxos a San Sebastián</h4>
+                  <p class="card-text text-secondary small flex-grow-1">Bahía de La Concha y casco antiguo en fin de semana.</p>
+                  <a href="#" class="btn btn-outline-primary btn-sm align-self-start">Leer artículo</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3B -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3B</span>
+            <strong class="small">Tarjeta horizontal oferta (texto + botón a la izquierda, foto cuadrada derecha)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3B · chuleta-css.css §7A</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <article class="tarjeta-horizontal h-100">
+                <div class="tarjeta-horizontal-texto">
+                  <span class="small text-secondary mb-1">Oferta de finales de año</span>
+                  <h4 class="h6 fw-bold mb-1">Ahorra un 15 % en tu próxima reserva</h4>
+                  <p class="small text-secondary mb-3">Reserva antes de fin de mes en miles de alojamientos.</p>
+                  <a href="#" class="btn btn-primary btn-sm align-self-start mt-auto">Buscar ofertas</a>
+                </div>
+                <img src="../03-webs-replicadas/booking/img/imagenOferta1.jpeg" alt="Oferta 1" />
+              </article>
+            </div>
+            <div class="col-12 col-md-6">
+              <article class="tarjeta-horizontal h-100">
+                <div class="tarjeta-horizontal-texto">
+                  <span class="small text-secondary mb-1">Escapada rápida</span>
+                  <h4 class="h6 fw-bold mb-1">-20 % en fines de semana</h4>
+                  <p class="small text-secondary mb-3">Cancelación gratuita y desayuno incluido en hoteles seleccionados.</p>
+                  <a href="#" class="btn btn-primary btn-sm align-self-start mt-auto">Descubrir</a>
+                </div>
+                <img src="../03-webs-replicadas/booking/img/imagenOferta2.jpeg" alt="Oferta 2" />
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3C -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3C</span>
+            <strong class="small">Tarjeta con foto de fondo + degradado + texto encima + badge</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3C · chuleta-css.css §7B</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div
+                class="tarjeta-foto-fondo"
+                style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/madrid.jpg')">
+                <h4 class="fw-bold mb-0">Madrid</h4>
+                <span class="badge text-bg-dark bg-opacity-75 align-self-start">4.210 alojamientos</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div
+                class="tarjeta-foto-fondo"
+                style="background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/roma.jpg')">
+                <h4 class="fw-bold mb-0">Roma</h4>
+                <span class="badge text-bg-dark bg-opacity-75 align-self-start">11.230 alojamientos</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3D</span>
+            <strong class="small">Tarjeta de producto / alojamiento (corazón favorito + badge + nota + precio)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3D · chuleta-css.css §7C</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="tarjeta-alojamiento h-100">
+                <div class="tarjeta-alojamiento-media img-zoom-wrap">
+                  <img src="../03-webs-replicadas/booking/img/casa-destacada-1.jpg" alt="Aparthotel" />
+                  <span class="badge-flotante">Genius</span>
+                  <button type="button" class="btn-favorito" aria-label="Favorito"><i class="bi bi-heart"></i></button>
+                </div>
+                <div class="tarjeta-alojamiento-cuerpo">
+                  <h4 class="h6 fw-bold mb-1">Aparthotel Stare Miasto</h4>
+                  <p class="small text-secondary mb-2">Centro histórico, Cracovia</p>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="nota-badge">8,9</span>
+                    <span class="small fw-semibold">Fabuloso</span>
+                    <span class="small text-secondary">· 1.842 comentarios</span>
+                  </div>
+                  <div class="precio-bloque">
+                    <span class="small text-secondary d-block">A partir de</span>
+                    <span class="precio-tachado">150 €</span>
+                    <span class="precio-actual">118 €</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="tarjeta-alojamiento h-100">
+                <div class="tarjeta-alojamiento-media img-zoom-wrap">
+                  <img src="../03-webs-replicadas/booking/img/casa-destacada-2.jpg" alt="Cheval Three Quays" />
+                  <span class="badge-flotante bg-success">-20 % Oferta</span>
+                  <button type="button" class="btn-favorito" aria-label="Favorito"><i class="bi bi-heart"></i></button>
+                </div>
+                <div class="tarjeta-alojamiento-cuerpo">
+                  <h4 class="h6 fw-bold mb-1">Cheval Three Quays</h4>
+                  <p class="small text-secondary mb-2">City de Londres, Reino Unido</p>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="nota-badge">9,4</span>
+                    <span class="small fw-semibold">Fantástico</span>
+                    <span class="small text-secondary">· 784 comentarios</span>
+                  </div>
+                  <div class="precio-bloque">
+                    <span class="small text-secondary d-block">A partir de</span>
+                    <span class="precio-actual">265 €</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-4">
+              <article class="tarjeta-alojamiento h-100">
+                <div class="tarjeta-alojamiento-media img-zoom-wrap">
+                  <img src="../03-webs-replicadas/booking/img/villas.jpeg" alt="Villa Mallorca" />
+                  <span class="badge-flotante">Destacado</span>
+                  <button type="button" class="btn-favorito" aria-label="Favorito"><i class="bi bi-heart"></i></button>
+                </div>
+                <div class="tarjeta-alojamiento-cuerpo">
+                  <h4 class="h6 fw-bold mb-1">Villa Sunset Paradise</h4>
+                  <p class="small text-secondary mb-2">Palma de Mallorca, España</p>
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="nota-badge">9,2</span>
+                    <span class="small fw-semibold">Fantástico</span>
+                    <span class="small text-secondary">· 412 comentarios</span>
+                  </div>
+                  <div class="precio-bloque">
+                    <span class="small text-secondary d-block">A partir de</span>
+                    <span class="precio-tachado">230 €</span>
+                    <span class="precio-actual">184 €</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3E -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3E</span>
+            <strong class="small">Tarjetas de ventajas / características con icono (4 columnas)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3E · chuleta-css.css §7D</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="tarjeta-ventaja h-100">
+                <div class="tarjeta-ventaja-icono"><i class="bi bi-calendar-check"></i></div>
+                <h4 class="h6 fw-bold mb-0">Cancelación gratuita</h4>
+                <p class="small text-secondary mb-0">Cambia o cancela tu reserva sin gastos en la mayoría de opciones.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="tarjeta-ventaja h-100">
+                <div class="tarjeta-ventaja-icono"><i class="bi bi-chat-heart"></i></div>
+                <h4 class="h6 fw-bold mb-0">Opiniones verificadas</h4>
+                <p class="small text-secondary mb-0">Más de 300 millones de valoraciones reales de clientes.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="tarjeta-ventaja h-100">
+                <div class="tarjeta-ventaja-icono"><i class="bi bi-shield-check"></i></div>
+                <h4 class="h6 fw-bold mb-0">Pago 100 % seguro</h4>
+                <p class="small text-secondary mb-0">Tus datos protegidos con cifrado bancario en cada operación.</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+              <div class="tarjeta-ventaja h-100">
+                <div class="tarjeta-ventaja-icono"><i class="bi bi-headset"></i></div>
+                <h4 class="h6 fw-bold mb-0">Soporte 24/7</h4>
+                <p class="small text-secondary mb-0">Equipo disponible todos los días del año en tu idioma.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3F -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3F</span>
+            <strong class="small">Tarjetas de precios / planes (Pricing table con plan destacado)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3F · chuleta-css.css §7E</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-md-4">
+              <div class="card-precio h-100">
+                <h4 class="h6 fw-bold">Básico</h4>
+                <p class="small text-secondary">Para proyectos personales</p>
+                <p class="h2 fw-bold my-2">9 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+                  <li><i class="bi bi-check-lg text-success me-1"></i> 1 proyecto activo</li>
+                  <li><i class="bi bi-check-lg text-success me-1"></i> 10 GB almacenamiento</li>
+                </ul>
+                <a href="#" class="btn btn-outline-primary btn-sm w-100 mt-auto">Elegir plan</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="card-precio destacado h-100">
+                <span class="badge text-bg-primary align-self-start mb-2">Más popular</span>
+                <h4 class="h6 fw-bold">Profesional</h4>
+                <p class="small text-secondary">Ideal para equipos y negocios</p>
+                <p class="h2 fw-bold my-2">29 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+                  <li><i class="bi bi-check-lg text-success me-1"></i> Proyectos ilimitados</li>
+                  <li><i class="bi bi-check-lg text-success me-1"></i> Soporte prioritario 24/7</li>
+                </ul>
+                <a href="#" class="btn btn-primary btn-sm w-100 mt-auto">Empezar ahora</a>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div class="card-precio h-100">
+                <h4 class="h6 fw-bold">Empresa</h4>
+                <p class="small text-secondary">Para grandes organizaciones</p>
+                <p class="h2 fw-bold my-2">79 €<span class="fs-6 fw-normal text-secondary">/mes</span></p>
+                <ul class="list-unstyled small d-flex flex-column gap-2 mb-3">
+                  <li><i class="bi bi-check-lg text-success me-1"></i> Todo lo del plan Pro</li>
+                  <li><i class="bi bi-check-lg text-success me-1"></i> Gestor dedicado</li>
+                </ul>
+                <a href="#" class="btn btn-outline-primary btn-sm w-100 mt-auto">Contactar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3G -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3G</span>
+            <strong class="small">Tarjeta de testimonio / reseña de cliente (estrellas + cita + avatar)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3G · chuleta-css.css §7F</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <article class="card-testimonio h-100">
+                <div class="text-warning small">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="small mb-0 flex-grow-1">
+                  “La reserva fue rapidísima, el apartamento era idéntico a las fotos y ahorramos un 15 % con Genius.”
+                </p>
+                <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                  <img src="../03-webs-replicadas/booking/img/imagenOferta1.jpeg" alt="Laura" class="avatar-circulo" />
+                  <div>
+                    <p class="small fw-bold mb-0">Laura Gómez</p>
+                    <p class="small text-secondary mb-0">Madrid, España</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col-12 col-md-6">
+              <article class="card-testimonio h-100">
+                <div class="text-warning small">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                </div>
+                <p class="small mb-0 flex-grow-1">
+                  “Poder cancelar gratis hasta 24 h antes nos salvó el viaje cuando cambió el vuelo. Atención excelente.”
+                </p>
+                <div class="d-flex align-items-center gap-2 pt-2 border-top">
+                  <img src="../03-webs-replicadas/booking/img/imagenOferta2.jpeg" alt="Carlos" class="avatar-circulo" />
+                  <div>
+                    <p class="small fw-bold mb-0">Carlos Ruiz</p>
+                    <p class="small text-secondary mb-0">Valencia, España</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 4: GRIDS ASIMÉTRICOS Y LISTADOS
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-grids">4. Grids Asimétricos, Bento y Rankings</h2>
+
+      <!-- 4A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 4A</span>
+            <strong class="small">Grid asimétrico 2 + 3 (col-md-6 arriba + col-md-4 abajo)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #4A · Bootstrap Grid</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div
+                class="tarjeta-foto-fondo"
+                style="min-height: 150px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/madrid.jpg')">
+                <strong>Madrid (col-md-6)</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div
+                class="tarjeta-foto-fondo"
+                style="min-height: 150px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/londres.jpg')">
+                <strong>Londres (col-md-6)</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div
+                class="tarjeta-foto-fondo"
+                style="min-height: 140px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/paris.jpg')">
+                <strong>París (col-md-4)</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div
+                class="tarjeta-foto-fondo"
+                style="min-height: 140px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/lisboa.jpg')">
+                <strong>Lisboa (col-md-4)</strong>
+              </div>
+            </div>
+            <div class="col-12 col-md-4">
+              <div
+                class="tarjeta-foto-fondo"
+                style="min-height: 140px; background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.1)), url('../03-webs-replicadas/booking/img/roma.jpg')">
+                <strong>Roma (col-md-4)</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4B & 4C -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 4B</span>
+            <strong class="small">Lista / Ranking numerado (estilo Genius Charts / Top Spotify)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #4B · Bootstrap List Group</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="list-group list-group-flush">
+            <a href="#" class="list-group-item list-group-item-action py-2 d-flex align-items-center gap-3">
+              <span class="fs-5 fw-bold text-secondary" style="min-width: 1.5rem">1</span>
+              <img src="../03-webs-replicadas/booking/img/madrid.jpg" alt="1" width="48" height="48" class="rounded object-fit-cover flex-shrink-0" />
+              <div class="flex-grow-1 min-w-0">
+                <h4 class="h6 fw-bold mb-0 text-truncate">Título principal del elemento #1</h4>
+                <p class="small text-secondary mb-0 text-truncate">Subtítulo o autor</p>
+              </div>
+              <span class="badge text-bg-light border">12.4K</span>
+            </a>
+            <a href="#" class="list-group-item list-group-item-action py-2 d-flex align-items-center gap-3">
+              <span class="fs-5 fw-bold text-secondary" style="min-width: 1.5rem">2</span>
+              <img src="../03-webs-replicadas/booking/img/paris.jpg" alt="2" width="48" height="48" class="rounded object-fit-cover flex-shrink-0" />
+              <div class="flex-grow-1 min-w-0">
+                <h4 class="h6 fw-bold mb-0 text-truncate">Título principal del elemento #2</h4>
+                <p class="small text-secondary mb-0 text-truncate">Subtítulo o autor</p>
+              </div>
+              <span class="badge text-bg-light border">9.8K</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 4C</span>
+            <strong class="small">Mosaico Bento Grid (CSS Grid: 1 tarjeta alta + 2 apiladas)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #4C · chuleta-css.css §2</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="bento-grid">
+            <article class="bento-item bento-grande" style="background-image: url('../03-webs-replicadas/booking/img/esqui-andorra.jpg')">
+              <span class="badge text-bg-warning align-self-start mb-2">Destacado</span>
+              <h4 class="fw-bold mb-1">Tarjeta principal (grid-row: span 2)</h4>
+              <p class="small mb-0 opacity-75">Muy usado en portadas editoriales, tiendas de moda y galerías.</p>
+            </article>
+            <article class="bento-item" style="background-image: url('../03-webs-replicadas/booking/img/uk-bath.jpg')">
+              <h4 class="h5 fw-bold mb-0">Bloque superior derecho</h4>
+            </article>
+            <article class="bento-item" style="background-image: url('../03-webs-replicadas/booking/img/espana-mallorca.jpg')">
+              <h4 class="h5 fw-bold mb-0">Bloque inferior derecho</h4>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 5: CARRUSELES, PESTAÑAS Y COMPONENTES INTERACTIVOS
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-interactivos">5. Carruseles, Pestañas y Componentes Interactivos</h2>
+
+      <!-- 5A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 5A</span>
+            <strong class="small">Carrusel horizontal deslizable sin JS (CSS puro con scroll-snap)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #5A · chuleta-css.css §9</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="carrusel">
+            <a href="#" class="card-carrusel">
+              <img src="../03-webs-replicadas/booking/img/hoteles.jpeg" alt="Hoteles" />
+              <h3>Hoteles</h3>
+              <p>1.200 alojamientos</p>
+            </a>
+            <a href="#" class="card-carrusel">
+              <img src="../03-webs-replicadas/booking/img/apartamentos.jpeg" alt="Apartamentos" />
+              <h3>Apartamentos</h3>
+              <p>850 alojamientos</p>
+            </a>
+            <a href="#" class="card-carrusel">
+              <img src="../03-webs-replicadas/booking/img/villas.jpeg" alt="Villas" />
+              <h3>Villas</h3>
+              <p>250 alojamientos</p>
+            </a>
+            <a href="#" class="card-carrusel">
+              <img src="../03-webs-replicadas/booking/img/chalets.jpeg" alt="Chalets" />
+              <h3>Chalets</h3>
+              <p>300 alojamientos</p>
+            </a>
+            <a href="#" class="card-carrusel">
+              <img src="../03-webs-replicadas/booking/img/casas.jpeg" alt="Casas" />
+              <h3>Casas</h3>
+              <p>160 alojamientos</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5C, 5D, 5E, 5F -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloques 5C · 5D · 5E · 5F</span>
+            <strong class="small">Componentes interactivos Bootstrap 5 (pruébalos haciendo clic)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #5C–#5F · chuleta-css.css §10</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="row g-4">
+            <!-- 5C Pestañas -->
+            <div class="col-12 col-lg-6">
+              <p class="small fw-bold text-primary mb-2">5C. Pestañas / Chips de filtro</p>
+              <ul class="nav chips-filtro gap-2 mb-3" role="tablist">
+                <li class="nav-item">
+                  <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#demo-p1" type="button">
+                    <i class="bi bi-umbrella"></i> Playa
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#demo-p2" type="button">
+                    <i class="bi bi-buildings"></i> Ciudad
+                  </button>
+                </li>
+                <li class="nav-item">
+                  <button class="nav-link" data-bs-toggle="pill" data-bs-target="#demo-p3" type="button">
+                    <i class="bi bi-tree"></i> Montaña
+                  </button>
+                </li>
+              </ul>
+              <div class="tab-content p-3 bg-light rounded-3 small">
+                <div class="tab-pane fade show active" id="demo-p1">Destinos de playa: Mallorca, San Sebastián, Málaga y Algarve.</div>
+                <div class="tab-pane fade" id="demo-p2">Escapadas urbanas: Madrid, Londres, París y Roma.</div>
+                <div class="tab-pane fade" id="demo-p3">Rutas de montaña: Sierra Nevada, Baqueira y Picos de Europa.</div>
+              </div>
+
+              <p class="small fw-bold text-primary mt-4 mb-2">5E y 5F. Modal y Panel lateral Offcanvas</p>
+              <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#demoModal">
+                  Abrir Modal (5E)
+                </button>
+                <button type="button" class="btn btn-outline-dark btn-sm" data-bs-toggle="offcanvas" data-bs-target="#demoOffcanvas">
+                  <i class="bi bi-list"></i> Abrir Offcanvas (5F)
+                </button>
+              </div>
+            </div>
+
+            <!-- 5D Acordeón -->
+            <div class="col-12 col-lg-6">
+              <p class="small fw-bold text-primary mb-2">5D. Acordeón / Preguntas frecuentes (FAQ)</p>
+              <div class="accordion" id="demoFaq">
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button py-2 small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#df1">
+                      ¿Puedo cancelar mi reserva gratis?
+                    </button>
+                  </h2>
+                  <div id="df1" class="accordion-collapse collapse show" data-bs-parent="#demoFaq">
+                    <div class="accordion-body small text-secondary">Sí, en la mayoría de alojamientos hasta 24 horas antes.</div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h2 class="accordion-header">
+                    <button class="accordion-button collapsed py-2 small fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#df2">
+                      ¿Cómo funciona el programa Genius?
+                    </button>
+                  </h2>
+                  <div id="df2" class="accordion-collapse collapse" data-bs-parent="#demoFaq">
+                    <div class="accordion-body small text-secondary">Solo necesitas crear una cuenta gratis para ahorrar desde el 10 %.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           GRUPO 6: BANNERS, FORMULARIOS Y FOOTERS
+           ==================================================================== -->
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-footers">6. Banners CTA, Formularios y Footers</h2>
+
+      <!-- 6A -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 6A</span>
+            <strong class="small">Banner promocional con círculo decorativo (CSS ::before + overflow: hidden)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #6A · chuleta-css.css §11</span>
+        </div>
+        <div class="demo-cuerpo">
+          <div class="banner-circulo">
+            <div class="banner-circulo-contenido">
+              <h3 class="h4 fw-bold mb-2">Encuentra casas para tu próximo viaje</h3>
+              <p class="small opacity-75 mb-3">Apartamentos, villas y alojamientos únicos con cancelación flexible.</p>
+              <a href="#" class="btn btn-light text-primary fw-semibold px-4 btn-sm">Descubre casas</a>
+            </div>
+            <div class="banner-circulo-media">
+              <img src="../03-webs-replicadas/booking/img/casas.jpeg" alt="Casas" class="rounded-3 shadow-sm img-cover-16-9" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6B -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 6B</span>
+            <strong class="small">Formulario responsive de contacto / registro</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #6B · Bootstrap Forms</span>
+        </div>
+        <div class="demo-cuerpo">
+          <form class="row g-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-semibold">Nombre</label>
+              <input type="text" class="form-control" placeholder="Tu nombre" />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small fw-semibold">Correo electrónico</label>
+              <input type="email" class="form-control" placeholder="nombre@ejemplo.com" />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold">Mensaje</label>
+              <textarea class="form-control" rows="2" placeholder="Escribe tu consulta..."></textarea>
+            </div>
+            <div class="col-12">
+              <button type="button" class="btn btn-primary btn-sm px-4">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 6D -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloques 6C y 6D</span>
+            <strong class="small">Footers multicolumna (oscuro corporativo 6C / claro 5 columnas estilo Booking 6D)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #6C y #6D · Bootstrap Grid</span>
+        </div>
+        <div class="demo-cuerpo-flush">
+          <footer class="bg-light p-4">
+            <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3 mb-3">
+              <div class="col">
+                <h6 class="fw-bold small mb-2">Ayuda</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                  <li><a href="#" class="text-reset text-decoration-none">Gestiona tus viajes</a></li>
+                  <li><a href="#" class="text-reset text-decoration-none">Atención al cliente</a></li>
+                </ul>
+              </div>
+              <div class="col">
+                <h6 class="fw-bold small mb-2">Descubre</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                  <li><a href="#" class="text-reset text-decoration-none">Programa Genius</a></li>
+                  <li><a href="#" class="text-reset text-decoration-none">Ofertas</a></li>
+                </ul>
+              </div>
+              <div class="col">
+                <h6 class="fw-bold small mb-2">Términos</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                  <li><a href="#" class="text-reset text-decoration-none">Privacidad y cookies</a></li>
+                  <li><a href="#" class="text-reset text-decoration-none">Accesibilidad</a></li>
+                </ul>
+              </div>
+              <div class="col">
+                <h6 class="fw-bold small mb-2">Colaboradores</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                  <li><a href="#" class="text-reset text-decoration-none">Extranet</a></li>
+                  <li><a href="#" class="text-reset text-decoration-none">Registra tu alojamiento</a></li>
+                </ul>
+              </div>
+              <div class="col">
+                <h6 class="fw-bold small mb-2">Acerca de</h6>
+                <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-1">
+                  <li><a href="#" class="text-reset text-decoration-none">Sobre nosotros</a></li>
+                  <li><a href="#" class="text-reset text-decoration-none">Empleo</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="border-top pt-3 text-center small text-secondary">&copy; 2026 Plantilla Examen DIW · Footer 5 columnas (6D)</div>
+          </footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de demostración (5E) -->
+    <div class="modal fade" id="demoModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title fw-bold">Ejemplo de Modal (Bloque 5E)</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            <label class="form-label small fw-semibold">Correo electrónico</label>
+            <input type="email" class="form-control" placeholder="tu@correo.com" />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary btn-sm" data-bs-dismiss="modal">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offcanvas de demostración (5F) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="demoOffcanvas">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold">Panel Lateral (Bloque 5F)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+      </div>
+      <div class="offcanvas-body d-flex flex-column gap-3">
+        <a href="#" class="text-decoration-none text-dark fw-semibold">Inicio</a>
+        <a href="#" class="text-decoration-none text-dark fw-semibold">Mis reservas</a>
+        <a href="#" class="text-decoration-none text-dark fw-semibold">Favoritos</a>
+        <button type="button" class="btn btn-primary mt-auto" data-bs-dismiss="offcanvas">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 Bundle JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local sin internet: -->
+    <!-- <script src="../01-plantilla-base/js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>

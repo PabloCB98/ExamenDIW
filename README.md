@@ -30,7 +30,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 ### Primeros pasos en VS Code (2 minutos)
 
 - **Arrancar vista previa:** clic derecho en `index.html` → **`Open with Live Server`** (o botón **Go Live** abajo a la derecha). Si no está instalado, haz doble clic en `index.html` desde el Explorador y recarga el navegador con **`Ctrl + Shift + R`**.
-- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code (o consulta `02-fragmentos/` y `03-webs-replicadas/apple/` y `genius/`) mientras trabajas en tu copia limpia del examen.
+- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code y abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver todas las plantillas de encabezados, tarjetas y componentes en directo; consulta también `03-webs-replicadas/` (`apple/`, `genius/` y `booking/`) mientras trabajas en tu copia limpia del examen.
 - **Si no funciona internet / CDN de Bootstrap:** descomenta en `index.html` las líneas locales `css/bootstrap.min.css` y `js/bootstrap.bundle.min.js`.
 
 ---
@@ -130,6 +130,31 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 
 ---
 
+## 🧩 Catálogo de plantillas y webs replicadas (qué mirar en el examen)
+
+### 1. Webs completas replicadas y comentadas zona por zona (`03-webs-replicadas/`)
+
+| Web replicada | Ideal si el examen pide... | Técnicas clave que incluye comentadas |
+| :--- | :--- | :--- |
+| **`booking/`** *(12 zonas)* | Portal de viajes / reservas, header 2 pisos, buscador flotante, ofertas, destinos, hoteles con nota y precio, filtros por pestañas y footer de 5 columnas | Header azul 2 pisos + buscador amarillo con `margin-top` negativo, tarjetas horizontales, grid asimétrico `2 + 3`, carrusel horizontal CSS sin JS (`scroll-snap`), pestañas Bootstrap `nav-pills`, tarjetas con corazón/badge/nota/precio, banner con círculo `::before`, footer 5 columnas |
+| **`apple/`** *(7 zonas)* | Landing minimalista de producto, navbar fija efecto cristal, secciones Hero a pantalla completa y grid limpio de 2 columnas | `position: sticky` + `backdrop-filter: blur()`, botones tipo píldora reutilizables, posicionamiento con `calc(50% + 40px)`, grid `col-6` con separación blanca, carrusel Bootstrap con captions, footer legal |
+| **`genius/`** *(7 zonas)* | Revista digital / portal de noticias, ranking musical (Charts), banda oscura a ancho completo y tabla/ranking de comunidad | Navbar sticky amarilla con buscador, noticia destacada con `order-md-*`, separadores verticales, lista ranking horizontal, banda negra full-width, cuadrícula de noticias y footer oscuro con redes y barra A–Z |
+
+### 2. Fragmentos listos para copiar y pegar (`02-fragmentos/`)
+
+> 💡 **Truco visual para el examen:** abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver **todas las plantillas renderizadas** con su código (`1A`, `3D`, `5C`, etc.) y copiar el HTML exacto de `bloques-html.html` + sus estilos de `chuleta-css.css`.
+
+| Grupo | Códigos en `bloques-html.html` | Qué plantillas incluye |
+| :--- | :---: | :--- |
+| **1. Encabezados / Headers** | **`1A` – `1D`** | Navbar clásica responsive Bootstrap (`1A`), Header minimalista cristal estilo Apple (`1B`), Header 2 pisos + buscador flotante estilo Booking (`1C`), Header corporativo con topbar superior (`1D`) |
+| **2. Heroes / Portadas** | **`2A` – `2C`** | Hero 2 columnas texto + foto (`2A`), Hero con imagen de fondo y overlay oscuro (`2B`), Hero centrado oscuro con formulario/suscripción (`2C`) |
+| **3. Tarjetas (7 tipos)** | **`3A` – `3G`** | Tarjeta vertical estándar con `h-100` (`3A`), Tarjeta horizontal oferta (`3B`), Tarjeta con foto de fondo + degradado (`3C`), Tarjeta producto/alojamiento con corazón + badge + nota + precio (`3D`), Tarjetas de ventajas con icono (`3E`), Tarjetas de precios / Pricing (`3F`), Tarjeta de testimonio / reseña (`3G`) |
+| **4. Grids y Listados** | **`4A` – `4C`** | Grid asimétrico `2 + 3` (`4A`), Lista / Ranking horizontal numerado (`4B`), Mosaico Bento Grid en CSS Grid (`4C`) |
+| **5. Interactivos (sin JS propio)** | **`5A` – `5F`** | Carrusel horizontal CSS puro sin JS (`5A`), Carrusel Bootstrap (`5B`), Pestañas / chips interactivos (`5C`), Acordeón FAQ (`5D`), Modal emergente (`5E`), Offcanvas menú lateral / carrito (`5F`) |
+| **6. Banners, Forms y Footers** | **`6A` – `6D`** | Banner promocional con círculo decorativo (`6A`), Formulario responsive (`6B`), Footer oscuro multicolumna con newsletter (`6C`), Footer claro 5 columnas estilo Booking (`6D`) |
+
+---
+
 ## 📁 Estructura del repositorio
 
 ```text
@@ -142,13 +167,14 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 │   │   └── bootstrap.bundle.min.js
 │   ├── img/                  # Imágenes del proyecto (.gitkeep)
 │   └── fonts/                # Fuentes locales (.gitkeep)
-├── 02-fragmentos/            # Bloques limpios para copiar y pegar
-│   ├── bloques-html.html     # Navbar, Hero, Cards, Charts, Carrusel, Acordeón, Form, Footer
-│   └── chuleta-css.css       # Flex/Grid, overlays, object-fit, hovers, line-clamp, glassmorphism
-├── 03-webs-replicadas/       # Proyectos completos de práctica
-│   ├── genius/               # Réplica completa y comentada (index.html, style.css, img/)
-│   ├── apple/                # Réplica completa y comentada (index.html, style.css, img/)
-│   └── booking/
-├── 04-apuntes/               # PDFs de clase (Bootstrap, CSS, Flexbox/Grid)
-└── README.md                 # Esta guía rápida
+├── 02-fragmentos/            # Biblioteca de 27 plantillas listas para copiar y pegar
+│   ├── catalogo-visual.html  # Vista previa visual en navegador con índice y códigos de cada bloque
+│   ├── bloques-html.html     # Headers (1A-1D), Heroes (2A-2C), 7 Tarjetas (3A-3G), Grids, Tabs, Modal, Footers
+│   └── chuleta-css.css       # Estilos de todas las plantillas + utilidades (Flex/Grid, overlays, hovers, clamp)
+├── 03-webs-replicadas/       # Proyectos completos de práctica comentados zona por zona
+│   ├── genius/               # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
+│   ├── apple/                # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
+│   └── booking/              # Réplica completa y comentada (12 zonas: index.html, style.css, img/)
+├── 04-apuntes/               # Chuleta de 21 problemas frecuentes → soluciones CSS/Bootstrap (README.md)
+└── README.md                 # Esta guía rápida y mapa de plantillas
 ```
