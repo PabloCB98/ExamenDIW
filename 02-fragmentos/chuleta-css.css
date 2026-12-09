@@ -1,28 +1,28 @@
 /* ==========================================================================
    CHULETA CSS - PATRONES Y ESTILOS PARA PLANTILLAS DEL EXAMEN DIW
    --------------------------------------------------------------------------
-   ÍNDICE RÁPIDO (coincide con 02-fragmentos/bloques-html.html y catalogo-visual.html):
+   ÍNDICE RÁPIDO (QUÉ HACE CADA BLOQUE Y CON QUÉ HTML SE EMPAREJA):
    --------------------------------------------------------------------------
-    0. VARIABLES BASE DE REFERENCIA (:root)
-    1. CENTRADO PERFECTO (Flexbox y Grid)
-    2. GRID RESPONSIVE AUTOMÁTICO + BENTO GRID (Bloque 4C)
-    3. IMÁGENES SIN DEFORMAR (Aspect Ratio + Object Fit)
-    4. HEADERS Y NAVS (Glassmorphism 1B, Header 2 pisos + buscador flotante 1C, Topbar 1D)
-    5. HERO CON IMAGEN DE FONDO Y OVERLAY OSCURO (Bloque 2B)
-    6. EFECTOS HOVER (Elevación en cards, Zoom en imagen, Subrayado animado)
+    0. VARIABLES BASE (:root) -> Paleta centralizada de colores y radios.
+    1. CENTRADO PERFECTO -> Centra cualquier caja en vertical y horizontal (Flex/Grid).
+    2. GRID AUTOMÁTICO + BENTO GRID -> Columnas sin media queries + mosaico editorial (HTML 4C).
+    3. IMÁGENES SIN DEFORMAR -> Proporciones fijas 16:9, 4:3 y 1:1 con object-fit: cover.
+    4. HEADERS Y NAVS -> Cristal Apple (HTML 1B), 2 pisos Booking (HTML 1C) y Topbar (HTML 1D).
+    5. HERO CON OVERLAY -> Foto de portada con degradado oscuro encima (HTML 2B).
+    6. EFECTOS HOVER -> Elevación de cards, zoom suave en fotos y subrayado animado.
     7. TARJETAS DE DISTINTO TIPO:
-       - 7A. Tarjeta horizontal oferta (Bloque 3B)
-       - 7B. Tarjeta con fondo fotográfico + degradado (Bloque 3C / 4A)
-       - 7C. Tarjeta de producto / alojamiento con favorito, badge y nota (Bloque 3D)
-       - 7D. Tarjeta de ventajas con icono (Bloque 3E)
-       - 7E. Tarjeta de precios / Pricing destacado (Bloque 3F)
-       - 7F. Tarjeta de testimonio / reseña (Bloque 3G)
-    8. TRUNCAR TEXTO (1 línea ellipsis y N líneas line-clamp)
-    9. CARRUSEL / SCROLL HORIZONTAL SIN JS (Bloque 5A)
-   10. PESTAÑAS / CHIPS DE FILTRO ESTILO PÍLDORA (Bloque 5C)
-   11. BANNER PROMOCIONAL CON CÍRCULO DECORATIVO (Bloque 6A)
-   12. ESTADOS INTERACTIVOS, ACCESIBILIDAD Y UTILIDADES
-   13. REFERENCIA RÁPIDA DE BREAKPOINTS BOOTSTRAP 5.3
+       - 7A. Tarjeta horizontal oferta (texto izq + foto cuadrada der -> HTML 3B)
+       - 7B. Tarjeta con foto de fondo + texto encima (destinos/categorías -> HTML 3C y 4A)
+       - 7C. Tarjeta producto / hotel (favorito + badge + nota + precio -> HTML 3D)
+       - 7D. Tarjeta de ventajas con icono (bloques "¿Por qué nosotros?" -> HTML 3E)
+       - 7E. Tarjeta de precios / Pricing (plan destacado con borde -> HTML 3F)
+       - 7F. Tarjeta de testimonio / reseña (estrellas + avatar circular -> HTML 3G)
+    8. TRUNCAR TEXTO -> Cortar textos largos con "..." en 1, 2 o 3 líneas.
+    9. CARRUSEL HORIZONTAL SIN JS -> Fila deslizable estilo Booking/Spotify/Netflix (HTML 5A).
+   10. PESTAÑAS / CHIPS DE FILTRO -> Botones tipo píldora para Bootstrap Tabs (HTML 5C).
+   11. BANNER CON CÍRCULO DECORATIVO -> Franja CTA con formas CSS recortadas (HTML 6A).
+   12. ACCESIBILIDAD (:focus-visible) -> Aro de enfoque limpio al navegar con teclado.
+   13. REFERENCIA BREAKPOINTS BOOTSTRAP 5.3 -> Medidas exactas de xs, sm, md, lg, xl, xxl.
    ========================================================================== */
 
 /* ==========================================================================

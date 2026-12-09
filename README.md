@@ -30,7 +30,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 ### Primeros pasos en VS Code (2 minutos)
 
 - **Arrancar vista previa:** clic derecho en `index.html` → **`Open with Live Server`** (o botón **Go Live** abajo a la derecha). Si no está instalado, haz doble clic en `index.html` desde el Explorador y recarga el navegador con **`Ctrl + Shift + R`**.
-- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code y abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver todas las plantillas de encabezados, tarjetas y componentes en directo; consulta también `03-webs-replicadas/` (`apple/`, `genius/` y `booking/`) mientras trabajas en tu copia limpia del examen.
+- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code y abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver todas las plantillas de encabezados, tarjetas y componentes en directo; consulta también `03-webs-replicadas/` (`apple/`, `genius/`, `booking/` y `spotify/`) mientras trabajas en tu copia limpia del examen.
 - **Si no funciona internet / CDN de Bootstrap:** descomenta en `index.html` las líneas locales `css/bootstrap.min.css` y `js/bootstrap.bundle.min.js`.
 
 ---
@@ -136,6 +136,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 
 | Web replicada | Ideal si el examen pide... | Técnicas clave que incluye comentadas |
 | :--- | :--- | :--- |
+| **`spotify/`** *(9 zonas)* | App web oscura en 2 paneles (sidebar fijo izquierda + catálogo derecha), buscador en píldora, tarjetas con botón Play flotante en `:hover`, retratos circulares y banner fijo inferior | Modo oscuro (`data-bs-theme="dark"`), buscador sin decoración Bootstrap + `:focus-within`, layout `col-lg-3` sticky + `col-lg-9`, carrusel CSS sin JS con botón verde Play animado, artistas circulares (`object-position: top`), portadas Chart con degradados CSS, géneros con foto rotada `25deg` y barra inferior `position: sticky; bottom: 0` |
 | **`booking/`** *(12 zonas)* | Portal de viajes / reservas, header 2 pisos, buscador flotante, ofertas, destinos, hoteles con nota y precio, filtros por pestañas y footer de 5 columnas | Header azul 2 pisos + buscador amarillo con `margin-top` negativo, tarjetas horizontales, grid asimétrico `2 + 3`, carrusel horizontal CSS sin JS (`scroll-snap`), pestañas Bootstrap `nav-pills`, tarjetas con corazón/badge/nota/precio, banner con círculo `::before`, footer 5 columnas |
 | **`apple/`** *(7 zonas)* | Landing minimalista de producto, navbar fija efecto cristal, secciones Hero a pantalla completa y grid limpio de 2 columnas | `position: sticky` + `backdrop-filter: blur()`, botones tipo píldora reutilizables, posicionamiento con `calc(50% + 40px)`, grid `col-6` con separación blanca, carrusel Bootstrap con captions, footer legal |
 | **`genius/`** *(7 zonas)* | Revista digital / portal de noticias, ranking musical (Charts), banda oscura a ancho completo y tabla/ranking de comunidad | Navbar sticky amarilla con buscador, noticia destacada con `order-md-*`, separadores verticales, lista ranking horizontal, banda negra full-width, cuadrícula de noticias y footer oscuro con redes y barra A–Z |
@@ -174,7 +175,8 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 ├── 03-webs-replicadas/       # Proyectos completos de práctica comentados zona por zona
 │   ├── genius/               # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
 │   ├── apple/                # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
-│   └── booking/              # Réplica completa y comentada (12 zonas: index.html, style.css, img/)
-├── 04-apuntes/               # Chuleta de 21 problemas frecuentes → soluciones CSS/Bootstrap (README.md)
+│   ├── booking/              # Réplica completa y comentada (12 zonas: index.html, style.css, img/)
+│   └── spotify/              # Réplica completa y comentada (9 zonas: index.html, style.css, img/)
+├── 04-apuntes/               # Chuleta de 29 problemas frecuentes → soluciones CSS/Bootstrap (README.md)
 └── README.md                 # Esta guía rápida y mapa de plantillas
 ```

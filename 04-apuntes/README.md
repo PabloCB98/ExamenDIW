@@ -429,3 +429,236 @@ Si en escritorio tienes una fila de varios bloques con `display: flex;` (como `.
 }
 ```
 *(Ver también los breakpoints de Bootstrap 5.3 al final de `02-fragmentos/chuleta-css.css`.)*
+
+---
+
+## 22. Un icono `.svg` copiado desde DevTools no se ve en `<img>` (`xmlns`)
+
+**Causa:** Cuando copias un `<svg>` desde el inspector de Chrome (`Elements` → copiar elemento) y lo guardas como un archivo `.svg` independiente para usarlo con `<img src="img/icono.svg">`, suele venir **sin el atributo `xmlns`**. Dentro de un HTML inline el navegador lo dibuja igual, pero **como archivo `.svg` externo es obligatorio**; sin él sale invisible o roto.
+
+### ¿Cuándo se añade?
+- **SIEMPRE** que guardes un `<svg>` en un archivo `.svg` aparte y lo cargues con `<img src="img/...">` o `background-image: url(...)`.
+- Si pegas el `<svg>...</svg>` directamente dentro de tu `index.html`, no es obligatorio (aunque tampoco estorba).
+
+### ¿Dónde y cómo se añade?
+Justo en la etiqueta de apertura `<svg ...>`, añadiendo **siempre esta URL fija del estándar W3C** (no es el dominio de Spotify ni de la web que estás copiando; es siempre exactamente `http://www.w3.org/2000/svg`):
+
+**Antes (copiado de DevTools — NO se ve en `<img>`):**
+```xml
+<svg viewBox="0 0 24 24" class="icono-web" style="--color-web: var(--base);">
+  <path d="M12 ..."></path>
+</svg>
+```
+
+**Después (arreglado — SÍ se ve en `<img>`):**
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#ffffff">
+  <path d="M12 ..."></path>
+</svg>
+```
+
+### Checklist rápida si sigue sin verse:
+1. **`xmlns="http://www.w3.org/2000/svg"`** puesto en la etiqueta `<svg>`.
+2. **Color (`fill`):** si el `<svg>` no lleva `fill`, se pinta **negro por defecto** (invisible sobre fondo oscuro). Añade `fill="#ffffff"` (o el color que quieras) en `<svg>`, o usa `filter: brightness(0) invert(1);` en CSS (ver punto **2**).
+3. **Tamaño:** deja siempre el `viewBox` original y añade `width="24" height="24"` (o dale tamaño en CSS).
+4. **Limpieza:** borra `style="--..."` con variables de la web original y comprueba que el archivo `.svg` no se haya guardado vacío (`0 bytes`).
+
+---
+
+## 23. Un icono o imagen desaparece al añadirle `padding` (`box-sizing: border-box`)
+
+**Causa:** Con `box-sizing: border-box`, el `padding` se resta **hacia adentro** del `width` y `height`. Si pones `width: 24px; height: 24px;` a un `<img>` y luego le añades `padding: 17px;` (`17 × 2 = 34px`), el relleno se come todo el tamaño (`24 - 34 ≤ 0px`) y el icono queda reducido a `0 × 0` (solo se ve el círculo de fondo).
+
+**Solución A (recomendada — botón envolvente):** envuelve el `<img>` en un `<a class="btn-icono">` o `<button>` con el tamaño total del círculo y centra la imagen con Flexbox:
+```html
+<a href="#" class="btn-home">
+  <img src="img/iconoHome.svg" alt="Inicio" />
+</a>
+```
+```css
+.btn-home {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #1f1f1f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-home img {
+  width: 24px;
+  height: 24px;
+}
+```
+
+**Solución B (directamente en el `<img>`):** dale a `width` y `height` el **tamaño total** (icono + padding × 2):
+```css
+.home {
+  width: 48px;
+  height: 48px;
+  padding: 12px; /* 48 - 24 = 24px libres para el icono */
+  border-radius: 50%;
+}
+```
+
+---
+
+## 24. Al poner `align-items: center` en `<header>` desaparecen elementos por arriba
+
+**Causa:** Si `<header>` tiene una **altura fija pequeña** (ej. `height: 64px;`) + `display: flex; align-items: center;`, pero alguno de sus hijos directos todavía **no tiene `display: flex`** y está apilado en vertical (midiendo 200 px de alto), Flexbox centra ese bloque alto en mitad de los `64px` y empuja su parte superior **por encima del borde superior de la pantalla (`y < 0`)**.
+
+**Solución:**
+1. Usa `min-height: 64px;` en vez de `height: 64px;` fijo mientras maquetas.
+2. Pon `display: flex; align-items: center;` también a los contenedores hijos que van en fila horizontal (por ejemplo `.buscador`, `.buscar`, `.botones-derecha`).
+3. Resetea `margin: 0;` en los `<p>` dentro de `header` para que el `margin-bottom` de Bootstrap no engorde la altura.
+
+```css
+header {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+.buscador,
+.buscar,
+.botones-derecha {
+  display: flex;
+  align-items: center;
+}
+
+header p {
+  margin: 0;
+}
+```
+
+---
+
+## 25. Quitar la decoración a un `<input>` dentro de un buscador personalizado (estilo Spotify)
+
+**Causa:** La clase `form-control` de Bootstrap y los estilos por defecto del navegador añaden fondo, borde, un resplandor azul al hacer `:focus` (`box-shadow`) y una `X` en `type="search"`.
+
+**Solución:** Quita `form-control` del `<input>` (si ya le das diseño al contenedor padre `.buscar`) o anula sus estilos apuntando directamente al `<input>`:
+
+```css
+.buscar input {
+  background-color: transparent; /* quita el fondo */
+  border: none;                  /* quita el borde */
+  outline: none;                 /* quita el contorno al clicar */
+  box-shadow: none;              /* quita el resplandor azul de Bootstrap en :focus */
+  color: white;
+  width: 100%;
+}
+
+.buscar input:focus {
+  background-color: transparent;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Color del texto de ejemplo (placeholder) */
+.buscar input::placeholder {
+  color: #b3b3b3;
+}
+
+/* Opcional: oculta la "X" de borrar en Chrome/Safari para type="search" */
+.buscar input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+```
+
+### Extra: iluminar todo el buscador al clicar dentro (`:focus-within`)
+Para que al escribir se marque el borde de toda la píldora `.buscar` (como en Spotify):
+```css
+.buscar:focus-within {
+  outline: 2px solid white;
+}
+```
+
+---
+
+## 26. Botón flotante que aparece subiendo al pasar el ratón (estilo botón Play de Spotify)
+
+Para ocultar un botón sobre una portada y que aparezca con animación suave al hacer `:hover` en toda la tarjeta:
+
+1. Contenedor de la imagen con `position: relative;`.
+2. Botón con `position: absolute; opacity: 0; transform: translateY(8px);` y `transition`.
+3. Al hacer `:hover` en la **tarjeta padre** (`.card-spotify:hover .btn-play`), lo haces visible y lo subes a `translateY(0)`:
+
+```css
+.marco-img {
+  position: relative;
+}
+
+.btn-play {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card-spotify:hover .btn-play {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+*(Ejemplo completo en `03-webs-replicadas/spotify/` Zona 3.)*
+
+---
+
+## 27. Fotos circulares de artistas o avatares sin cortar caras (`aspect-ratio` + `object-position`)
+
+Si haces una foto redonda con `border-radius: 50%` sobre una imagen vertical o rectangular, sale ovalada o corta la cabeza del artista. Usa siempre estas 4 líneas juntas:
+
+```css
+.artista img {
+  width: 100%;
+  aspect-ratio: 1 / 1;   /* asegura cuadrado perfecto antes de redondear */
+  border-radius: 50%;    /* lo convierte en círculo exacto */
+  object-fit: cover;     /* rellena sin estirar ni deformar */
+  object-position: top;  /* prioriza la parte superior (la cara) al recortar */
+}
+```
+*(Ejemplo en `03-webs-replicadas/spotify/` Zona 4.)*
+
+---
+
+## 28. Layout tipo app en 2 paneles (sidebar sticky izquierda + catálogo derecha) y barra fija abajo
+
+Muy típico de apps web como Spotify, YouTube o paneles de administración:
+
+- Usa `<main class="container-fluid px-2">` + `<div class="row g-2">`.
+- Columna izquierda `col-12 col-lg-3` con un hijo `.panel-izquierdo` (`position: sticky; top: 72px;` en escritorio, y `position: static;` en `< 992px`).
+- Columna derecha `col-12 col-lg-9` con un hijo `.panel-derecho`.
+- **Nunca pongas `background-color` ni `border-radius` directamente en `col-lg-3` / `col-lg-9`**: ponlos en los `<div>` hijos para que `g-2` deje la separación limpia entre paneles.
+- Para una barra inferior promocional o reproductor que acompañe el scroll sin tapar el final de la página, usa `position: sticky; bottom: 0; z-index: 90;`.
+
+*(Ejemplo completo en `03-webs-replicadas/spotify/` Zonas 2 y 9.)*
+
+---
+
+## 29. Tarjeta con foto inclinada recortada en una esquina (estilo géneros de Spotify)
+
+Para lograr las tarjetas de colores con una carátula rotada asomando abajo a la derecha:
+
+```css
+.card-genero {
+  position: relative;
+  overflow: hidden; /* recorta lo que sobresalga de la esquina */
+  min-height: 152px;
+  border-radius: 8px;
+}
+
+.card-genero img {
+  position: absolute;
+  right: -14px;
+  bottom: -8px;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  transform: rotate(25deg); /* inclinación característica */
+}
+```
+*(Ejemplo completo en `03-webs-replicadas/spotify/` Zona 7.)*

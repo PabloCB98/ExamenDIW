@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <!-- Configuración básica obligatoria: UTF-8 para tildes/ñ y viewport para diseño responsive -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spotify – Reproductor web: música para todos</title>
+
+    <!--
+      ========================================================================
+      MAPA DE ZONAS DE ESTA PLANTILLA SPOTIFY WEB (para ubicarte en el examen):
+      ------------------------------------------------------------------------
+      ZONA 1  -> HEADER SUPERIOR FIJO (header): logo, botón Home circular,
+                 buscador en píldora sin decoración Bootstrap y botones de cuenta
+      ZONA 2  -> LAYOUT APP EN 2 PANELES (main -> .row.g-2):
+                 · ZONA 2A -> Panel izquierdo (.izquierda / .panel-izquierdo):
+                              "Tu biblioteca", tarjetas CTA, enlaces legales e idioma
+                 · ZONA 2B -> Panel derecho (.derecha / .panel-derecho):
+                              degradado oscuro superior + todo el catálogo musical
+      ZONA 3  -> CANCIONES EN TENDENCIA: carrusel horizontal CSS sin JS con botón
+                 Play verde flotante que sube al pasar el ratón (.btn-play)
+      ZONA 4  -> ARTISTAS POPULARES: carrusel con fotos CIRCULARES (.artista)
+                 usando object-position: top para no cortar cabezas
+      ZONA 5  -> ÁLBUMES Y SENCILLOS POPULARES: reutilización de .carrusel
+      ZONA 6  -> LISTAS DE ÉXITOS DESTACADAS: portadas con degradados CSS puros
+                 (sin necesitar imágenes extra) + botón Play flotante
+      ZONA 7  -> EXPLORAR POR GÉNERO: grid de colores vivos con carátula rotada
+                 25deg recortada en la esquina inferior derecha (.card-genero)
+      ZONA 8  -> FOOTER DENTRO DEL PANEL DERECHO: 4 columnas + redes + copyright
+      ZONA 9  -> BANNER INFERIOR FIJO (.banner-inferior): barra con degradado
+                 morado-azul "Muestra de Spotify" pegada abajo (position: sticky)
+      ========================================================================
+    -->
+
+    <!-- 1º Bootstrap 5.3.3 CSS (CDN): siempre ANTES de style.css -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local (descomentar si en el examen no hay conexión a internet) -->
+    <!-- <link rel="stylesheet" href="../../01-plantilla-base/css/bootstrap.min.css" /> -->
+
+    <!-- Bootstrap Icons: útil para el botón Play, "+", globo de idioma y redes -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- 2º Estilos propios (siempre DESPUÉS de Bootstrap para poder sobreescribirlo) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========================================================================
+         ZONA 1: HEADER SUPERIOR FIJO (ESTILO SPOTIFY WEB)
+         - Fondo negro puro (#000) + position: sticky; top: 0 para que siempre
+           quede visible arriba al bajar por la página.
+         - Truco examen: todos los contenedores internos (.buscador, .buscar,
+           .botones-derecha, .instalar) llevan display: flex; align-items: center;
+           para que nada se apile en vertical ni se salga por arriba.
+         ======================================================================== -->
+    <header class="barra-superior">
+      <!-- Bloque izquierdo: logo de Spotify -->
+      <a href="#" class="logo" aria-label="Inicio de Spotify">
+        <img class="spotify" src="img/logoSpotify.svg" alt="Logo de Spotify" />
+      </a>
+
+      <!-- Bloque central + derecho en una misma fila flex (.buscador con flex: 1) -->
+      <div class="buscador">
+        <!-- Botón circular Home (48x48px con el icono de 24px centrado dentro) -->
+        <a href="#inicio" class="btn-home" aria-label="Inicio" title="Inicio">
+          <img class="home" src="img/iconoHome.svg" alt="Inicio" />
+        </a>
+
+        <!-- Barra de búsqueda en forma de píldora (.buscar):
+             - El <input> NO lleva .form-control de Bootstrap para evitar bordes/fondos extra.
+             - En CSS usamos .buscar:focus-within para iluminar el borde blanco al escribir. -->
+        <div class="buscar">
+          <img class="lupa" src="img/iconoLupa.svg" alt="" />
+          <form class="form-buscador" role="search">
+            <input type="search" placeholder="¿Qué quieres reproducir?" aria-label="¿Qué quieres reproducir?" />
+          </form>
+          <span class="separador-input" aria-hidden="true"></span>
+          <a href="#generos" class="btn-explorar" aria-label="Explorar géneros" title="Explorar">
+            <img class="lista" src="img/iconoLista.svg" alt="Explorar" />
+          </a>
+        </div>
+
+        <!-- Enlaces y botones de cuenta a la derecha (margin-left: auto empuja todo a la derecha) -->
+        <nav class="botones-derecha" aria-label="Navegación de usuario">
+          <a href="#premium" class="enlace-nav d-none d-xl-inline">Premium</a>
+          <a href="#asistencia" class="enlace-nav d-none d-xl-inline">Asistencia</a>
+          <a href="#descargar" class="enlace-nav d-none d-xl-inline">Descargar</a>
+          <div class="raya d-none d-xl-block" aria-hidden="true"></div>
+          <a href="#instalar" class="instalar d-none d-lg-flex">
+            <img class="descargar" src="img/iconoInstalar.svg" alt="" />
+            <p>Instalar app</p>
+          </a>
+          <a href="#registrarte" class="enlace-nav d-none d-sm-inline">Registrarte</a>
+          <a class="iniciar-sesion" href="#iniciarSesion">Iniciar sesión</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         ZONA 2: LAYOUT PRINCIPAL TIPO APP EN 2 PANELES (SIDEBAR + CONTENIDO)
+         - container-fluid px-2: ocupa el 100% del ancho con 8px de respiro exterior,
+           dejando ver el fondo negro entre los dos paneles redondeados (#121212).
+         - row g-2: separación de 8px entre columna izquierda y derecha (nunca gap en .row).
+         - Regla clave Bootstrap: los estilos visuales (fondo, borde redondeado, padding)
+           van en .panel-izquierdo y .panel-derecho (HIJOS de las col-*), nunca en col-*.
+         ======================================================================== -->
+    <main class="zona-app container-fluid px-2" id="inicio">
+      <div class="row g-2">
+        <!-- ====================================================================
+             ZONA 2A: PANEL IZQUIERDO / SIDEBAR ("Tu biblioteca")
+             - En escritorio ocupa 3 de 12 columnas (col-lg-3) y se queda pegado al
+               hacer scroll gracias a position: sticky; top: 72px.
+             - En móvil/tablet (< 992px) ocupa todo el ancho (col-12) debajo o encima.
+             ==================================================================== -->
+        <aside class="izquierda col-12 col-lg-3" aria-label="Tu biblioteca">
+          <div class="panel-izquierdo">
+            <!-- Cabecera del sidebar: título + botón circular "+" -->
+            <div class="cabecera-biblioteca">
+              <div class="titulo-biblioteca">
+                <i class="bi bi-collection-play-fill"></i>
+                <span>Tu biblioteca</span>
+              </div>
+              <button type="button" class="btn-mas" aria-label="Crear lista o carpeta" title="Crear lista o carpeta">
+                <i class="bi bi-plus-lg"></i>
+              </button>
+            </div>
+
+            <!-- Tarjetas promocionales dentro del sidebar (crear lista / pódcasts) -->
+            <div class="tarjetas-biblioteca">
+              <div class="tarjeta-sidebar">
+                <h3>Crea tu primera lista</h3>
+                <p>Es muy fácil, y te echaremos una mano.</p>
+                <button type="button" class="btn-pildora-blanca">Crear lista</button>
+              </div>
+
+              <div class="tarjeta-sidebar">
+                <h3>Encuentra pódcasts que quieras seguir</h3>
+                <p>Te avisaremos cuando salgan nuevos episodios.</p>
+                <button type="button" class="btn-pildora-blanca">Explorar pódcasts</button>
+              </div>
+            </div>
+
+            <!-- Bloque inferior del sidebar: enlaces legales + botón de idioma -->
+            <div class="pie-sidebar">
+              <div class="enlaces-legales-sidebar">
+                <a href="#legal">Legal</a>
+                <a href="#seguridad">Centro de seguridad y privacidad</a>
+                <a href="#privacidad">Política de privacidad</a>
+                <a href="#cookies">Cookies</a>
+                <a href="#anuncios">Información sobre los anuncios</a>
+                <a href="#accesibilidad">Accesibilidad</a>
+              </div>
+              <button type="button" class="btn-idioma">
+                <i class="bi bi-globe"></i>
+                <span>Español de España</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ====================================================================
+             ZONA 2B: PANEL DERECHO / CONTENIDO PRINCIPAL DEL CATÁLOGO
+             - Ocupa 9 de 12 columnas en escritorio (col-lg-9).
+             - Lleva un degradado sutil en la parte superior (#222222 -> #121212)
+               exactamente igual que el reproductor web oficial de Spotify.
+             ==================================================================== -->
+        <div class="derecha col-12 col-lg-9">
+          <div class="panel-derecho">
+            <!-- ================================================================
+                 ZONA 3: CANCIONES EN TENDENCIA (CARRUSEL HORIZONTAL CSS PURO)
+                 - Mismo truco de carrusel sin JS que en Booking (overflow-x: auto +
+                   scroll-snap-type + flex: 0 0 180px en cada .card-spotify).
+                 - Botón verde Play (.btn-play): oculto por defecto y aparece
+                   subiendo suavemente cuando pasas el ratón por la tarjeta.
+                 ================================================================ -->
+            <section class="seccion-spotify" id="tendencias">
+              <div class="cabecera-seccion">
+                <h2>Canciones en tendencia</h2>
+                <a href="#tendencias" class="mostrar-todo">Mostrar todos</a>
+              </div>
+
+              <div class="carrusel">
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/aitana.jpeg" alt="Not Giving Up On Us - Martin Garrix y Aitana" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Not Giving Up On Us">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Not Giving Up On Us</h3>
+                  <p>Martin Garrix, Aitana</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/bbny.jpeg" alt="capaz (merengueton) - Alleh y Yorghaki" />
+                    <button type="button" class="btn-play" aria-label="Reproducir capaz (merengueton)">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>capaz (merengueton)</h3>
+                  <p><span class="etiqueta-e">E</span> Alleh, Yorghaki</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/malasIdeas.jpeg" alt="Malas Ideas - Ozuna y De La Rose" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Malas Ideas">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Malas Ideas</h3>
+                  <p><span class="etiqueta-e">E</span> Ozuna, De La Rose</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/morad.jpeg" alt="Pa Mi - Morad" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Pa Mi">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Pa Mi</h3>
+                  <p><span class="etiqueta-e">E</span> Morad</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/hades66.jpeg" alt="LNMLDM - Hades66" />
+                    <button type="button" class="btn-play" aria-label="Reproducir LNMLDM">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>LNMLDM</h3>
+                  <p><span class="etiqueta-e">E</span> Hades66</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/cocoteo.jpeg" alt="Cocoteo FM" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Cocoteo FM">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Cocoteo FM</h3>
+                  <p><span class="etiqueta-e">E</span> Yan Block, Jay Wheeler</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/anuel.jpeg" alt="Real Hasta la Muerte 2 - Anuel AA" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Real Hasta la Muerte 2">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Real Hasta la Muerte 2</h3>
+                  <p><span class="etiqueta-e">E</span> Anuel AA</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/pereira.jpeg" alt="Sesión en vivo - Pereira y amigos" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Sesión en vivo">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>La Ronda (En Vivo)</h3>
+                  <p>Pereira, La Pantera, Saiko</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- ================================================================
+                 ZONA 4: ARTISTAS POPULARES (FOTOS CIRCULARES .card-spotify.artista)
+                 - Reutiliza el mismo .carrusel y .card-spotify, añadiendo la clase
+                   modificadora .artista para hacer la foto redonda (border-radius: 50%).
+                 - Truco examen: object-position: top evita que los retratos verticales
+                   se recorten por la frente o la cabeza.
+                 ================================================================ -->
+            <section class="seccion-spotify" id="artistas">
+              <div class="cabecera-seccion">
+                <h2>Artistas populares</h2>
+                <a href="#artistas" class="mostrar-todo">Mostrar todos</a>
+              </div>
+
+              <div class="carrusel">
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/bbnyVerde.jpeg" alt="Bad Bunny" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Bad Bunny">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Bad Bunny</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/quevedo.jpeg" alt="Quevedo" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Quevedo">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Quevedo</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/karol.jpeg" alt="KAROL G" />
+                    <button type="button" class="btn-play" aria-label="Reproducir KAROL G">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>KAROL G</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/raw.jpeg" alt="Rauw Alejandro" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Rauw Alejandro">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Rauw Alejandro</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/mike.jpeg" alt="Myke Towers" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Myke Towers">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Myke Towers</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/jc.jpeg" alt="JC Reyes" />
+                    <button type="button" class="btn-play" aria-label="Reproducir JC Reyes">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>JC Reyes</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/sudaderaBlanca.jpeg" alt="Mora" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Mora">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Mora</h3>
+                  <p>Artista</p>
+                </article>
+
+                <article class="card-spotify artista">
+                  <div class="marco-img">
+                    <img src="img/kick.jpeg" alt="W Sound / Westcol" />
+                    <button type="button" class="btn-play" aria-label="Reproducir W Sound">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>W Sound</h3>
+                  <p>Artista</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- ================================================================
+                 ZONA 5: ÁLBUMES Y SENCILLOS POPULARES
+                 - Ejemplo de reutilización limpia: mismo componente .carrusel y
+                   .card-spotify sin escribir ni una sola línea extra de CSS.
+                 ================================================================ -->
+            <section class="seccion-spotify" id="albumes">
+              <div class="cabecera-seccion">
+                <h2>Álbumes y sencillos populares</h2>
+                <a href="#albumes" class="mostrar-todo">Mostrar todos</a>
+              </div>
+
+              <div class="carrusel">
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/bbny.jpeg" alt="LA CIUDAD - Alleh y Yorghaki" />
+                    <button type="button" class="btn-play" aria-label="Reproducir LA CIUDAD">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>LA CIUDAD</h3>
+                  <p>Alleh, Yorghaki</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/anuel.jpeg" alt="Real Hasta la Muerte 2 - Anuel AA" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Real Hasta la Muerte 2">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Real Hasta la Muerte 2</h3>
+                  <p>Anuel AA · Álbum</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/aitana.jpeg" alt="Not Giving Up On Us - Aitana" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Not Giving Up On Us">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Not Giving Up On Us</h3>
+                  <p>Martin Garrix, Aitana · Sencillo</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/morad.jpeg" alt="Pa Mi - Morad" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Pa Mi">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Pa Mi</h3>
+                  <p>Morad · Sencillo</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/malasIdeas.jpeg" alt="Malas Ideas - Ozuna" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Malas Ideas">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Malas Ideas</h3>
+                  <p>Ozuna, De La Rose · Sencillo</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/hades66.jpeg" alt="LNMLDM - Hades66" />
+                    <button type="button" class="btn-play" aria-label="Reproducir LNMLDM">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>LNMLDM</h3>
+                  <p>Hades66 · Sencillo</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <img src="img/cocoteo.jpeg" alt="Cocoteo FM" />
+                    <button type="button" class="btn-play" aria-label="Reproducir Cocoteo FM">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>COCOTEO FM</h3>
+                  <p>Álbum recopilatorio</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- ================================================================
+                 ZONA 6: LISTAS DE ÉXITOS DESTACADAS (PORTADAS CON DEGRADADOS CSS)
+                 - Truco examen: cuando una portada es gráfica (como los Top 50 de
+                   Spotify), puedes diseñarla con un <div> cuadrado (aspect-ratio: 1/1)
+                   + linear-gradient en CSS, sin depender de descargar más imágenes.
+                 ================================================================ -->
+            <section class="seccion-spotify" id="listas-exitos">
+              <div class="cabecera-seccion">
+                <h2>Listas de éxitos destacadas</h2>
+                <a href="#listas-exitos" class="mostrar-todo">Mostrar todos</a>
+              </div>
+
+              <div class="carrusel">
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <div class="portada-chart chart-global">
+                      <span class="chart-marca">Spotify</span>
+                      <strong>Top 50</strong>
+                      <span class="chart-pais">GLOBAL</span>
+                    </div>
+                    <button type="button" class="btn-play" aria-label="Reproducir Top 50 Global">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Top 50: Global</h3>
+                  <p>Tu actualización diaria de las canciones más escuchadas en el mundo.</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <div class="portada-chart chart-espana">
+                      <span class="chart-marca">Spotify</span>
+                      <strong>Top 50</strong>
+                      <span class="chart-pais">ESPAÑA</span>
+                    </div>
+                    <button type="button" class="btn-play" aria-label="Reproducir Top 50 España">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Top 50: España</h3>
+                  <p>Tu actualización diaria de las canciones más escuchadas en España.</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <div class="portada-chart chart-viral">
+                      <span class="chart-marca">Spotify</span>
+                      <strong>Viral 50</strong>
+                      <span class="chart-pais">ESPAÑA</span>
+                    </div>
+                    <button type="button" class="btn-play" aria-label="Reproducir Viral 50 España">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Viral 50: España</h3>
+                  <p>Los temas más virales del momento ahora mismo en redes.</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <div class="portada-chart chart-exitos">
+                      <span class="chart-marca">Spotify</span>
+                      <strong>Éxitos</strong>
+                      <span class="chart-pais">ESPAÑA</span>
+                    </div>
+                    <button type="button" class="btn-play" aria-label="Reproducir Éxitos España">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Éxitos España</h3>
+                  <p>Los mayores temazos que suenan en todo el país. Portada: Bad Bunny.</p>
+                </article>
+
+                <article class="card-spotify">
+                  <div class="marco-img">
+                    <div class="portada-chart chart-novedades">
+                      <span class="chart-marca">Spotify</span>
+                      <strong>Viernes</strong>
+                      <span class="chart-pais">NOVEDADES</span>
+                    </div>
+                    <button type="button" class="btn-play" aria-label="Reproducir Novedades Viernes">
+                      <i class="bi bi-play-fill"></i>
+                    </button>
+                  </div>
+                  <h3>Novedades Viernes España</h3>
+                  <p>Los lanzamientos más potentes de esta semana, cada viernes.</p>
+                </article>
+              </div>
+            </section>
+
+            <!-- ================================================================
+                 ZONA 7: EXPLORAR POR GÉNERO (TARJETAS DE COLORES + FOTO ROTADA)
+                 - Grid responsive Bootstrap: 2 cols móvil (col-6), 3 tablet (col-md-4),
+                   4 escritorio (col-xl-3).
+                 - Truco visual muy famoso de Spotify: cada .card-genero lleva
+                   position: relative; overflow: hidden; y la carátula en la esquina
+                   inferior derecha lleva transform: rotate(25deg).
+                 ================================================================ -->
+            <section class="seccion-spotify" id="generos">
+              <div class="cabecera-seccion">
+                <h2>Explorar por género</h2>
+                <a href="#generos" class="mostrar-todo">Mostrar todos</a>
+              </div>
+
+              <div class="row g-3">
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-musica">
+                    <h3>Música</h3>
+                    <img src="img/bbnyVerde.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-latina">
+                    <h3>Latina</h3>
+                    <img src="img/karol.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-urbano">
+                    <h3>Urbano</h3>
+                    <img src="img/morad.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-pop">
+                    <h3>Pop</h3>
+                    <img src="img/aitana.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-reggaeton">
+                    <h3>Reggaeton</h3>
+                    <img src="img/raw.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-trap">
+                    <h3>Trap</h3>
+                    <img src="img/anuel.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-podcasts">
+                    <h3>Pódcasts</h3>
+                    <img src="img/cocoteo.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+                <div class="col-6 col-md-4 col-xl-3">
+                  <a href="#" class="card-genero genero-fiesta">
+                    <h3>Fiesta</h3>
+                    <img src="img/quevedo.jpeg" alt="" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================================================================
+                 ZONA 8: FOOTER DENTRO DEL PANEL DERECHO (ESTILO SPOTIFY WEB)
+                 - En Spotify Web el footer no ocupa todo el ancho de la pantalla:
+                   vive al final del panel derecho, con 4 columnas de enlaces + 3
+                   botones circulares de redes sociales + línea separadora + copyright.
+                 ================================================================ -->
+            <footer class="footer-spotify">
+              <div class="row g-4">
+                <div class="col-6 col-sm-4 col-xl-2">
+                  <h4>Empresa</h4>
+                  <ul>
+                    <li><a href="#">Acerca de</a></li>
+                    <li><a href="#">Empleo</a></li>
+                    <li><a href="#">For the Record</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-sm-4 col-xl-2">
+                  <h4>Comunidades</h4>
+                  <ul>
+                    <li><a href="#">Para artistas</a></li>
+                    <li><a href="#">Desarrolladores</a></li>
+                    <li><a href="#">Publicidad</a></li>
+                    <li><a href="#">Inversores</a></li>
+                    <li><a href="#">Proveedores</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-sm-4 col-xl-2">
+                  <h4>Enlaces útiles</h4>
+                  <ul>
+                    <li><a href="#">Asistencia</a></li>
+                    <li><a href="#">App gratis para móvil</a></li>
+                    <li><a href="#">Popular por país</a></li>
+                  </ul>
+                </div>
+
+                <div class="col-6 col-sm-6 col-xl-3">
+                  <h4>Planes de Spotify</h4>
+                  <ul>
+                    <li><a href="#">Premium Individual</a></li>
+                    <li><a href="#">Premium Duo</a></li>
+                    <li><a href="#">Premium Familiar</a></li>
+                    <li><a href="#">Premium para Estudiantes</a></li>
+                    <li><a href="#">Spotify Free</a></li>
+                  </ul>
+                </div>
+
+                <!-- Botones circulares de redes sociales -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                  <div class="redes-spotify">
+                    <a href="#instagram" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#twitter" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#facebook" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="linea-footer" />
+              <p class="copyright-spotify">&copy; 2026 Spotify AB</p>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================================
+         ZONA 9: BANNER INFERIOR FIJO ("Muestra de Spotify")
+         - Barra icónica con degradado morado → azul (linear-gradient) pegada en
+           la parte inferior de la ventana gracias a position: sticky; bottom: 0;.
+         - Truco examen: envuelta en un padding de 8px sobre fondo negro para que
+           se vea separada como en la app real.
+         ======================================================================== -->
+    <div class="contenedor-banner-inferior">
+      <section class="banner-inferior" aria-label="Promoción de registro">
+        <div class="banner-inferior-texto">
+          <p class="banner-etiqueta">Muestra de Spotify</p>
+          <p class="banner-descripcion">
+            Regístrate para disfrutar de canciones y pódcasts sin límites, con anuncios ocasionales. No hace falta tarjeta de crédito.
+          </p>
+        </div>
+        <a href="#registrarte" class="btn-registrarte-gratis">Registrarte gratis</a>
+      </section>
+    </div>
+
+    <!-- Bootstrap 5.3.3 Bundle JS (incluye Popper) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local (descomentar si falla el CDN en el examen) -->
+    <!-- <script src="../../01-plantilla-base/js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>
