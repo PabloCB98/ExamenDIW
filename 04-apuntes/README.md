@@ -662,3 +662,59 @@ Para lograr las tarjetas de colores con una carátula rotada asomando abajo a la
 }
 ```
 *(Ejemplo completo en `03-webs-replicadas/spotify/` Zona 7.)*
+
+---
+
+## 30. Logo `.svg` con dos colores donde una parte sale negra en `<img>` (caso IMDbPro)
+
+**Causa:** Un `.svg` cargado con `<img src="logo.svg">` queda aislado del CSS de la página y **no hereda `color: white`**, así que si una parte del logo tiene `fill="currentColor"` se pinta **negra**. Si aplicas `filter: brightness(0) invert(1)` para arreglarlo, borrarás también los otros colores del logo (como el azul de *"Pro"*).
+
+**Solución:** Abre el `.svg` en VS Code como **Editor de texto** (clic derecho → *Abrir con... → Editor de texto*) y sustituye únicamente `fill="currentColor"` por `fill="#ffffff"`, dejando los demás colores intactos:
+
+```xml
+<!-- Antes: "IMDb" sale negro -->
+<g fill="currentColor">...</g>
+<g fill="#00ABD2">...</g>
+
+<!-- Después: "IMDb" blanco y "Pro" azul -->
+<g fill="#ffffff">...</g>
+<g fill="#00ABD2">...</g>
+```
+
+---
+
+## 31. Nunca pongas dos atributos `class="..."` en la misma etiqueta HTML
+
+**Causa:** Si escribes `<img class="lupa" src="..." class="icono" />`, el navegador **ignora por completo el segundo `class`** (así que `.icono` nunca se aplica).
+
+**Solución:** Pon siempre todas las clases en **un único atributo `class`**, separadas por espacios:
+```html
+<img class="lupa icono" src="img/iconoLupa.svg" alt="Buscar" />
+```
+
+---
+
+## 32. Carrusel Bootstrap: esquinas redondeadas + carátula y texto superpuestos (estilo IMDb)
+
+- **Esquinas redondeadas:** pon `border-radius` + `overflow: hidden` en **`.carousel-inner`** (NO en `.carousel`), y fija altura uniforme en `.carousel-item img { height: 500px; object-fit: cover; }`.
+- **Carátula + título encima de cada slide:** mete un `<div class="info-slide">` dentro de `.carousel-item` con `position: absolute; bottom: 0; left: 0; right: 0;` y un `linear-gradient(to top, rgba(0,0,0,0.92), transparent)` para que el texto blanco siempre contraste.
+
+*(Plantilla lista en `02-fragmentos/bloques-html.html` bloque **2D** y `03-webs-replicadas/imdb/` Zona 2A.)*
+
+---
+
+## 33. Encajar 3 tarjetas en una columna lateral a la misma altura exacta que un carrusel/foto
+
+Para que una columna lateral (como *"Próximamente"* en IMDb) mida exactamente igual que el carrusel de al lado y reparta sus 3 tarjetas sin desbordarse:
+
+1. Fija la **misma `height`** en ambos en escritorio (ej. `height: 500px;`, y en `@media (max-width: 991.98px)` cámbiala a `height: auto;`). *(Evita mezclar `max-height` con `height: auto`, porque `height: auto` no anula `max-height`.)*
+2. En el contenedor de la lista (`.series`) y en cada tarjeta (`.tarjeta-serie`), pon **`flex: 1; min-height: 0;`** en `flex-direction: column`.
+3. Usa el selector hijo directo **`.tarjeta-serie > img`** para estilizar solo el póster sin agrandar los iconos pequeños de play o me gusta que haya dentro.
+
+```css
+.proximamente { height: 500px; display: flex; flex-direction: column; gap: 12px; }
+.series { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.tarjeta-serie { flex: 1; min-height: 0; display: flex; gap: 12px; }
+.tarjeta-serie > img { width: 82px; height: 100%; object-fit: cover; flex-shrink: 0; }
+```
+*(Plantilla lista en `02-fragmentos/bloques-html.html` bloque **2D** y `03-webs-replicadas/imdb/` Zona 2B.)*

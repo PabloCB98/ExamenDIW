@@ -1,0 +1,1014 @@
+/* ============================================================================
+   ÍNDICE DE ZONAS DEL CSS - IMDb (coincide exacto con index.html)
+   ----------------------------------------------------------------------------
+    0. FUENTES (@font-face), VARIABLES (:root) Y RESET BASE
+    1. ZONA 1 -> HEADER OSCURO (.barra-imdb / .nav): logo amarillo, buscador blanco
+    2. ZONA 2 -> HERO 2 COLUMNAS: Carrusel con .info-slide + Lateral .proximamente (500px)
+    3. ZONA 3 -> DESTACADOS DE HOY: Títulos con barra amarilla + tarjetas editoriales
+    4. ZONA 4 -> TOP 10 DE ESTA SEMANA: Carrusel horizontal de películas (.card-peli)
+    5. ZONA 5 -> EXPLORA STREAMING: Pestañas Bootstrap (.pestanas-imdb)
+    6. ZONA 6 -> TAQUILLA PRINCIPAL: Filas de ranking numerado (.fila-taquilla)
+    7. ZONA 7 -> FOOTER COMPLETO ESTILO IMDb (.footer-imdb)
+    8. RESPONSIVE (@media queries escritorio -> móvil)
+   ============================================================================ */
+
+/* ============================================================================
+   0. FUENTES, VARIABLES (:root) Y RESET BASE
+   ============================================================================ */
+@font-face {
+  font-family: "MiFuente";
+  src: url("https://m.media-amazon.com/images/G/01/IMDb/cm9ib3Rv._TTW_.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MiFuente";
+  src: url("https://m.media-amazon.com/images/G/01/IMDb/cm9ib3RvTWVk._TTW_.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colores oficiales de IMDb */
+  --amarillo: #f5c518;            /* Amarillo característico de IMDb */
+  --amarillo-hover: #e2b616;
+  --azul-enlace: #5799ef;         /* Azul suave de botones "+ Lista de seguimiento" */
+  --azul-hover: rgba(87, 153, 239, 0.16);
+
+  /* Fondos oscuros por niveles */
+  --bg-body: #000000;
+  --bg-nav: #121212;
+  --bg-card: #1a1a1a;
+  --bg-card-hover: #252525;
+
+  /* Textos */
+  --text-main: #ffffff;
+  --text-muted: #b3b3b3;
+
+  /* Bordes y radios */
+  --border-sutil: rgba(255, 255, 255, 0.16);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Tipografía */
+  --font-sans: "Roboto", "MiFuente", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* Transiciones */
+  --transition-fast: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background-color: var(--bg-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    opacity var(--transition-fast);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Ancho máximo estilo IMDb para alinear header y todas las secciones */
+.container {
+  max-width: 1280px;
+}
+
+/* Utilidad rápida para poner iconos SVG negros en blanco (ver Apuntes #2) */
+.icono {
+  filter: brightness(0) invert(1);
+}
+
+/* ============================================================================
+   1. ZONA 1: HEADER OSCURO FIJO (.barra-imdb / .nav)
+   ============================================================================ */
+
+.barra-imdb {
+  background-color: var(--bg-nav);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nav {
+  min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-main);
+  flex-wrap: nowrap;
+}
+
+/* Recuadro amarillo oficial de IMDb (margin: 0 evita el descentrado de Bootstrap) */
+.logo-imdb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--amarillo);
+  color: #000000;
+  border-radius: 4px;
+  padding: 4px 10px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.logo-imdb:hover {
+  background-color: var(--amarillo-hover);
+  color: #000000;
+}
+
+.logo-imdb span {
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.btn-menu-imdb,
+.enlace-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-menu-imdb:hover,
+.enlace-nav:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.btn-menu-imdb img,
+.lista-seguimiento img,
+.idioma img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Buscador blanco característico de IMDb */
+.buscar {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  overflow: hidden;
+  border: 2px solid transparent;
+}
+
+/* Ilumina el buscador en amarillo IMDb al hacer clic dentro */
+.buscar:focus-within {
+  border-color: var(--amarillo);
+}
+
+.filtro-todo {
+  align-items: center;
+  padding: 0 10px;
+  height: 100%;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a1a;
+  border-right: 1px solid #d4d4d4;
+  white-space: nowrap;
+}
+
+.form-buscador {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+}
+
+.buscar input {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  width: 100%;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #000000;
+}
+
+.buscar input::placeholder {
+  color: #6b6b6b;
+}
+
+.buscar input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.btn-lupa {
+  border: none;
+  background-color: transparent;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.65;
+}
+
+.btn-lupa:hover {
+  opacity: 1;
+}
+
+.lupa {
+  width: 20px;
+  height: 20px;
+}
+
+.logo-imdbpro {
+  height: 16px;
+  width: auto;
+}
+
+.raya-vertical {
+  width: 2px;
+  height: 28px;
+  background-color: rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   2. ZONA 2: HERO (CARRUSEL 500px + LATERAL "PRÓXIMAMENTE" 500px)
+   ============================================================================ */
+
+/* Redondeo del carrusel SIEMPRE en .carousel-inner + overflow: hidden */
+.carousel-inner {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.carousel-item {
+  position: relative;
+}
+
+.img-hero-slide {
+  height: 500px;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* Bloque superpuesto abajo en cada diapositiva (carátula + botón play + titular) */
+.info-slide {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  padding: 48px 24px 22px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 18%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%);
+}
+
+/* Carátula vertical 2:3 superpuesta a la izquierda del texto */
+.caratula {
+  width: 132px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+}
+
+.texto-slide {
+  min-width: 0;
+}
+
+.fila-play-slide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.circulo-play {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  padding-left: 3px;
+  transition:
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.carousel-item:hover .circulo-play {
+  border-color: var(--amarillo);
+  color: var(--amarillo);
+}
+
+.duracion-slide {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.texto-slide h1,
+.texto-slide h2 {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 6px;
+  color: #ffffff;
+}
+
+.texto-slide p {
+  font-size: 16px;
+  color: #d4d4d4;
+  margin: 0;
+}
+
+/* Flechas con recuadro oscuro estilo IMDb para no perderse sobre fotos claras */
+.btn-flecha-imdb {
+  width: 48px;
+  height: 64px;
+  top: 42%;
+  transform: translateY(-50%);
+  background-color: rgba(18, 18, 18, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+.btn-flecha-imdb:hover {
+  opacity: 1;
+  border-color: var(--amarillo);
+}
+
+/* 2B. Lateral "Próximamente" con la MISMA altura exacta (500px) que el carrusel */
+.proximamente {
+  display: flex;
+  flex-direction: column;
+  height: 500px; /* En escritorio iguala exacto los 500px del carrusel */
+  gap: 12px;
+}
+
+.proximamente h2 {
+  margin: 0;
+  color: var(--amarillo);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* .series ocupa todo el alto restante y reparte 3 tarjetas a partes iguales */
+.series {
+  flex: 1;
+  min-height: 0; /* Imprescindible en Flex para que las 3 tarjetas no se salgan */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(180deg, #161616 0%, #0a0a0a 100%);
+  border-radius: var(--radius-md);
+}
+
+.tarjeta-serie {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  color: #ffffff;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.tarjeta-serie:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* Selector hijo directo (>) para estilizar SOLO el póster y NO los iconitos internos */
+.tarjeta-serie > img {
+  width: 82px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.play,
+.reacciones {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.play img,
+.reacciones img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.tarjeta-serie h5 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.tarjeta-serie:hover h5 {
+  color: var(--amarillo);
+}
+
+.tarjeta-serie p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.enlace-explorar-trailers {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.enlace-explorar-trailers:hover {
+  color: var(--amarillo);
+}
+
+/* ============================================================================
+   3. ZONA 3: TÍTULOS ESTILO IMDb Y DESTACADOS DE HOY
+   ============================================================================ */
+
+.seccion-imdb {
+  padding: 28px 0;
+}
+
+.cabecera-imdb {
+  margin-bottom: 16px;
+}
+
+.titulo-amarillo {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--amarillo);
+  margin: 0 0 4px;
+}
+
+.subtitulo-imdb {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* El clásico titular blanco con barra amarilla vertical a la izquierda */
+.titulo-barra {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  border-left: 4px solid var(--amarillo);
+  padding-left: 12px;
+  margin: 0 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-destacado {
+  display: block;
+}
+
+.marco-destacado {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.marco-destacado img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.card-destacado:hover .marco-destacado img {
+  transform: scale(1.04);
+}
+
+.badge-destacado {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background-color: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.card-destacado h3 {
+  font-size: 17px;
+  font-weight: 500;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.card-destacado:hover h3 {
+  text-decoration: underline;
+}
+
+.card-destacado p {
+  font-size: 14px;
+  color: var(--azul-enlace);
+  margin: 0;
+}
+
+/* ============================================================================
+   4. ZONA 4: TOP 10 · TARJETAS DE PELÍCULA / SERIE (.card-peli)
+   ============================================================================ */
+
+.carrusel-pelis {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.carrusel-pelis::-webkit-scrollbar {
+  display: none;
+}
+
+.carrusel-pelis .card-peli {
+  flex: 0 0 192px; /* Ancho fijo sin encogerse dentro del carrusel */
+  scroll-snap-align: start;
+}
+
+.card-peli {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: background-color var(--transition-fast);
+}
+
+.card-peli:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.poster-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.poster-wrap img {
+  width: 100%;
+  aspect-ratio: 2 / 3; /* Proporción oficial de póster cinematográfico */
+  object-fit: cover;
+}
+
+/* Etiqueta marcador "+" estilo IMDb en esquina superior izquierda del póster */
+.btn-marcador {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 44px;
+  border: none;
+  background-color: rgba(18, 18, 18, 0.82);
+  color: #ffffff;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom-right-radius: 6px;
+}
+
+.btn-marcador:hover {
+  background-color: var(--amarillo);
+  color: #000000;
+}
+
+.cuerpo-peli {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.nota-peli {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.estrella-nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.estrella-nota i {
+  color: var(--amarillo);
+}
+
+.btn-puntuar {
+  border: none;
+  background: transparent;
+  color: var(--azul-enlace);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.btn-puntuar:hover {
+  background-color: var(--azul-hover);
+}
+
+.cuerpo-peli h4 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 14px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Botón "+ Lista de seguimiento" siempre empujado abajo con margin-top: auto */
+.btn-watchlist {
+  margin-top: auto;
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--azul-enlace);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color var(--transition-fast);
+}
+
+.btn-watchlist:hover {
+  background-color: var(--azul-hover);
+}
+
+.btn-trailer {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.btn-trailer:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================================
+   5. ZONA 5: PESTAÑAS STREAMING (.pestanas-imdb)
+   ============================================================================ */
+
+.pestanas-imdb {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-sutil);
+}
+
+.pestanas-imdb::-webkit-scrollbar {
+  display: none;
+}
+
+.pestanas-imdb .nav-link {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  background-color: transparent;
+  white-space: nowrap;
+}
+
+.pestanas-imdb .nav-link:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.pestanas-imdb .nav-link.active {
+  color: #ffffff;
+  background-color: transparent;
+  border-bottom-color: var(--amarillo);
+}
+
+/* ============================================================================
+   6. ZONA 6: TAQUILLA PRINCIPAL (.fila-taquilla)
+   ============================================================================ */
+
+.fila-taquilla {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast);
+}
+
+.fila-taquilla:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.num-taquilla {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 18px;
+  text-align: center;
+}
+
+.barra-mini-amarilla {
+  width: 3px;
+  height: 28px;
+  background-color: var(--amarillo);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.texto-taquilla {
+  flex: 1;
+  min-width: 0;
+}
+
+.texto-taquilla h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 2px;
+  color: #ffffff;
+}
+
+.texto-taquilla p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.btn-ticket {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 20px;
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.btn-ticket:hover {
+  color: var(--amarillo);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ============================================================================
+   7. ZONA 7: FOOTER COMPLETO ESTILO IMDb (.footer-imdb)
+   ============================================================================ */
+
+.footer-imdb {
+  padding: 40px 0 36px;
+  margin-top: 24px;
+  background-color: #000000;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-amarillo-imdb {
+  display: inline-block;
+  background-color: var(--amarillo);
+  color: #000000;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 26px;
+  border-radius: 999px;
+}
+
+.btn-amarillo-imdb:hover {
+  background-color: var(--amarillo-hover);
+  color: #000000;
+}
+
+.cajas-footer-imdb {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.caja-borde-imdb {
+  border: 1px solid var(--border-sutil);
+  border-radius: var(--radius-lg);
+  padding: 16px 24px;
+  min-width: 280px;
+}
+
+.caja-borde-imdb h5 {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.redes-imdb {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 20px;
+}
+
+.redes-imdb a:hover {
+  color: var(--amarillo);
+}
+
+.caja-app-imdb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  text-align: left;
+}
+
+.caja-app-imdb p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.qr-simulado {
+  width: 52px;
+  height: 52px;
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+}
+
+.enlaces-footer-imdb {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+.enlaces-footer-imdb a:hover {
+  text-decoration: underline;
+}
+
+.marca-amazon {
+  font-size: 15px;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.copyright-imdb {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ============================================================================
+   8. RESPONSIVE (ESCRITORIO -> MÓVIL)
+   ============================================================================ */
+
+/* Tablet y móvil: < 992px (lg) */
+@media (max-width: 991.98px) {
+  /* Al pasar .proximamente debajo del carrusel, liberamos la altura fija */
+  .proximamente {
+    height: auto;
+  }
+
+  .img-hero-slide {
+    height: 360px;
+  }
+}
+
+/* Móvil: < 768px (md) */
+@media (max-width: 767.98px) {
+  .img-hero-slide {
+    height: 280px;
+  }
+
+  .info-slide {
+    padding: 32px 14px 14px;
+    gap: 12px;
+  }
+
+  .caratula {
+    width: 78px;
+  }
+
+  .circulo-play {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .texto-slide h1,
+  .texto-slide h2 {
+    font-size: 19px;
+  }
+
+  .texto-slide p {
+    font-size: 13px;
+  }
+
+  .titulo-amarillo {
+    font-size: 23px;
+  }
+}

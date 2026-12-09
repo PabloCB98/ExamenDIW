@@ -21,8 +21,15 @@
     9. CARRUSEL HORIZONTAL SIN JS -> Fila deslizable estilo Booking/Spotify/Netflix (HTML 5A).
    10. PESTAÑAS / CHIPS DE FILTRO -> Botones tipo píldora para Bootstrap Tabs (HTML 5C).
    11. BANNER CON CÍRCULO DECORATIVO -> Franja CTA con formas CSS recortadas (HTML 6A).
-   12. ACCESIBILIDAD (:focus-visible) -> Aro de enfoque limpio al navegar con teclado.
+   12. ACCESIBILIDAD (:focus-visible) + ICONO SVG BLANCO (.icono-blanco)
    13. REFERENCIA BREAKPOINTS BOOTSTRAP 5.3 -> Medidas exactas de xs, sm, md, lg, xl, xxl.
+   14. PATRONES ESTILO SPOTIFY E IMDb:
+       - 14A. Header oscuro con buscador píldora sin decoración + :focus-within (HTML 1E)
+       - 14B. Hero carrusel con carátula/texto encima + lateral 3 tarjetas a igual altura (HTML 2D)
+       - 14C. Tarjeta oscura con botón Play flotante en :hover + foto circular artista (HTML 3H)
+       - 14D. Tarjeta película/serie (póster 2:3 + marcador + estrella + botón) (HTML 3I)
+       - 14E. Tarjeta de género de color con foto rotada 25deg recortada (HTML 3J)
+       - 14F. Layout app 2 paneles (sidebar sticky + catálogo) + barra fija inferior (HTML 4D)
    ========================================================================== */
 
 /* ==========================================================================
@@ -732,13 +739,19 @@
 }
 
 /* ==========================================================================
-   12. ESTADOS INTERACTIVOS Y ACCESIBILIDAD
+   12. ESTADOS INTERACTIVOS, ACCESIBILIDAD E ICONO SVG EN BLANCO
    ========================================================================== */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--tpl-primario-claro);
   outline-offset: 2px;
+}
+
+/* Convierte cualquier icono <img src="icono.svg"> negro en blanco puro sin tocar el SVG
+   (OJO: no usar en logos con varios colores como IMDbPro; en esos edita fill="#ffffff") */
+.icono-blanco {
+  filter: brightness(0) invert(1);
 }
 
 /* ==========================================================================
@@ -750,3 +763,287 @@ input:focus-visible {
    xl:  >= 1200px (escritorio grande)
    xxl: >= 1400px (pantalla panorámica)
    ========================================================================== */
+
+/* ==========================================================================
+   14. PATRONES ESTILO SPOTIFY E IMDb (Bloques 1E, 2D, 3H, 3I, 3J y 4D)
+   ========================================================================== */
+
+/* 14A. HEADER OSCURO TIPO APP CON BUSCADOR PÍLDORA SIN DECORACIÓN (Bloque 1E) */
+.header-oscuro-app {
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 64px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-icono-circular {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #1f1f1f;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.btn-icono-circular:hover {
+  background-color: #2a2a2a;
+  color: #ffffff;
+}
+
+.buscador-pildora {
+  flex: 1;
+  max-width: 440px;
+  height: 44px;
+  border-radius: 500px;
+  background-color: #1f1f1f;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Ilumina toda la píldora al clicar dentro del input (truco :focus-within) */
+.buscador-pildora:focus-within {
+  box-shadow: inset 0 0 0 2px #ffffff;
+  background-color: #2a2a2a;
+}
+
+.buscador-pildora input {
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  color: #ffffff;
+  width: 100%;
+  font-size: 14px;
+}
+
+.buscador-pildora input::placeholder {
+  color: #b3b3b3;
+}
+
+/* 14B. HERO CARRUSEL CON CARÁTULA ENCIMA + LATERAL 3 TARJETAS (Bloque 2D - IMDb) */
+.hero-imdb-slide {
+  position: relative;
+}
+
+.hero-imdb-slide > img {
+  height: 360px;
+  object-fit: cover;
+}
+
+.hero-imdb-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 36px 18px 16px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 20%, rgba(0, 0, 0, 0) 100%);
+  color: #ffffff;
+}
+
+.hero-imdb-caratula {
+  width: 96px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Columna lateral a la MISMA altura que el carrusel repartiendo 3 filas iguales */
+.lateral-imdb {
+  height: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lateral-imdb-lista {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #121212;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.lateral-imdb-item {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 10px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Selector hijo directo (>) para dar tamaño SOLO a la miniatura y no a los iconos */
+.lateral-imdb-item > img {
+  width: 64px;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 991.98px) {
+  .lateral-imdb {
+    height: auto;
+  }
+}
+
+/* 14C. TARJETA OSCURA CON BOTÓN PLAY FLOTANTE EN :HOVER + ARTISTA CIRCULAR (Bloque 3H - Spotify) */
+.card-musica {
+  background-color: #181818;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.2s ease;
+}
+
+.card-musica:hover {
+  background-color: #242424;
+}
+
+.card-musica-media {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.card-musica-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Variante circular para artistas/perfiles sin cortar caras (object-position: top) */
+.card-musica.circular .card-musica-media img {
+  border-radius: 50%;
+  object-position: top;
+}
+
+.btn-play-flotante {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background-color: #1ed760;
+  color: #000000;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.card-musica:hover .btn-play-flotante {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 14D. TARJETA DE PELÍCULA / SERIE CON PÓSTER 2:3 Y ESTRELLA (Bloque 3I - IMDb) */
+.card-pelicula {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-pelicula-poster {
+  position: relative;
+}
+
+.card-pelicula-poster img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.marcador-poster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 38px;
+  border: none;
+  background-color: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  border-bottom-right-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-pelicula-cuerpo {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* 14E. TARJETA DE GÉNERO DE COLOR CON FOTO ROTADA 25deg (Bloque 3J - Spotify) */
+.card-genero-color {
+  position: relative;
+  display: block;
+  min-height: 130px;
+  border-radius: 10px;
+  padding: 14px;
+  overflow: hidden;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.card-genero-color img {
+  position: absolute;
+  right: -12px;
+  bottom: -8px;
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  transform: rotate(25deg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 14F. LAYOUT APP 2 PANELES + BARRA FIJA INFERIOR CON DEGRADADO (Bloque 4D - Spotify) */
+.panel-app-oscuro {
+  background-color: #121212;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.barra-inferior-gradiente {
+  background: linear-gradient(90deg, #af2896 0%, #509bf5 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}

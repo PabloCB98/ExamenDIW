@@ -30,7 +30,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 ### Primeros pasos en VS Code (2 minutos)
 
 - **Arrancar vista previa:** clic derecho en `index.html` → **`Open with Live Server`** (o botón **Go Live** abajo a la derecha). Si no está instalado, haz doble clic en `index.html` desde el Explorador y recarga el navegador con **`Ctrl + Shift + R`**.
-- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code y abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver todas las plantillas de encabezados, tarjetas y componentes en directo; consulta también `03-webs-replicadas/` (`apple/`, `genius/`, `booking/` y `spotify/`) mientras trabajas en tu copia limpia del examen.
+- **Tener tus chuletas a mano:** abre `ExamenDIW` en una segunda ventana de VS Code y abre **`02-fragmentos/catalogo-visual.html`** en el navegador para ver todas las plantillas de encabezados, tarjetas y componentes en directo; consulta también `03-webs-replicadas/` (`apple/`, `genius/`, `booking/`, `spotify/` e `imdb/`) mientras trabajas en tu copia limpia del examen.
 - **Si no funciona internet / CDN de Bootstrap:** descomenta en `index.html` las líneas locales `css/bootstrap.min.css` y `js/bootstrap.bundle.min.js`.
 
 ---
@@ -116,7 +116,12 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 | Copiar / Cortar / Pegar                          | `Ctrl + C` / `Ctrl + X` / `Ctrl + V`           | `Cmd + C` / `Cmd + X` / `Cmd + V` |
 | Deshacer / Rehacer                               | `Ctrl + Z` / `Ctrl + Y` (o `Ctrl + Shift + Z`) | `Cmd + Z` / `Cmd + Shift + Z`     |
 | Guardar archivo                                  | `Ctrl + S`                                     | `Cmd + S`                         |
-| Buscar / Reemplazar en archivo                   | `Ctrl + F` / `Ctrl + H`                        | `Cmd + F` / `Cmd + Option + F`    |
+| **Guardar TODOS los archivos a la vez (VS Code)** | **`Ctrl + K`** y luego **`S`**                 | `Cmd + Option + S`                |
+| **Buscar / Reemplazar palabras en el archivo actual** | **`Ctrl + F`** / `Ctrl + H`                    | `Cmd + F` / `Cmd + Option + F`    |
+| **Buscar palabras en TODOS los archivos del proyecto** | **`Ctrl + Shift + F`**                         | `Cmd + Shift + F`                 |
+| **Abrir cualquier archivo rápido por nombre (VS Code)** | **`Ctrl + P`**                                 | `Cmd + P`                         |
+| **Dividir editor (HTML izq + CSS der en VS Code)** | **`Ctrl + Alt + →`** *(o arrastra la pestaña)* | `Cmd + \`                         |
+| **Ajuste de línea automático / Word Wrap (VS Code)** | **`Alt + Z`**                                  | `Option + Z`                      |
 | **Comentar / descomentar línea (VS Code)**       | `Ctrl + }` (o `Ctrl + K` luego `Ctrl + C`)     | `Cmd + }` (o `Cmd + /`)           |
 | **Formatear código (Prettier / VS Code)**        | `Shift + Alt + F`                              | `Shift + Option + F`              |
 | Duplicar línea hacia abajo (VS Code)             | `Shift + Alt + ↓`                              | `Shift + Option + ↓`              |
@@ -125,6 +130,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 | Borrar línea entera (VS Code)                    | `Ctrl + Shift + K`                             | `Cmd + Shift + K`                 |
 | Abrir paleta de comandos (VS Code)               | `Ctrl + Shift + P`                             | `Cmd + Shift + P`                 |
 | Abrir / cerrar terminal (VS Code)                | `Ctrl + Ñ` (o `` Ctrl + ` ``)                  | `` Ctrl + ` ``                    |
+| **Poner VS Code a la izq. y Chrome a la der.**   | **`Win + ←`** y **`Win + →`**                  | Dividir pantalla (botón verde)    |
 | Cambiar de ventana (navegador ↔ VS Code)         | `Alt + Tab`                                    | `Cmd + Tab`                       |
 | Captura de pantalla (recorte)                    | `Win + Shift + S`                              | `Cmd + Shift + 4`                 |
 
@@ -136,6 +142,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 
 | Web replicada | Ideal si el examen pide... | Técnicas clave que incluye comentadas |
 | :--- | :--- | :--- |
+| **`imdb/`** *(7 zonas)* | Portal oscuro de cine/series, carrusel con póster y texto encima + columna lateral de 3 tarjetas a la misma altura, Top 10 con estrellas, pestañas de plataformas y ranking de taquilla | Header oscuro con buscador blanco + borde amarillo en `:focus-within`, `.carousel-inner` redondeado con `.info-slide` en `position: absolute`, columna lateral a `500px` exactos con `flex: 1; min-height: 0` y `.tarjeta-serie > img`, títulos con barra lateral amarilla, tarjetas póster `2:3` + marcador `+`, pestañas streaming Bootstrap y taquilla en 2 columnas |
 | **`spotify/`** *(9 zonas)* | App web oscura en 2 paneles (sidebar fijo izquierda + catálogo derecha), buscador en píldora, tarjetas con botón Play flotante en `:hover`, retratos circulares y banner fijo inferior | Modo oscuro (`data-bs-theme="dark"`), buscador sin decoración Bootstrap + `:focus-within`, layout `col-lg-3` sticky + `col-lg-9`, carrusel CSS sin JS con botón verde Play animado, artistas circulares (`object-position: top`), portadas Chart con degradados CSS, géneros con foto rotada `25deg` y barra inferior `position: sticky; bottom: 0` |
 | **`booking/`** *(12 zonas)* | Portal de viajes / reservas, header 2 pisos, buscador flotante, ofertas, destinos, hoteles con nota y precio, filtros por pestañas y footer de 5 columnas | Header azul 2 pisos + buscador amarillo con `margin-top` negativo, tarjetas horizontales, grid asimétrico `2 + 3`, carrusel horizontal CSS sin JS (`scroll-snap`), pestañas Bootstrap `nav-pills`, tarjetas con corazón/badge/nota/precio, banner con círculo `::before`, footer 5 columnas |
 | **`apple/`** *(7 zonas)* | Landing minimalista de producto, navbar fija efecto cristal, secciones Hero a pantalla completa y grid limpio de 2 columnas | `position: sticky` + `backdrop-filter: blur()`, botones tipo píldora reutilizables, posicionamiento con `calc(50% + 40px)`, grid `col-6` con separación blanca, carrusel Bootstrap con captions, footer legal |
@@ -147,12 +154,32 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 
 | Grupo | Códigos en `bloques-html.html` | Qué plantillas incluye |
 | :--- | :---: | :--- |
-| **1. Encabezados / Headers** | **`1A` – `1D`** | Navbar clásica responsive Bootstrap (`1A`), Header minimalista cristal estilo Apple (`1B`), Header 2 pisos + buscador flotante estilo Booking (`1C`), Header corporativo con topbar superior (`1D`) |
-| **2. Heroes / Portadas** | **`2A` – `2C`** | Hero 2 columnas texto + foto (`2A`), Hero con imagen de fondo y overlay oscuro (`2B`), Hero centrado oscuro con formulario/suscripción (`2C`) |
-| **3. Tarjetas (7 tipos)** | **`3A` – `3G`** | Tarjeta vertical estándar con `h-100` (`3A`), Tarjeta horizontal oferta (`3B`), Tarjeta con foto de fondo + degradado (`3C`), Tarjeta producto/alojamiento con corazón + badge + nota + precio (`3D`), Tarjetas de ventajas con icono (`3E`), Tarjetas de precios / Pricing (`3F`), Tarjeta de testimonio / reseña (`3G`) |
-| **4. Grids y Listados** | **`4A` – `4C`** | Grid asimétrico `2 + 3` (`4A`), Lista / Ranking horizontal numerado (`4B`), Mosaico Bento Grid en CSS Grid (`4C`) |
+| **1. Encabezados / Headers** | **`1A` – `1E`** | Navbar clásica responsive Bootstrap (`1A`), Header minimalista cristal estilo Apple (`1B`), Header 2 pisos + buscador flotante estilo Booking (`1C`), Header corporativo con topbar superior (`1D`), Header oscuro tipo app con buscador píldora estilo Spotify/IMDb (`1E`) |
+| **2. Heroes / Portadas** | **`2A` – `2D`** | Hero 2 columnas texto + foto (`2A`), Hero con imagen de fondo y overlay oscuro (`2B`), Hero centrado oscuro con formulario/suscripción (`2C`), Hero carrusel con carátula encima + lateral de 3 tarjetas a igual altura estilo IMDb (`2D`) |
+| **3. Tarjetas (10 tipos)** | **`3A` – `3J`** | Vertical estándar `h-100` (`3A`), Horizontal oferta (`3B`), Foto de fondo + degradado (`3C`), Producto/hotel con corazón + nota + precio (`3D`), Ventajas con icono (`3E`), Precios / Pricing (`3F`), Testimonio / reseña (`3G`), Tarjeta oscura con botón Play flotante + variante circular artista estilo Spotify (`3H`), Película/serie póster 2:3 + estrella estilo IMDb (`3I`), Categoría/género de color con foto rotada `25deg` estilo Spotify (`3J`) |
+| **4. Grids y Layouts** | **`4A` – `4D`** | Grid asimétrico `2 + 3` (`4A`), Lista / Ranking horizontal numerado (`4B`), Mosaico Bento Grid en CSS Grid (`4C`), Layout app en 2 paneles (sidebar + catálogo) + barra fija inferior estilo Spotify (`4D`) |
 | **5. Interactivos (sin JS propio)** | **`5A` – `5F`** | Carrusel horizontal CSS puro sin JS (`5A`), Carrusel Bootstrap (`5B`), Pestañas / chips interactivos (`5C`), Acordeón FAQ (`5D`), Modal emergente (`5E`), Offcanvas menú lateral / carrito (`5F`) |
 | **6. Banners, Forms y Footers** | **`6A` – `6D`** | Banner promocional con círculo decorativo (`6A`), Formulario responsive (`6B`), Footer oscuro multicolumna con newsletter (`6C`), Footer claro 5 columnas estilo Booking (`6D`) |
+
+---
+
+## 🌐 Accesos directos online (GitHub Pages)
+
+Con **GitHub Pages** activado puedes abrir desde el iPhone o desde cualquier navegador:
+
+- **Test interactivo DIW (126 preguntas):** https://pablocb98.github.io/ExamenDIW/test-diw.html
+- **Catálogo visual de los 33 fragmentos:** https://pablocb98.github.io/ExamenDIW/02-fragmentos/catalogo-visual.html
+- **Webs replicadas en directo:** [Booking](https://pablocb98.github.io/ExamenDIW/03-webs-replicadas/booking/) · [Spotify](https://pablocb98.github.io/ExamenDIW/03-webs-replicadas/spotify/) · [IMDb](https://pablocb98.github.io/ExamenDIW/03-webs-replicadas/imdb/) · [Apple](https://pablocb98.github.io/ExamenDIW/03-webs-replicadas/apple/) · [Genius](https://pablocb98.github.io/ExamenDIW/03-webs-replicadas/genius/)
+
+---
+
+## ✅ Checklist exprés de 2 minutos antes de entregar el examen
+
+- [ ] **Sin scroll horizontal:** prueba con DevTools (`Ctrl + Shift + M`) en **móvil (`375px`)**, **tablet (`768px`)** y **escritorio (`1280px`)**.
+- [ ] **Todas las imágenes cargan:** comprueba que las rutas sean relativas (`img/foto.jpg`, nunca `C:\Users\...` ni `chrome-extension://`).
+- [ ] **SVGs visibles:** si algún `.svg` copiado de DevTools no aparece en `<img>`, añade `xmlns="http://www.w3.org/2000/svg"` y revisa su `fill`.
+- [ ] **Sin atributos repetidos ni etiquetas sin cerrar:** no duplicar `class="..."` en el mismo elemento y comprobar `<title>` y `alt` en imágenes.
+- [ ] **Consola limpia (`F12` → `Console`):** sin errores en rojo de archivos no encontrados (`404`).
 
 ---
 
@@ -160,23 +187,25 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 
 ```text
 ├── 01-plantilla-base/        # Base lista para duplicar al empezar el examen
-│   ├── index.html            # HTML5 + Bootstrap 5.3.3 CDN (con respaldo local comentado)
-│   ├── style.css             # :root, @font-face, reset base y media queries
+│   ├── index.html            # HTML5 + Bootstrap 5.3.3 CDN (respaldo local y nota data-bs-theme="dark")
+│   ├── style.css             # :root, @font-face, reset base y media queries (max-width y min-width)
 │   ├── css/
 │   │   └── bootstrap.min.css
 │   ├── js/
 │   │   └── bootstrap.bundle.min.js
 │   ├── img/                  # Imágenes del proyecto (.gitkeep)
 │   └── fonts/                # Fuentes locales (.gitkeep)
-├── 02-fragmentos/            # Biblioteca de 27 plantillas listas para copiar y pegar
-│   ├── catalogo-visual.html  # Vista previa visual en navegador con índice y códigos de cada bloque
-│   ├── bloques-html.html     # Headers (1A-1D), Heroes (2A-2C), 7 Tarjetas (3A-3G), Grids, Tabs, Modal, Footers
-│   └── chuleta-css.css       # Estilos de todas las plantillas + utilidades (Flex/Grid, overlays, hovers, clamp)
-├── 03-webs-replicadas/       # Proyectos completos de práctica comentados zona por zona
+├── 02-fragmentos/            # Biblioteca de 33 plantillas listas para copiar y pegar
+│   ├── catalogo-visual.html  # Vista previa visual en navegador con diccionario, explicación y códigos
+│   ├── bloques-html.html     # Headers (1A-1E), Heroes (2A-2D), 10 Tarjetas (3A-3J), Grids/App, Tabs, Footers
+│   └── chuleta-css.css       # Estilos de las 33 plantillas + utilidades (.icono-blanco, hovers, clamp...)
+├── 03-webs-replicadas/       # 5 proyectos completos de práctica comentados zona por zona
 │   ├── genius/               # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
 │   ├── apple/                # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
 │   ├── booking/              # Réplica completa y comentada (12 zonas: index.html, style.css, img/)
-│   └── spotify/              # Réplica completa y comentada (9 zonas: index.html, style.css, img/)
-├── 04-apuntes/               # Chuleta de 29 problemas frecuentes → soluciones CSS/Bootstrap (README.md)
-└── README.md                 # Esta guía rápida y mapa de plantillas
+│   ├── spotify/              # Réplica completa y comentada (9 zonas: index.html, style.css, img/)
+│   └── imdb/                 # Réplica completa y comentada (7 zonas: index.html, style.css, img/)
+├── 04-apuntes/               # Chuleta de 33 problemas frecuentes → soluciones CSS/Bootstrap (README.md)
+├── test-diw.html             # Test interactivo de teoría DIW (126 preguntas, listo para iPhone)
+└── README.md                 # Esta guía rápida, atajos Mac → Windows y mapa de plantillas
 ```

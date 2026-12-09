@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+  <head>
+    <!-- Configuración básica obligatoria: UTF-8 para tildes/ñ y viewport para responsive -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMDb: Puntuaciones, reseñas y dónde ver las mejores películas y series</title>
+
+    <!--
+      ========================================================================
+      MAPA DE ZONAS DE ESTA PLANTILLA IMDb (para ubicarte rápido en el examen):
+      ------------------------------------------------------------------------
+      ZONA 1 -> HEADER OSCURO FIJO (.barra-imdb / .nav): logo amarillo IMDb,
+                menú, buscador blanco sin decoración Bootstrap, IMDbPro,
+                Lista de seguimiento, Iniciar sesión e idioma
+      ZONA 2 -> HERO 2 COLUMNAS A LA MISMA ALTURA (500px en escritorio):
+                · ZONA 2A -> Carrusel Bootstrap redondeado (.carousel-inner)
+                             con carátula + título + degradado encima (.info-slide)
+                · ZONA 2B -> Lateral "Próximamente" (.proximamente) con 3 tarjetas
+                             repartidas al 100% del alto (flex: 1; min-height: 0)
+      ZONA 3 -> DESTACADOS DE HOY: título con barra amarilla (.titulo-barra) +
+                2 tarjetas editoriales grandes en grid Bootstrap (col-md-6)
+      ZONA 4 -> TOP 10 DE ESTA SEMANA: carrusel horizontal CSS sin JS con
+                tarjetas de película (póster 2:3, marcador "+", estrella amarilla,
+                botón "+ Lista de seguimiento" y Tráiler)
+      ZONA 5 -> EXPLORA LO QUE SE EMITE (STREAMING): pestañas interactivas
+                Bootstrap 5 (Prime Video, Netflix, Max, Disney+) sin JS propio
+      ZONA 6 -> TAQUILLA PRINCIPAL (BOX OFFICE): ranking numerado 1–6 en
+                2 columnas con recaudación y botón marcador
+      ZONA 7 -> FOOTER COMPLETO ESTILO IMDb: botón amarillo CTA, cajas de redes
+                y app móvil, enlaces legales centrados y marca "an amazon company"
+      ========================================================================
+    -->
+
+    <!-- 1º Bootstrap 5.3.3 CSS (CDN): siempre ANTES de style.css -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous" />
+    <!-- Respaldo local (descomentar si en el examen no hay conexión a internet) -->
+    <!-- <link rel="stylesheet" href="../../01-plantilla-base/css/bootstrap.min.css" /> -->
+
+    <!-- Bootstrap Icons (estrellas, play, +, redes sociales) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <!-- Google Fonts: Roboto (tipografía oficial de IMDb) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+    <!-- 2º Estilos propios (siempre DESPUÉS de Bootstrap) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ========================================================================
+         ZONA 1: HEADER / BARRA DE NAVEGACIÓN OSCURA ESTILO IMDb
+         - El fondo gris casi negro (#121212) va en <header class="barra-imdb">
+           al 100 % de ancho, y .container dentro centra y alinea los elementos
+           exactamente con el ancho del contenido principal.
+         - Nota examen: cuando un <img> lleva varias clases van en UN solo atributo
+           class="lupa icono" (nunca repetir class="" dos veces en la misma etiqueta).
+         ======================================================================== -->
+    <header class="barra-imdb">
+      <div class="nav container">
+        <!-- Logo amarillo oficial de IMDb (margin: 0 en el texto para centrado perfecto) -->
+        <a href="#" class="logo-imdb" aria-label="Inicio de IMDb">
+          <span>IMDb</span>
+        </a>
+
+        <!-- Botón Menú con icono SVG pasado a blanco mediante .icono -->
+        <a href="#top10" class="btn-menu-imdb">
+          <img src="img/iconoLista.svg" alt="" class="icono" />
+          <span class="d-none d-md-inline">Menú</span>
+        </a>
+
+        <!-- Buscador blanco estilo IMDb: selector "Todo" + input sin decoración + lupa -->
+        <div class="buscar" role="search">
+          <span class="filtro-todo d-none d-sm-inline-flex">
+            Todo <i class="bi bi-caret-down-fill ms-1"></i>
+          </span>
+          <form class="form-buscador">
+            <input type="search" placeholder="Buscar en IMDb" aria-label="Buscar en IMDb" />
+          </form>
+          <button type="button" class="btn-lupa" aria-label="Buscar">
+            <img class="lupa" src="img/iconoLupa.svg" alt="" />
+          </button>
+        </div>
+
+        <!-- Logo IMDbPro: en logoImdbPro.svg cambiamos currentColor por #ffffff para
+             mantener el azul #00ABD2 de "Pro" (sin usar filter: brightness/invert) -->
+        <a href="#imdbpro" class="enlace-nav d-none d-xl-inline-flex">
+          <img src="img/logoImdbPro.svg" alt="IMDbPro" class="logo-imdbpro" />
+        </a>
+
+        <div class="raya-vertical d-none d-lg-block" aria-hidden="true"></div>
+
+        <!-- Lista de seguimiento -->
+        <a href="#streaming" class="lista-seguimiento enlace-nav d-none d-lg-inline-flex">
+          <img src="img/iconoGuardarEstrella.svg" alt="" class="icono" />
+          <span>Lista de seguimiento</span>
+        </a>
+
+        <!-- Iniciar sesión -->
+        <a href="#acceso" class="enlace-nav">Iniciar sesión</a>
+
+        <!-- Selector de idioma -->
+        <a href="#idioma" class="idioma enlace-nav d-none d-sm-inline-flex">
+          <span>ES</span>
+          <img src="img/iconoFlechitaAbajo.svg" alt="" class="icono" />
+        </a>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         CONTENIDO PRINCIPAL (<main>)
+         Todas las secciones usan .container (max-width: 1280px, igual que IMDb)
+         ======================================================================== -->
+    <main>
+      <!-- ======================================================================
+           ZONA 2: HERO PRINCIPAL (CARRUSEL 8 COLS + LATERAL PRÓXIMAMENTE 4 COLS)
+           - En escritorio ambos bloques miden exactamente 500px de alto.
+           - 2A (.carousel-inner): border-radius + overflow: hidden para esquinas
+             redondeadas, e .info-slide en position: absolute abajo con carátula + título.
+           - 2B (.proximamente): display: flex; flex-direction: column; height: 500px
+             y dentro .series + .tarjeta-serie con flex: 1; min-height: 0 para que
+             las 3 tarjetas encajen exactas sin salirse nunca.
+           ====================================================================== -->
+      <section class="py-4" id="hero">
+        <div class="container">
+          <div class="row g-3">
+            <!-- 2A. Carrusel Bootstrap principal (col-lg-8) -->
+            <div class="col-12 col-lg-8">
+              <div id="carouselExampleInterval" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  <!-- Slide 1: Road House / Acción -->
+                  <div class="carousel-item active" data-bs-interval="8000">
+                    <img src="img/carousel1.jpg" class="d-block w-100 img-hero-slide" alt="Tráiler de Road House 2" />
+                    <div class="info-slide">
+                      <img src="img/poster-accion.jpg" class="caratula" alt="Carátula Road House 2" />
+                      <div class="texto-slide">
+                        <div class="fila-play-slide">
+                          <span class="circulo-play"><i class="bi bi-play-fill"></i></span>
+                          <span class="duracion-slide">2:24</span>
+                        </div>
+                        <h1>Road House: Noche de lucha</h1>
+                        <p>Ver el nuevo tráiler oficial · Estreno en cines y Prime Video</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 2: Harry Potter HBO Original -->
+                  <div class="carousel-item" data-bs-interval="8000">
+                    <img src="img/carousel2.jpg" class="d-block w-100 img-hero-slide" alt="Harry Potter nueva serie de HBO" />
+                    <div class="info-slide">
+                      <img src="img/harryPotter.jpg" class="caratula" alt="Carátula Harry Potter" />
+                      <div class="texto-slide">
+                        <div class="fila-play-slide">
+                          <span class="circulo-play"><i class="bi bi-play-fill"></i></span>
+                          <span class="duracion-slide">2:39</span>
+                        </div>
+                        <h2>Harry Potter: la nueva serie</h2>
+                        <p>Primer adelanto oficial de la adaptación original de HBO</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 3: Proyecto Hail Mary -->
+                  <div class="carousel-item" data-bs-interval="8000">
+                    <img src="img/carousel3.jpg" class="d-block w-100 img-hero-slide" alt="Proyecto Hail Mary" />
+                    <div class="info-slide">
+                      <img src="img/poster-scifi.jpg" class="caratula" alt="Carátula Proyecto Hail Mary" />
+                      <div class="texto-slide">
+                        <div class="fila-play-slide">
+                          <span class="circulo-play"><i class="bi bi-play-fill"></i></span>
+                          <span class="duracion-slide">2:14</span>
+                        </div>
+                        <h2>Proyecto Hail Mary</h2>
+                        <p>Una misión imposible a años luz de la Tierra · Ver tráiler IMAX</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Controles laterales anterior / siguiente -->
+                <button class="carousel-control-prev btn-flecha-imdb" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next btn-flecha-imdb" type="button" data-bs-target="#carouselExampleInterval" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Siguiente</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2B. Lateral "Próximamente" con 3 tarjetas ajustadas a los 500px (col-lg-4) -->
+            <aside class="col-12 col-lg-4">
+              <div class="proximamente">
+                <h2>Próximamente</h2>
+
+                <div class="series">
+                  <!-- Tarjeta lateral 1 -->
+                  <a href="#top10" class="tarjeta-serie">
+                    <img src="img/harryPotter.jpg" alt="Harry Potter la nueva serie" />
+                    <div class="info">
+                      <div class="play">
+                        <img src="img/iconoPlay.svg" alt="" />
+                        <p>2:39</p>
+                      </div>
+                      <div class="titulo">
+                        <h5>Harry Potter: la nueva serie</h5>
+                        <p>Ver el primer adelanto oficial</p>
+                      </div>
+                      <div class="reacciones">
+                        <img src="img/iconoMeGusta.svg" alt="" />
+                        <p>1,4 mil</p>
+                      </div>
+                    </div>
+                  </a>
+
+                  <!-- Tarjeta lateral 2 -->
+                  <a href="#top10" class="tarjeta-serie">
+                    <img src="img/poster-scifi.jpg" alt="Proyecto Hail Mary" />
+                    <div class="info">
+                      <div class="play">
+                        <img src="img/iconoPlay.svg" alt="" />
+                        <p>2:14</p>
+                      </div>
+                      <div class="titulo">
+                        <h5>Proyecto Hail Mary</h5>
+                        <p>Tráiler oficial en IMAX</p>
+                      </div>
+                      <div class="reacciones">
+                        <img src="img/iconoMeGusta.svg" alt="" />
+                        <p>892</p>
+                      </div>
+                    </div>
+                  </a>
+
+                  <!-- Tarjeta lateral 3 -->
+                  <a href="#destacados" class="tarjeta-serie">
+                    <img src="img/imdbOriginals.jpg" alt="IMDb Originals" />
+                    <div class="info">
+                      <div class="play">
+                        <img src="img/iconoPlay.svg" alt="" />
+                        <p>3:05</p>
+                      </div>
+                      <div class="titulo">
+                        <h5>IMDb Originals: Estrenos 2026</h5>
+                        <p>Las películas más esperadas del año</p>
+                      </div>
+                      <div class="reacciones">
+                        <img src="img/iconoMeGusta.svg" alt="" />
+                        <p>540</p>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+
+                <a href="#top10" class="enlace-explorar-trailers">Explorar tráilers <i class="bi bi-chevron-right"></i></a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 3: DESTACADOS DE HOY (2 TARJETAS EDITORIALES GRANDES)
+           - .titulo-seccion: el icónico titular amarillo/blanco de IMDb con la
+             barra vertical amarilla a la izquierda (border-left: 4px solid var(--amarillo)).
+           ====================================================================== -->
+      <section class="seccion-imdb" id="destacados">
+        <div class="container">
+          <div class="cabecera-imdb">
+            <h2 class="titulo-amarillo">Destacados de hoy</h2>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <a href="#top10" class="card-destacado">
+                <div class="marco-destacado">
+                  <img src="img/carousel2.jpg" alt="Especial series de fantasía 2026" />
+                  <span class="badge-destacado"><i class="bi bi-list-ul me-1"></i> Lista</span>
+                </div>
+                <h3>Las 10 series más esperadas de la temporada en streaming</h3>
+                <p>Ver la lista completa &rsaquo;</p>
+              </a>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <a href="#taquilla" class="card-destacado">
+                <div class="marco-destacado">
+                  <img src="img/carousel3.jpg" alt="Especial ciencia ficción en IMAX" />
+                  <span class="badge-destacado"><i class="bi bi-images me-1"></i> Fotos</span>
+                </div>
+                <h3>Detrás de las cámaras: así se rodó Proyecto Hail Mary</h3>
+                <p>Ver la galería &rsaquo;</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 4: QUÉ VER · TOP 10 DE ESTA SEMANA EN IMDb (TARJETAS DE PELÍCULA)
+           Patrón ESTRELLA de IMDb:
+           - Carrusel horizontal CSS puro (.carrusel-pelis) sin JS.
+           - Cada .card-peli tiene póster 2:3 con marcador "+" flotante arriba a la
+             izquierda, fila de estrella amarilla + nota (8,7), título y botón
+             "+ Lista de seguimiento" siempre alineado al fondo (margin-top: auto).
+           ====================================================================== -->
+      <section class="seccion-imdb" id="top10">
+        <div class="container">
+          <div class="cabecera-imdb">
+            <h2 class="titulo-amarillo">Qué ver</h2>
+            <p class="subtitulo-imdb">Los 10 mejores títulos en IMDb esta semana</p>
+          </div>
+
+          <h3 class="titulo-barra">Top 10 en IMDb esta semana <i class="bi bi-chevron-right"></i></h3>
+
+          <div class="carrusel-pelis">
+            <!-- Película 1 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/harryPotter.jpg" alt="Harry Potter: la nueva serie" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento" title="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 9,1</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>1. Harry Potter</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 2 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-scifi.jpg" alt="Proyecto Hail Mary" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,8</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>2. Proyecto Hail Mary</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 3 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-accion.jpg" alt="Road House: Noche de lucha" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,9</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>3. Road House: Noche de lucha</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 4 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-drama.jpg" alt="El último detective" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,4</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>4. El último detective</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 5 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-aventura.jpg" alt="Crónicas del Norte" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,2</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>5. Crónicas del Norte</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 6 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-terror.jpg" alt="La mansión de la niebla" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,6</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>6. La mansión de la niebla</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+
+            <!-- Película 7 -->
+            <article class="card-peli">
+              <div class="poster-wrap">
+                <img src="img/poster-comedia.jpg" alt="Verano en la costa" />
+                <button type="button" class="btn-marcador" aria-label="Añadir a lista de seguimiento">
+                  <i class="bi bi-plus-lg"></i>
+                </button>
+              </div>
+              <div class="cuerpo-peli">
+                <div class="nota-peli">
+                  <span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,8</span>
+                  <button type="button" class="btn-puntuar" aria-label="Puntuar"><i class="bi bi-star"></i></button>
+                </div>
+                <h4>7. Verano en la costa</h4>
+                <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Lista de seguimiento</button>
+                <a href="#hero" class="btn-trailer"><i class="bi bi-play-fill"></i> Tráiler</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 5: EXPLORA LO QUE SE ESTÁ EMITIENDO (PESTAÑAS STREAMING BOOTSTRAP 5)
+           - Funciona al 100% sin escribir JS propio: data-bs-toggle="pill" cambia
+             el catálogo de tarjetas al pulsar Prime Video, Netflix, Max o Disney+.
+           ====================================================================== -->
+      <section class="seccion-imdb" id="streaming">
+        <div class="container">
+          <div class="cabecera-imdb">
+            <h2 class="titulo-amarillo">Explora lo que se está emitiendo</h2>
+          </div>
+
+          <ul class="nav pestanas-imdb mb-4" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#stream-prime" type="button" role="tab">PRIME VIDEO</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#stream-netflix" type="button" role="tab">NETFLIX</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#stream-max" type="button" role="tab">MAX</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#stream-disney" type="button" role="tab">DISNEY+</button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <!-- Panel Prime Video -->
+            <div class="tab-pane fade show active" id="stream-prime" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-accion.jpg" alt="Road House" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,9</span></div>
+                      <h4>Road House 2</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-scifi.jpg" alt="Proyecto Hail Mary" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,8</span></div>
+                      <h4>Proyecto Hail Mary</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-drama.jpg" alt="El último detective" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,4</span></div>
+                      <h4>El último detective</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-aventura.jpg" alt="Crónicas del Norte" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,2</span></div>
+                      <h4>Crónicas del Norte</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-comedia.jpg" alt="Verano en la costa" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,8</span></div>
+                      <h4>Verano en la costa</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-2">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/imdbOriginals.jpg" alt="IMDb Originals" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,5</span></div>
+                      <h4>IMDb Originals</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Netflix -->
+            <div class="tab-pane fade" id="stream-netflix" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-terror.jpg" alt="La mansión de la niebla" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,6</span></div>
+                      <h4>La mansión de la niebla</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-drama.jpg" alt="Sombra en París" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,1</span></div>
+                      <h4>Sombra en París</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-comedia.jpg" alt="Ruta 99" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,4</span></div>
+                      <h4>Ruta 99</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Max -->
+            <div class="tab-pane fade" id="stream-max" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/harryPotter.jpg" alt="Harry Potter HBO" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 9,1</span></div>
+                      <h4>Harry Potter (HBO)</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-aventura.jpg" alt="El trono de bruma" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,6</span></div>
+                      <h4>El trono de bruma</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Disney+ -->
+            <div class="tab-pane fade" id="stream-disney" role="tabpanel">
+              <div class="row g-3">
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-scifi.jpg" alt="Horizonte Estelar" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 8,3</span></div>
+                      <h4>Horizonte Estelar</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-6 col-md-4 col-lg-3">
+                  <article class="card-peli h-100">
+                    <div class="poster-wrap"><img src="img/poster-comedia.jpg" alt="Vacaciones en el sur" /></div>
+                    <div class="cuerpo-peli">
+                      <div class="nota-peli"><span class="estrella-nota"><i class="bi bi-star-fill"></i> 7,5</span></div>
+                      <h4>Vacaciones en el sur</h4>
+                      <button type="button" class="btn-watchlist"><i class="bi bi-plus-lg"></i> Seguimiento</button>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           ZONA 6: TAQUILLA PRINCIPAL (RANKING NUMERADO EN 2 COLUMNAS)
+           - Patrón clásico de IMDb: 2 columnas (col-12 col-md-6) con 3 filas cada una,
+             número grande + separador vertical amarillo + título y recaudación.
+           ====================================================================== -->
+      <section class="seccion-imdb" id="taquilla">
+        <div class="container">
+          <div class="cabecera-imdb">
+            <h2 class="titulo-amarillo">Explora películas y series</h2>
+          </div>
+
+          <h3 class="titulo-barra">Taquilla principal (Fin de semana) <i class="bi bi-chevron-right"></i></h3>
+
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">1</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>Proyecto Hail Mary</h4>
+                  <p>42,8 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">4</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>Crónicas del Norte</h4>
+                  <p>14,2 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">2</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>Road House: Noche de lucha</h4>
+                  <p>28,5 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">5</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>La mansión de la niebla</h4>
+                  <p>10,9 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">3</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>El último detective</h4>
+                  <p>19,1 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="fila-taquilla">
+                <span class="num-taquilla">6</span>
+                <span class="barra-mini-amarilla" aria-hidden="true"></span>
+                <div class="texto-taquilla">
+                  <h4>Verano en la costa</h4>
+                  <p>7,4 M $</p>
+                </div>
+                <button type="button" class="btn-ticket" aria-label="Guardar"><i class="bi bi-bookmark-plus"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+         ZONA 7: FOOTER COMPLETO ESTILO IMDb
+         - Botón amarillo CTA centrado, dos cajas con borde fino (Redes + App),
+           enlaces legales en flex centrado y sello "an amazon company".
+         ======================================================================== -->
+    <footer class="footer-imdb mt-auto" id="acceso">
+      <div class="container text-center">
+        <a href="#" class="btn-amarillo-imdb mb-4">Inicia sesión para obtener más acceso</a>
+
+        <!-- Dos cajas centrales con borde (Redes sociales + App móvil) -->
+        <div class="cajas-footer-imdb">
+          <div class="caja-borde-imdb">
+            <h5>Seguir a IMDb en las redes</h5>
+            <div class="redes-imdb">
+              <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+              <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+              <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            </div>
+          </div>
+
+          <div class="caja-borde-imdb caja-app-imdb">
+            <div>
+              <h5>Descarga la app de IMDb</h5>
+              <p>Para Android e iOS</p>
+            </div>
+            <span class="qr-simulado" aria-hidden="true"><i class="bi bi-qr-code"></i></span>
+          </div>
+        </div>
+
+        <!-- Enlaces legales centrados -->
+        <div class="enlaces-footer-imdb">
+          <a href="#">Ayuda</a>
+          <a href="#">Índice del sitio</a>
+          <a href="#">IMDbPro</a>
+          <a href="#">Box Office Mojo</a>
+          <a href="#">Sala de prensa</a>
+          <a href="#">Publicidad</a>
+          <a href="#">Empleo</a>
+          <a href="#">Condiciones de uso</a>
+          <a href="#">Política de privacidad</a>
+        </div>
+
+        <p class="marca-amazon">an <strong>amazon</strong> company</p>
+        <p class="copyright-imdb">&copy; 1990–2026 by IMDb.com, Inc.</p>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5.3.3 Bundle JS (necesario para carrusel y pestañas streaming) -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"></script>
+    <!-- Respaldo local (descomentar si falla el CDN en el examen) -->
+    <!-- <script src="../../01-plantilla-base/js/bootstrap.bundle.min.js"></script> -->
+  </body>
+</html>

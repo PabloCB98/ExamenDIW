@@ -126,7 +126,7 @@
         <div class="d-flex gap-1">
           <a href="#grupo-headers">1. Headers</a>
           <a href="#grupo-heroes">2. Heroes</a>
-          <a href="#grupo-tarjetas">3. Tarjetas (7 tipos)</a>
+          <a href="#grupo-tarjetas">3. Tarjetas (10 tipos)</a>
           <a href="#grupo-grids">4. Grids y Listas</a>
           <a href="#grupo-interactivos">5. Interactivos</a>
           <a href="#grupo-footers">6. Banners, Forms y Footers</a>
@@ -340,6 +340,35 @@
         </div>
       </div>
 
+      <!-- 1E -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 1E</span>
+            <strong class="small">Header oscuro tipo app + buscador en píldora sin decoración (estilo Spotify / IMDb)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #1E · chuleta-css.css §14A</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Cabecera oscura con botón circular Home, buscador píldora limpio que se ilumina al clicar (<code>:focus-within</code>) y botón CTA blanco.
+          <strong>Úsalo si el examen es:</strong> app web oscura de música, cine, vídeo o streaming (Spotify, IMDb, YouTube, Twitch).
+        </div>
+        <div class="demo-cuerpo-flush">
+          <div class="header-oscuro-app">
+            <img src="../03-webs-replicadas/spotify/img/logoSpotify.svg" alt="Logo" width="28" height="28" />
+            <a href="#" class="btn-icono-circular" aria-label="Inicio"><i class="bi bi-house-door-fill"></i></a>
+            <form class="buscador-pildora" role="search">
+              <i class="bi bi-search text-secondary"></i>
+              <input type="search" placeholder="¿Qué quieres reproducir?" />
+            </form>
+            <div class="d-flex align-items-center gap-3 ms-auto">
+              <a href="#" class="small fw-semibold text-white-50 text-decoration-none d-none d-sm-inline">Registrarte</a>
+              <a href="#" class="btn btn-light btn-sm rounded-pill fw-bold px-3">Iniciar sesión</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ====================================================================
            GRUPO 2: HERO / PORTADAS
            ==================================================================== -->
@@ -433,10 +462,91 @@
         </div>
       </div>
 
+      <!-- 2D -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 2D</span>
+            <strong class="small">Hero Carrusel con carátula encima + lateral 3 tarjetas a igual altura (estilo IMDb)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #2D · chuleta-css.css §14B</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Combina un carrusel principal con carátula/texto superpuesto abajo y una columna derecha con 3 tarjetas repartidas exactamente al 100 % del alto (<code>flex: 1; min-height: 0</code>).
+          <strong>Úsalo si el examen es:</strong> portal de cine/series (IMDb), web de vídeo o periódico con noticias laterales.
+        </div>
+        <div class="demo-cuerpo bg-black text-white">
+          <div class="row g-3">
+            <div class="col-12 col-lg-8">
+              <div id="demoHeroImdb" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner rounded-3 overflow-hidden">
+                  <div class="carousel-item active hero-imdb-slide">
+                    <img src="../03-webs-replicadas/imdb/img/carousel2.jpg" class="d-block w-100" alt="Harry Potter" />
+                    <div class="hero-imdb-overlay">
+                      <img src="../03-webs-replicadas/imdb/img/harryPotter.jpg" class="hero-imdb-caratula" alt="Carátula" />
+                      <div>
+                        <h4 class="h5 fw-bold mb-1">Harry Potter: la nueva serie</h4>
+                        <p class="small text-white-50 mb-0">Ver el primer adelanto oficial · 2:39</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="carousel-item hero-imdb-slide">
+                    <img src="../03-webs-replicadas/imdb/img/carousel3.jpg" class="d-block w-100" alt="Proyecto Hail Mary" />
+                    <div class="hero-imdb-overlay">
+                      <img src="../03-webs-replicadas/imdb/img/poster-scifi.jpg" class="hero-imdb-caratula" alt="Carátula" />
+                      <div>
+                        <h4 class="h5 fw-bold mb-1">Proyecto Hail Mary</h4>
+                        <p class="small text-white-50 mb-0">Tráiler oficial IMAX · 2:14</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#demoHeroImdb" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#demoHeroImdb" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Siguiente</span>
+                </button>
+              </div>
+            </div>
+            <div class="col-12 col-lg-4">
+              <div class="lateral-imdb">
+                <span class="small fw-bold text-warning">Próximamente</span>
+                <div class="lateral-imdb-lista">
+                  <a href="#" class="lateral-imdb-item">
+                    <img src="../03-webs-replicadas/imdb/img/harryPotter.jpg" alt="1" />
+                    <div class="d-flex flex-column justify-content-center">
+                      <span class="small fw-bold">Harry Potter (HBO)</span>
+                      <span class="small text-white-50">2:39 · Ver tráiler</span>
+                    </div>
+                  </a>
+                  <a href="#" class="lateral-imdb-item">
+                    <img src="../03-webs-replicadas/imdb/img/poster-scifi.jpg" alt="2" />
+                    <div class="d-flex flex-column justify-content-center">
+                      <span class="small fw-bold">Proyecto Hail Mary</span>
+                      <span class="small text-white-50">2:14 · Tráiler IMAX</span>
+                    </div>
+                  </a>
+                  <a href="#" class="lateral-imdb-item">
+                    <img src="../03-webs-replicadas/imdb/img/imdbOriginals.jpg" alt="3" />
+                    <div class="d-flex flex-column justify-content-center">
+                      <span class="small fw-bold">IMDb Originals</span>
+                      <span class="small text-white-50">3:05 · Estrenos 2026</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ====================================================================
-           GRUPO 3: TARJETAS DE DISTINTO TIPO (7 TIPOS)
+           GRUPO 3: TARJETAS DE DISTINTO TIPO (10 TIPOS)
            ==================================================================== -->
-      <h2 class="h4 fw-bold grupo-titulo" id="grupo-tarjetas">3. Plantillas de Tarjetas de Distinto Tipo (7 variantes)</h2>
+      <h2 class="h4 fw-bold grupo-titulo" id="grupo-tarjetas">3. Plantillas de Tarjetas de Distinto Tipo (10 variantes)</h2>
 
       <!-- 3A -->
       <div class="demo-caja">
@@ -819,6 +929,179 @@
         </div>
       </div>
 
+      <!-- 3H -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3H</span>
+            <strong class="small">Tarjeta oscura con botón Play flotante en :hover + foto circular (estilo Spotify)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3H · chuleta-css.css §14C</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Pasa el ratón por encima y verás subir el botón verde Play; añade la clase <code>.circular</code> para retratos redondos sin cortar caras (<code>object-position: top</code>).
+          <strong>Úsalo si el examen es:</strong> Spotify, pódcasts, audiolibros, vídeos o perfiles de artistas/equipo.
+        </div>
+        <div class="demo-cuerpo bg-dark">
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <article class="card-musica h-100">
+                <div class="card-musica-media">
+                  <img src="../03-webs-replicadas/spotify/img/aitana.jpeg" alt="Aitana" />
+                  <button type="button" class="btn-play-flotante" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+                </div>
+                <h4 class="h6 fw-bold mb-1 text-truncate">Not Giving Up On Us</h4>
+                <p class="small text-white-50 mb-0">Martin Garrix, Aitana</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-musica h-100">
+                <div class="card-musica-media">
+                  <img src="../03-webs-replicadas/spotify/img/bbny.jpeg" alt="La Ciudad" />
+                  <button type="button" class="btn-play-flotante" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+                </div>
+                <h4 class="h6 fw-bold mb-1 text-truncate">LA CIUDAD</h4>
+                <p class="small text-white-50 mb-0">Alleh, Yorghaki</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-musica circular h-100">
+                <div class="card-musica-media">
+                  <img src="../03-webs-replicadas/spotify/img/bbnyVerde.jpeg" alt="Bad Bunny" />
+                  <button type="button" class="btn-play-flotante" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+                </div>
+                <h4 class="h6 fw-bold mb-1 text-truncate">Bad Bunny</h4>
+                <p class="small text-white-50 mb-0">Artista (variante .circular)</p>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-musica circular h-100">
+                <div class="card-musica-media">
+                  <img src="../03-webs-replicadas/spotify/img/quevedo.jpeg" alt="Quevedo" />
+                  <button type="button" class="btn-play-flotante" aria-label="Play"><i class="bi bi-play-fill"></i></button>
+                </div>
+                <h4 class="h6 fw-bold mb-1 text-truncate">Quevedo</h4>
+                <p class="small text-white-50 mb-0">Artista (variante .circular)</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3I -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3I</span>
+            <strong class="small">Tarjeta de película / serie con póster vertical 2:3 + estrella + botón lista (estilo IMDb)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3I · chuleta-css.css §14D</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Ficha audiovisual oscura con póster 2:3, marcador <code>+</code> flotante, estrella amarilla de puntuación y botón de lista pegado abajo.
+          <strong>Úsalo si el examen es:</strong> IMDb, Filmaffinity, cartelera de cine, catálogo de series, libros o videojuegos.
+        </div>
+        <div class="demo-cuerpo bg-black">
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <article class="card-pelicula h-100">
+                <div class="card-pelicula-poster">
+                  <img src="../03-webs-replicadas/imdb/img/harryPotter.jpg" alt="Harry Potter" />
+                  <button type="button" class="marcador-poster" aria-label="Guardar"><i class="bi bi-plus-lg"></i></button>
+                </div>
+                <div class="card-pelicula-cuerpo">
+                  <div class="small mb-1"><i class="bi bi-star-fill text-warning me-1"></i><strong>9,1</strong></div>
+                  <h4 class="h6 fw-semibold mb-3 text-truncate">1. Harry Potter</h4>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill w-100 mt-auto">+ Lista de seguimiento</button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-pelicula h-100">
+                <div class="card-pelicula-poster">
+                  <img src="../03-webs-replicadas/imdb/img/poster-scifi.jpg" alt="Proyecto Hail Mary" />
+                  <button type="button" class="marcador-poster" aria-label="Guardar"><i class="bi bi-plus-lg"></i></button>
+                </div>
+                <div class="card-pelicula-cuerpo">
+                  <div class="small mb-1"><i class="bi bi-star-fill text-warning me-1"></i><strong>8,8</strong></div>
+                  <h4 class="h6 fw-semibold mb-3 text-truncate">2. Proyecto Hail Mary</h4>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill w-100 mt-auto">+ Lista de seguimiento</button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-pelicula h-100">
+                <div class="card-pelicula-poster">
+                  <img src="../03-webs-replicadas/imdb/img/poster-accion.jpg" alt="Road House" />
+                  <button type="button" class="marcador-poster" aria-label="Guardar"><i class="bi bi-plus-lg"></i></button>
+                </div>
+                <div class="card-pelicula-cuerpo">
+                  <div class="small mb-1"><i class="bi bi-star-fill text-warning me-1"></i><strong>7,9</strong></div>
+                  <h4 class="h6 fw-semibold mb-3 text-truncate">3. Road House 2</h4>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill w-100 mt-auto">+ Lista de seguimiento</button>
+                </div>
+              </article>
+            </div>
+            <div class="col-6 col-md-3">
+              <article class="card-pelicula h-100">
+                <div class="card-pelicula-poster">
+                  <img src="../03-webs-replicadas/imdb/img/poster-drama.jpg" alt="Detective" />
+                  <button type="button" class="marcador-poster" aria-label="Guardar"><i class="bi bi-plus-lg"></i></button>
+                </div>
+                <div class="card-pelicula-cuerpo">
+                  <div class="small mb-1"><i class="bi bi-star-fill text-warning me-1"></i><strong>8,4</strong></div>
+                  <h4 class="h6 fw-semibold mb-3 text-truncate">4. El último detective</h4>
+                  <button type="button" class="btn btn-sm btn-outline-info rounded-pill w-100 mt-auto">+ Lista de seguimiento</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3J -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 3J</span>
+            <strong class="small">Tarjeta de categoría / género de color con foto rotada 25deg (estilo Spotify)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #3J · chuleta-css.css §14E</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Tarjetas llamativas de colores planos con una miniatura inclinada <code>rotate(25deg)</code> recortada con <code>overflow: hidden</code>.
+          <strong>Úsalo si el examen pide:</strong> página "Explorar categorías", géneros musicales/de cine o secciones destacadas de una app.
+        </div>
+        <div class="demo-cuerpo bg-dark">
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <a href="#" class="card-genero-color" style="background-color: #dc148c">
+                <h4 class="h5 fw-bold mb-0">Música</h4>
+                <img src="../03-webs-replicadas/spotify/img/bbnyVerde.jpeg" alt="" />
+              </a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a href="#" class="card-genero-color" style="background-color: #e13300">
+                <h4 class="h5 fw-bold mb-0">Latina</h4>
+                <img src="../03-webs-replicadas/spotify/img/karol.jpeg" alt="" />
+              </a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a href="#" class="card-genero-color" style="background-color: #148a08">
+                <h4 class="h5 fw-bold mb-0">Pop</h4>
+                <img src="../03-webs-replicadas/spotify/img/aitana.jpeg" alt="" />
+              </a>
+            </div>
+            <div class="col-6 col-md-3">
+              <a href="#" class="card-genero-color" style="background-color: #0d73ec">
+                <h4 class="h5 fw-bold mb-0">Pódcasts</h4>
+                <img src="../03-webs-replicadas/spotify/img/cocoteo.jpeg" alt="" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- ====================================================================
            GRUPO 4: GRIDS ASIMÉTRICOS Y LISTADOS
            ==================================================================== -->
@@ -940,6 +1223,42 @@
             <article class="bento-item" style="background-image: url('../03-webs-replicadas/booking/img/espana-mallorca.jpg')">
               <h4 class="h5 fw-bold mb-0">Bloque inferior derecho</h4>
             </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4D -->
+      <div class="demo-caja">
+        <div class="demo-cabecera">
+          <div class="d-flex align-items-center gap-2">
+            <span class="demo-codigo">Bloque 4D</span>
+            <strong class="small">Layout tipo app en 2 paneles (sidebar + catálogo) + barra fija inferior (estilo Spotify)</strong>
+          </div>
+          <span class="demo-ref">bloques-html.html #4D · chuleta-css.css §14F</span>
+        </div>
+        <div class="demo-explicacion">
+          <strong>Para qué sirve:</strong> Divide la pantalla en dos "islas" oscuras redondeadas (<code>col-lg-3</code> barra lateral + <code>col-lg-9</code> catálogo) con una barra promocional con degradado debajo.
+          <strong>Úsalo si el examen es:</strong> reproductor web (Spotify), panel de administración, dashboard o app con menú lateral fijo.
+        </div>
+        <div class="demo-cuerpo bg-black">
+          <div class="row g-2 mb-2">
+            <div class="col-12 col-lg-3">
+              <div class="panel-app-oscuro h-100">
+                <h4 class="h6 fw-bold mb-2"><i class="bi bi-collection-play-fill me-1"></i> Tu biblioteca</h4>
+                <p class="small text-white-50 mb-3">Sidebar fijo en escritorio con tus listas o navegación lateral.</p>
+                <button type="button" class="btn btn-light btn-sm rounded-pill fw-bold">Crear lista</button>
+              </div>
+            </div>
+            <div class="col-12 col-lg-9">
+              <div class="panel-app-oscuro h-100">
+                <h4 class="h6 fw-bold mb-2">Panel principal del catálogo</h4>
+                <p class="small text-white-50 mb-0">Aquí dentro metes tus carruseles horizontales (5A), tarjetas de música (3H) o películas (3I).</p>
+              </div>
+            </div>
+          </div>
+          <div class="barra-inferior-gradiente">
+            <div class="small"><strong>Muestra de Spotify</strong> — Regístrate gratis para escuchar sin límites.</div>
+            <a href="#" class="btn btn-light btn-sm rounded-pill fw-bold flex-shrink-0">Registrarte gratis</a>
           </div>
         </div>
       </div>

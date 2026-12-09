@@ -24,11 +24,13 @@
        1B. Header minimalista cristal (Apple)  -> Webs de producto/tecnología limpias + franja aviso.
        1C. Header 2 pisos + buscador flotante  -> Portales de viajes/reservas (Booking, Airbnb).
        1D. Header corporativo con topbar       -> Clínicas, academias, hoteles o empresas con teléfono.
+       1E. Header oscuro tipo app + buscador   -> Apps web oscuras (Spotify, IMDb, YouTube) con :focus-within.
 
      GRUPO 2 - HERO / PORTADAS
        2A. Hero 2 columnas (texto | imagen)    -> Landings de apps, cursos o servicios.
        2B. Hero foto completa + overlay oscuro -> Portadas visuales impactantes (viajes, restaurantes).
        2C. Hero centrado oscuro con input      -> Portales con suscripción o buscador central.
+       2D. Hero carrusel + lateral 3 tarjetas  -> Portales de cine/vídeo/noticias (IMDb "Próximamente").
 
      GRUPO 3 - TARJETAS DE DISTINTO TIPO
        3A. Tarjeta vertical clásica            -> Noticias, artículos de blog, catálogo sencillo.
@@ -38,11 +40,15 @@
        3E. Tarjeta de ventajas con icono       -> Bloques "¿Por qué elegirnos?" o características (4 cols).
        3F. Tarjetas de precios / Pricing       -> Planes de suscripción (Spotify Premium, Netflix, SaaS).
        3G. Tarjeta de testimonio / reseña      -> Opiniones de clientes con estrellas y foto circular.
+       3H. Tarjeta oscura + Play flotante/circ -> Música, pódcasts o artistas circulares (Spotify).
+       3I. Tarjeta película / serie (póster)   -> Cine/series con póster 2:3, estrella y botón lista (IMDb).
+       3J. Tarjeta categoría + foto rotada     -> Géneros/secciones de colores con imagen 25deg (Spotify).
 
      GRUPO 4 - GRIDS ASIMÉTRICOS Y LISTADOS
        4A. Grid asimétrico 2 + 3               -> Destinos de moda (2 grandes arriba + 3 abajo).
        4B. Lista / Ranking numerado            -> Top canciones (Genius/Spotify), tops de productos.
        4C. Mosaico Bento Grid                  -> Portadas de revistas, moda o galerías destacadas.
+       4D. Layout app 2 paneles + barra fija   -> Reproductores web o dashboards (sidebar + catálogo, Spotify).
 
      GRUPO 5 - CARRUSELES, PESTAÑAS Y COMPONENTES INTERACTIVOS BOOTSTRAP 5
        5A. Carrusel horizontal CSS sin JS      -> Filas deslizables estilo Spotify, Netflix o Booking.
@@ -233,6 +239,26 @@
 </header>
 
 
+<!-- ==================== 1E. HEADER OSCURO TIPO APP + BUSCADOR PÍLDORA (ESTILO SPOTIFY / IMDb) ==================== -->
+<!-- QUÉ ES: Cabecera oscura con logo, botón circular Home, buscador píldora sin decoración Bootstrap y botones CTA.
+     CUÁNDO USARLA: Apps web oscuras de música, cine, streaming o vídeo (Spotify, IMDb, YouTube, Twitch).
+     CSS NECESARIO: .header-oscuro-app, .btn-icono-circular y .buscador-pildora de chuleta-css.css (§14A). -->
+<header class="header-oscuro-app sticky-top">
+  <a href="#" class="fw-bold text-white text-decoration-none fs-5 px-2">AppWeb</a>
+  <a href="#" class="btn-icono-circular" aria-label="Inicio"><i class="bi bi-house-door-fill"></i></a>
+
+  <form class="buscador-pildora" role="search">
+    <i class="bi bi-search text-secondary"></i>
+    <input type="search" placeholder="¿Qué quieres buscar?" aria-label="Buscar" />
+  </form>
+
+  <div class="d-flex align-items-center gap-3 ms-auto">
+    <a href="#" class="small fw-semibold text-white-50 text-decoration-none d-none d-md-inline">Registrarte</a>
+    <a href="#" class="btn btn-light btn-sm rounded-pill fw-bold px-3">Iniciar sesión</a>
+  </div>
+</header>
+
+
 <!-- =========================================================================
      GRUPO 2: HERO / PORTADAS
      ========================================================================= -->
@@ -293,6 +319,63 @@
       <input type="email" class="form-control form-control-lg" placeholder="Introduce tu correo electrónico" />
       <button type="submit" class="btn btn-primary btn-lg flex-shrink-0 px-4">Empezar gratis</button>
     </form>
+  </div>
+</section>
+
+
+<!-- ==================== 2D. HERO CARRUSEL + LATERAL 3 TARJETAS A IGUAL ALTURA (ESTILO IMDb) ==================== -->
+<!-- QUÉ ES: Fila de 2 columnas (8 + 4) a la misma altura: izquierda carrusel con carátula/texto superpuesto, derecha 3 tarjetas repartidas con flex: 1.
+     CUÁNDO USARLA: Portales de cine/series (IMDb), webs de noticias con titulares laterales o plataformas de vídeo.
+     CSS NECESARIO: .hero-imdb-slide, .hero-imdb-overlay, .lateral-imdb y .lateral-imdb-item (§14B). -->
+<section class="py-4 bg-black text-white">
+  <div class="container">
+    <div class="row g-3">
+      <div class="col-12 col-lg-8">
+        <div id="heroImdb" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner rounded-3 overflow-hidden">
+            <div class="carousel-item active hero-imdb-slide">
+              <img src="img/slide1.jpg" class="d-block w-100" alt="Destacado" />
+              <div class="hero-imdb-overlay">
+                <img src="img/poster1.jpg" class="hero-imdb-caratula" alt="Carátula" />
+                <div>
+                  <h2 class="h4 fw-bold mb-1">Título principal del tráiler</h2>
+                  <p class="small text-white-50 mb-0">Ver tráiler oficial · 2:24</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="col-12 col-lg-4">
+        <div class="lateral-imdb">
+          <h3 class="h6 fw-bold text-warning mb-0">Próximamente</h3>
+          <div class="lateral-imdb-lista">
+            <a href="#" class="lateral-imdb-item">
+              <img src="img/poster1.jpg" alt="Serie 1" />
+              <div class="d-flex flex-column justify-content-center">
+                <span class="small fw-bold">Título lateral 1</span>
+                <span class="small text-white-50">Ver adelanto · 2:39</span>
+              </div>
+            </a>
+            <a href="#" class="lateral-imdb-item">
+              <img src="img/poster2.jpg" alt="Serie 2" />
+              <div class="d-flex flex-column justify-content-center">
+                <span class="small fw-bold">Título lateral 2</span>
+                <span class="small text-white-50">Tráiler IMAX · 2:14</span>
+              </div>
+            </a>
+            <a href="#" class="lateral-imdb-item">
+              <img src="img/poster3.jpg" alt="Serie 3" />
+              <div class="d-flex flex-column justify-content-center">
+                <span class="small fw-bold">Título lateral 3</span>
+                <span class="small text-white-50">Entrevista · 3:05</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -531,6 +614,74 @@
 </article>
 
 
+<!-- ==================== 3H. TARJETA OSCURA + BOTÓN PLAY FLOTANTE / ARTISTA CIRCULAR (ESTILO SPOTIFY) ==================== -->
+<!-- QUÉ ES: Tarjeta oscura cuya portada muestra un botón verde Play subiendo al pasar el ratón (añade .circular para foto redonda de artista).
+     CUÁNDO USARLA: Plataformas de música, pódcasts, audiolibros, cursos en vídeo o perfiles de autores (Spotify).
+     CSS NECESARIO: .card-musica, .card-musica.circular y .btn-play-flotante de chuleta-css.css (§14C). -->
+<div class="row g-3">
+  <!-- Variante cuadrada (canción / álbum) -->
+  <div class="col-6 col-md-3">
+    <article class="card-musica h-100">
+      <div class="card-musica-media">
+        <img src="img/portada.jpg" alt="Portada canción" />
+        <button type="button" class="btn-play-flotante" aria-label="Reproducir"><i class="bi bi-play-fill"></i></button>
+      </div>
+      <h3 class="h6 fw-bold mb-1 text-truncate">Título del álbum</h3>
+      <p class="small text-white-50 mb-0">Artista principal</p>
+    </article>
+  </div>
+
+  <!-- Variante circular (artista / perfil) -->
+  <div class="col-6 col-md-3">
+    <article class="card-musica circular h-100">
+      <div class="card-musica-media">
+        <img src="img/artista.jpg" alt="Foto artista" />
+        <button type="button" class="btn-play-flotante" aria-label="Reproducir"><i class="bi bi-play-fill"></i></button>
+      </div>
+      <h3 class="h6 fw-bold mb-1 text-truncate">Nombre del artista</h3>
+      <p class="small text-white-50 mb-0">Artista</p>
+    </article>
+  </div>
+</div>
+
+
+<!-- ==================== 3I. TARJETA DE PELÍCULA / SERIE CON PÓSTER 2:3 Y ESTRELLA (ESTILO IMDb) ==================== -->
+<!-- QUÉ ES: Tarjeta oscura de ficha audiovisual: póster vertical 2:3 con marcador "+", estrella amarilla + nota y botón "+ Lista".
+     CUÁNDO USARLA: Webs de cine/series (IMDb, Filmaffinity), videojuegos, libros o catálogos con póster vertical.
+     CSS NECESARIO: .card-pelicula, .card-pelicula-poster y .marcador-poster de chuleta-css.css (§14D). -->
+<article class="card-pelicula h-100">
+  <div class="card-pelicula-poster">
+    <img src="img/poster.jpg" alt="Póster película" />
+    <button type="button" class="marcador-poster" aria-label="Añadir a lista"><i class="bi bi-plus-lg"></i></button>
+  </div>
+  <div class="card-pelicula-cuerpo">
+    <div class="small mb-1"><i class="bi bi-star-fill text-warning me-1"></i><strong>8,9</strong></div>
+    <h3 class="h6 fw-semibold mb-3 text-truncate">1. Título de la película</h3>
+    <button type="button" class="btn btn-sm btn-outline-info rounded-pill w-100 mt-auto">+ Lista de seguimiento</button>
+  </div>
+</article>
+
+
+<!-- ==================== 3J. TARJETA DE GÉNERO DE COLOR CON FOTO ROTADA 25deg (ESTILO SPOTIFY) ==================== -->
+<!-- QUÉ ES: Tarjeta de color vivo con título arriba y carátula inclinada 25deg recortada en la esquina inferior derecha.
+     CUÁNDO USARLA: Páginas de "Explorar categorías", géneros musicales/cine, secciones de tienda o etiquetas visuales.
+     CSS NECESARIO: .card-genero-color de chuleta-css.css (§14E). -->
+<div class="row g-3">
+  <div class="col-6 col-md-3">
+    <a href="#" class="card-genero-color" style="background-color: #dc148c">
+      <h3 class="h5 fw-bold mb-0">Música</h3>
+      <img src="img/portada.jpg" alt="" />
+    </a>
+  </div>
+  <div class="col-6 col-md-3">
+    <a href="#" class="card-genero-color" style="background-color: #148a08">
+      <h3 class="h5 fw-bold mb-0">Pop</h3>
+      <img src="img/portada2.jpg" alt="" />
+    </a>
+  </div>
+</div>
+
+
 <!-- =========================================================================
      GRUPO 4: GRIDS ASIMÉTRICOS Y LISTADOS
      ========================================================================= -->
@@ -590,6 +741,33 @@
   <article class="bento-item" style="background-image: url('img/foto3.jpg')">
     <h3 class="h5 fw-bold mb-0">Tarjeta inferior derecha</h3>
   </article>
+</div>
+
+
+<!-- ==================== 4D. LAYOUT APP 2 PANELES + BARRA FIJA INFERIOR (ESTILO SPOTIFY) ==================== -->
+<!-- QUÉ ES: Interfaz tipo aplicación con barra lateral izquierda (col-lg-3) + catálogo principal derecha (col-lg-9) y barra inferior con degradado.
+     CUÁNDO USARLA: Reproductores web (Spotify), paneles de usuario, dashboards o plataformas con menú lateral permanente.
+     CSS NECESARIO: .panel-app-oscuro y .barra-inferior-gradiente de chuleta-css.css (§14F). -->
+<div class="bg-black p-2 rounded-3">
+  <div class="row g-2 mb-2">
+    <aside class="col-12 col-lg-3">
+      <div class="panel-app-oscuro h-100">
+        <h3 class="h6 fw-bold mb-2">Tu biblioteca</h3>
+        <p class="small text-white-50 mb-3">Panel lateral fijo en escritorio con accesos rápidos o listas.</p>
+        <button type="button" class="btn btn-light btn-sm rounded-pill fw-bold">Crear lista</button>
+      </div>
+    </aside>
+    <div class="col-12 col-lg-9">
+      <div class="panel-app-oscuro h-100">
+        <h3 class="h5 fw-bold mb-2">Contenido principal</h3>
+        <p class="small text-white-50 mb-0">Aquí van los carruseles horizontales o cuadrículas del catálogo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="barra-inferior-gradiente">
+    <div class="small"><strong>Muestra de la app</strong> — Regístrate gratis para disfrutar sin límites.</div>
+    <a href="#" class="btn btn-light btn-sm rounded-pill fw-bold flex-shrink-0">Registrarte</a>
+  </div>
 </div>
 
 
