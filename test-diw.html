@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Test DIW" />
+  <title>Test Interactivo DIW (126 preguntas)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181c23;
+      --surface-2: #222834;
+      --border: #2e3646;
+      --text: #f3f5f8;
+      --muted: #9aa4b2;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --bad: #ef4444;
+      --bad-soft: rgba(239, 68, 68, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding: 12px 0 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .pill.ok { color: var(--ok); border-color: rgba(34,197,94,0.35); background: var(--ok-soft); }
+    .pill.bad { color: var(--bad); border-color: rgba(239,68,68,0.35); background: var(--bad-soft); }
+    .pill.grade { color: #93c5fd; border-color: rgba(59,130,246,0.4); background: var(--accent-soft); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    select {
+      flex: 1 1 170px;
+      min-width: 150px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-warn {
+      background: var(--warn-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+    }
+
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-block {
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #cbd5e1;
+    }
+
+    .question-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #ffffff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #273042;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .opt-letter {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+    }
+
+    .opt-btn.correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: #dcfce7;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--ok);
+      color: #052e16;
+    }
+
+    .opt-btn.wrong {
+      background: var(--bad-soft);
+      border-color: var(--bad);
+      color: #fee2e2;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--bad);
+      color: #450a0a;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); border: 1px solid rgba(34,197,94,0.35); color: #bbf7d0; }
+    .feedback.bad { background: var(--bad-soft); border: 1px solid rgba(239,68,68,0.35); color: #fecaca; }
+
+    .note {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--warn-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      font-size: 0.84rem;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .nav-bar button {
+      flex: 1;
+      padding: 12px;
+      font-weight: 600;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .summary-score {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 6px 0;
+      color: #93c5fd;
+    }
+
+    .small-muted {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="top-row">
+        <h1>Test DIW · 2º DAW</h1>
+        <div class="stats">
+          <span class="pill ok" id="stat-ok">✓ 0</span>
+          <span class="pill bad" id="stat-bad">✗ 0</span>
+          <span class="pill grade" id="stat-grade">Nota: 0.00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="block-select" aria-label="Filtrar bloque">
+          <option value="ALL">Todos los bloques (126)</option>
+          <option value="Fundamentos web">1. Fundamentos web (30)</option>
+          <option value="CSS base">2. CSS base (30)</option>
+          <option value="Layouts responsive">3. Layouts responsive (27)</option>
+          <option value="Bootstrap 5">4. Bootstrap 5 (20)</option>
+          <option value="SASS">5. SASS (19)</option>
+        </select>
+        <button class="btn-primary" id="btn-exam">Simulacro 30</button>
+        <button class="btn-warn" id="btn-wrong">Falladas (0)</button>
+        <button class="btn-ghost" id="btn-view">Vista: 1 a 1</button>
+        <button class="btn-ghost" id="btn-reset">Reiniciar</button>
+      </div>
+    </header>
+
+    <div class="mode-bar">
+      <span id="mode-label">Modo: Todos los bloques</span>
+      <span id="counter-label">0 / 126 respondidas</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <main id="quiz-container"></main>
+
+    <div class="nav-bar" id="single-nav">
+      <button class="btn-ghost" id="btn-prev">← Anterior</button>
+      <button class="btn-primary" id="btn-next">Siguiente →</button>
+    </div>
+
+    <div class="summary-box hidden" id="summary-box">
+      <div class="small-muted">Resultado con penalización real (3 fallos restan 1 acierto)</div>
+      <div class="summary-score" id="summary-score">0.00 / 10</div>
+      <p id="summary-detail" class="small-muted"></p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+        <button class="btn-warn" id="btn-summary-wrong">Repasar falladas</button>
+        <button class="btn-primary" id="btn-summary-new">Nuevo simulacro de 30</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ALL_QUESTIONS = [{"id": 1, "block": "Fundamentos web", "q": "¿Qué selector CSS se utiliza para seleccionar un elemento por su atributo id?", "opts": [": (dos puntos)", ". (punto)", "# (almohadilla)", "- (asterisco)"], "ans": 2}, {"id": 2, "block": "Fundamentos web", "q": "¿Qué etiqueta HTML se utiliza para definir el título de una sección principal en una página (Headline)?", "opts": ["<title>", "<h1-h6>", "<header>", "<head>"], "ans": 1}, {"id": 3, "block": "Fundamentos web", "q": "¿Qué propiedad CSS se utiliza para cambiar el tipo de fuente de un texto?", "opts": ["font-type", "text-font", "text-style", "font-family"], "ans": 3}, {"id": 4, "block": "Fundamentos web", "q": "¿Qué editor de código se utilizará durante el curso?", "opts": ["Sublime Text", "Notepad++", "Visual Studio Code"], "ans": 2}, {"id": 5, "block": "Fundamentos web", "q": "¿Qué se utiliza para hacer que un sitio web se vea bien en todos los dispositivos (teléfonos, tabletas, escritorios)?", "opts": ["Fixed Layout", "JavaScript", "Frameworks", "Responsive Web Design"], "ans": 3}, {"id": 6, "block": "Fundamentos web", "q": "¿Qué herramienta se utiliza para la gestión de versiones y el trabajo colaborativo en proyectos de desarrollo web?", "opts": ["NPM", "Babel", "Git", "Webpack"], "ans": 2}, {"id": 7, "block": "Fundamentos web", "q": "¿Qué significa la sigla SEO en el contexto de desarrollo web?", "opts": ["Site Engine Optimization", "Search Engine Optimization", "Style Enhancement Operations", "Simple Element Ordering"], "ans": 1}, {"id": 8, "block": "Fundamentos web", "q": "En CSS, ¿cuál es el valor inicial (por defecto) de la propiedad position?", "opts": ["static", "absolute", "fixed", "relative"], "ans": 0}, {"id": 9, "block": "Fundamentos web", "q": "¿Qué etiqueta HTML se utiliza para definir una tabla?", "opts": ["<tr>", "<th>", "<td>", "<table>"], "ans": 3}, {"id": 10, "block": "Fundamentos web", "q": "¿Qué significa HTML?", "opts": ["High-Level Text Management Language", "Home Tool Markup Language", "HyperText Markup Language"], "ans": 2}, {"id": 11, "block": "Fundamentos web", "q": "¿Qué tecnología se utiliza para describir la presentación y el aspecto de una página web?", "opts": ["HTML", "Python", "JavaScript", "CSS"], "ans": 3}, {"id": 12, "block": "Fundamentos web", "q": "¿Cuál es el ID de la extensión Prettier Code Formatter para VSCode?", "opts": ["prettier.vscode", "esbenp.prettier-vscode", "formatter.prettier", "vscode.prettier"], "ans": 1}, {"id": 13, "block": "Fundamentos web", "q": "¿Cuál de las siguientes etiquetas se utiliza para crear un salto de línea en HTML?", "opts": ["<nl>", "<lb>", "<break>", "<br>"], "ans": 3}, {"id": 14, "block": "Fundamentos web", "q": "¿Qué lenguaje dota de efectos dinámicos e interactivos a un sitio web?", "opts": ["HTML", "JavaScript", "Java", "CSS"], "ans": 1}, {"id": 15, "block": "Fundamentos web", "q": "¿Qué tecla se utiliza para abrir las herramientas de desarrollador en Google Chrome?", "opts": ["F10", "F11", "F5", "F12"], "ans": 3}, {"id": 16, "block": "Fundamentos web", "q": "¿Qué elemento HTML se utiliza para crear una lista ordenada?", "opts": ["<dl>", "<ul>", "<li>", "<ol>"], "ans": 3}, {"id": 17, "block": "Fundamentos web", "q": "¿Cuál de los siguientes NO es un framework de desarrollo front-end?", "opts": ["React", "Django", "Vue", "Angular"], "ans": 1}, {"id": 18, "block": "Fundamentos web", "q": "¿Qué se utiliza en HTML para dar información adicional sobre un elemento (como el texto que aparece al pasar el ratón)?", "opts": ["El atributo class", "El atributo title", "La etiqueta <span>", "El atributo data-info"], "ans": 1}, {"id": 19, "block": "Fundamentos web", "q": "¿Cuál es la web de referencia de Mozilla con documentación sobre HTML5?", "opts": ["MDN Web Docs", "HTML", "W3Schools", "CSS Tricks"], "ans": 0}, {"id": 20, "block": "Fundamentos web", "q": "En CSS, ¿qué propiedad se utiliza para controlar el espacio entre el contenido de un elemento y su borde (padding)?", "opts": ["border-space", "spacing", "margin", "padding"], "ans": 3}, {"id": 21, "block": "Fundamentos web", "q": "¿Qué se utiliza en CSS para dar estilo a elementos basándose en si el usuario ha hecho clic o ha pasado el ratón sobre ellos?", "opts": ["Media Queries", "Declaraciones @keyframe", "Selectores de atributo", "Pseudo-clases"], "ans": 3}, {"id": 22, "block": "Fundamentos web", "q": "¿Cuál es la sintaxis correcta de CSS para hacer que el texto de todos los párrafos sea de color azul?", "opts": ["p {text-color: blue;}", "<p style=\"color: blue;\">", "p {color: blue;}"], "ans": 2}, {"id": 23, "block": "Fundamentos web", "q": "¿Qué comando se utiliza para inicializar un nuevo repositorio de Git en una carpeta?", "opts": ["git commit", "git clone", "git init", "git push"], "ans": 2}, {"id": 24, "block": "Fundamentos web", "q": "¿Qué atributo se utiliza en la etiqueta <a> para que el enlace se abra en una nueva pestaña?", "opts": ["open=\"new\"", "new", "target", "blank"], "ans": 2}, {"id": 25, "block": "Fundamentos web", "q": "En el modelo RGB, ¿cuántos valores puede tomar cada color base?", "opts": ["0-100", "0-255", "0-1000", "0-999"], "ans": 1}, {"id": 26, "block": "Fundamentos web", "q": "¿Qué tecnología se utiliza para definir la estructura y el contenido de una página web?", "opts": ["HTML", "CSS", "JavaScript"], "ans": 0}, {"id": 27, "block": "Fundamentos web", "q": "¿Cuál es la notación hexadecimal correcta para el color rojo puro?", "opts": ["#FF0000", "#00FF00", "#FFFFFF"], "ans": 0}, {"id": 28, "block": "Fundamentos web", "q": "¿Qué significa CSS?", "opts": ["Colorful Style Sheets", "Computer Style Sheets", "Cascading Style Sheets", "Creative Style Sheets"], "ans": 2}, {"id": 29, "block": "Fundamentos web", "q": "¿Cuál es la etiqueta HTML estándar para imágenes?", "opts": ["<src>", "<image>", "<img>", "<picture>"], "ans": 2}, {"id": 30, "block": "Fundamentos web", "q": "¿Qué elemento HTML se utiliza para definir el cuerpo del documento?", "opts": ["<main>", "<content>", "<body>", "<doc>"], "ans": 2}, {"id": 31, "block": "CSS base", "q": "¿Qué define sobre qué elementos HTML se aplican las reglas CSS?", "opts": ["Las clases", "Los selectores", "Los atributos", "Los pseudo-elementos"], "ans": 1}, {"id": 32, "block": "CSS base", "q": "¿Cuál de los siguientes NO es un tipo de selector CSS?", "opts": ["Atributo", "Clase", "Función", "Tipo"], "ans": 2}, {"id": 33, "block": "CSS base", "q": "¿Qué selector CSS selecciona elementos por el valor de su atributo id?", "opts": ["Universal", "Clase", "Atributo", "Id"], "ans": 3}, {"id": 34, "block": "CSS base", "q": "¿Qué combinador CSS selecciona todos los elementos descendientes?", "opts": ["~", "(espacio)", ">", "+"], "ans": 1}, {"id": 35, "block": "CSS base", "q": "¿Cuál es el propósito principal de la especificidad en CSS?", "opts": ["Definir el estilo de los elementos", "Determinar el orden de los elementos", "Establecer la herencia de propiedades", "Resolver conflictos entre selectores"], "ans": 3}, {"id": 36, "block": "CSS base", "q": "¿Qué pseudo-clase CSS selecciona el primer elemento hijo?", "opts": [":first-of-type", ":first-child", ":nth-child(1)", ":last-child"], "ans": 1}, {"id": 37, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para centrar horizontalmente un elemento dentro de su contenedor?", "opts": ["align-items: center", "justify-content: center", "text-align: center", "margin: 0 auto"], "ans": 3}, {"id": 38, "block": "CSS base", "q": "¿Qué incluye el \"ancho total\" de un elemento según el modelo de caja CSS?", "opts": ["width + padding", "width + padding + border + margin", "width + padding + border", "width + margin"], "ans": 2, "note": "En el estándar CSS la caja es width + padding + border. Algunos apuntes clásicos suman también margin; comprueba en tus autoevaluaciones corregidas cuál validó tu profesor."}, {"id": 39, "block": "CSS base", "q": "¿Qué tipo de elemento CSS ocupa el espacio de su contenido sin crear saltos de línea?", "opts": ["Block", "Flex", "Inline-block", "Inline"], "ans": 3}, {"id": 40, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para cambiar el tipo de visualización de un elemento?", "opts": ["float", "position", "display", "visibility"], "ans": 2}, {"id": 41, "block": "CSS base", "q": "¿Qué posicionamiento CSS extrae los elementos del flujo normal del documento?", "opts": ["Relative", "Absolute", "Fixed", "Static"], "ans": 1, "note": "Tanto Absolute como Fixed sacan el elemento del flujo normal, pero en los test de opción única de este temario la clave suele ser Absolute."}, {"id": 42, "block": "CSS base", "q": "¿Qué pseudo-elemento CSS permite añadir contenido antes del contenido de un elemento?", "opts": ["::after", "::first-letter", "::before", "::first-line"], "ans": 2}, {"id": 43, "block": "CSS base", "q": "¿Cuál de los siguientes NO es uno de los 3 modos principales de construir diseños (layouts) en CSS moderno?", "opts": ["CSS Grid", "Table Layouts", "Flexbox", "Float Layouts"], "ans": 1}, {"id": 44, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para establecer el espacio entre el borde de un elemento y su contenido?", "opts": ["gap", "border-spacing", "padding", "margin"], "ans": 2}, {"id": 45, "block": "CSS base", "q": "¿Qué selector CSS selecciona todos los elementos?", "opts": [".", "#", "[]", "*"], "ans": 3}, {"id": 46, "block": "CSS base", "q": "¿Qué combinador CSS selecciona el elemento hermano adyacente?", "opts": ["~", ",", ">", "+"], "ans": 3}, {"id": 47, "block": "CSS base", "q": "¿Qué característica de CSS hace que algunas propiedades de los elementos padres sean heredadas por sus hijos?", "opts": ["Cascada", "Combinación", "Especificidad", "Herencia"], "ans": 3}, {"id": 48, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para cambiar el color del texto?", "opts": ["text-style", "color", "font-color", "text-color"], "ans": 1}, {"id": 49, "block": "CSS base", "q": "¿Qué modo de diseño CSS es ideal para distribuir elementos en una rejilla bidimensional?", "opts": ["Absolute Positioning", "Flexbox", "CSS Grid", "Float Layouts"], "ans": 2}, {"id": 50, "block": "CSS base", "q": "¿Qué pseudo-clase CSS se activa cuando el cursor se coloca sobre un elemento?", "opts": [":active", ":focus", ":hover", ":visited"], "ans": 2}, {"id": 51, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para ocultar un elemento sin eliminar su espacio del flujo del documento?", "opts": ["opacity: 0", "display: none", "visibility: hidden", "position: fixed"], "ans": 2}, {"id": 52, "block": "CSS base", "q": "¿Qué unidad de medida CSS es relativa al tamaño de fuente del elemento raíz (<html>)?", "opts": ["px", "rem", "em", "vw"], "ans": 1}, {"id": 53, "block": "CSS base", "q": "¿Cuál es la propiedad abreviada (shorthand) para configurar simultáneamente la fuente, el tamaño y el peso?", "opts": ["text", "font", "typography", "style"], "ans": 1}, {"id": 54, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para aplicar bordes redondeados a un elemento?", "opts": ["border-style", "corner-round", "border-radius", "box-shape"], "ans": 2}, {"id": 55, "block": "CSS base", "q": "¿Qué valor de la propiedad background-repeat evita que una imagen de fondo se repita?", "opts": ["repeat-none", "single", "fixed", "no-repeat"], "ans": 3}, {"id": 56, "block": "CSS base", "q": "¿Qué propiedad controla el orden de apilamiento de los elementos que se superponen (con position no estático)?", "opts": ["order", "z-index", "elevation", "stack-order"], "ans": 1}, {"id": 57, "block": "CSS base", "q": "¿Qué propiedad CSS se utiliza para crear un espacio transparente alrededor de un elemento (fuera del borde)?", "opts": ["margin", "outline", "padding", "gap"], "ans": 0}, {"id": 58, "block": "CSS base", "q": "¿Cuál de los siguientes es el selector de atributo correcto para seleccionar elementos con un atributo data-widget?", "opts": [".data-widget", "[data-widget]", "data-widget", "#data-widget"], "ans": 1}, {"id": 59, "block": "CSS base", "q": "¿Cuál es el valor predeterminado de la propiedad box-sizing en el modelo de caja CSS?", "opts": ["padding-box", "border-box", "margin-box", "content-box"], "ans": 3}, {"id": 60, "block": "CSS base", "q": "¿Qué propiedad se utiliza en Flexbox para alinear los ítems a lo largo del eje principal?", "opts": ["align-content", "flex-direction", "align-items", "justify-content"], "ans": 3}, {"id": 61, "block": "Layouts responsive", "q": "¿Qué propiedad CSS se utiliza para hacer que un elemento flote a la izquierda o derecha?", "opts": ["position", "display", "float", "align"], "ans": 2}, {"id": 62, "block": "Layouts responsive", "q": "¿Cuál es una forma de resolver el colapso de un elemento contenedor cuando sus hijos están flotando?", "opts": ["Usar position: absolute", "Aplicar un clearfix", "Aumentar el padding", "Cambiar el display a inline-block"], "ans": 1}, {"id": 63, "block": "Layouts responsive", "q": "¿Cuál es la idea principal detrás de Flexbox?", "opts": ["Crear diseños bidimensionales", "Reemplazar completamente a CSS Grid", "Dividir automáticamente el espacio vacío entre elementos hijos", "Posicionar elementos de forma absoluta"], "ans": 2}, {"id": 64, "block": "Layouts responsive", "q": "¿Cuál de las siguientes NO es una propiedad del contenedor flex?", "opts": ["flex-grow", "align-items", "flex-direction", "justify-content"], "ans": 0}, {"id": 65, "block": "Layouts responsive", "q": "¿Qué propiedad de CSS Grid se utiliza para definir las columnas de la cuadrícula?", "opts": ["grid-template-rows", "grid-template-columns", "grid-auto-flow", "grid-gap"], "ans": 1}, {"id": 66, "block": "Layouts responsive", "q": "¿Qué valor de la propiedad grid-auto-flow hace que los elementos se coloquen automáticamente en columnas?", "opts": ["row", "column", "dense", "auto"], "ans": 1}, {"id": 67, "block": "Layouts responsive", "q": "¿Qué característica de CSS Grid permite nombrar áreas de la cuadrícula?", "opts": ["grid-template-areas", "grid-area", "grid-column", "grid-row"], "ans": 0}, {"id": 68, "block": "Layouts responsive", "q": "¿Qué permite hacer una media query en CSS?", "opts": ["Cambiar el tipo de medio", "Aplicar estilos basados en características del dispositivo", "Modificar el HTML dinámicamente", "Crear animaciones complejas"], "ans": 1}, {"id": 69, "block": "Layouts responsive", "q": "¿Cuál de los siguientes NO es un tipo de medio válido en una media query?", "opts": ["screen", "print", "tablet", "speech"], "ans": 2}, {"id": 70, "block": "Layouts responsive", "q": "¿Qué propiedad se utiliza para especificar la duración de una transición CSS?", "opts": ["transition-time", "transition-duration", "animation-duration", "transition-delay"], "ans": 1}, {"id": 71, "block": "Layouts responsive", "q": "¿Qué regla at (@) se utiliza para definir los fotogramas clave de una animación CSS?", "opts": ["@animation", "@keyframes", "@transition", "@frame"], "ans": 1}, {"id": 72, "block": "Layouts responsive", "q": "¿Qué propiedad de animación CSS permite que una animación se repita indefinidamente?", "opts": ["animation-repeat", "animation-loop", "animation-iteration-count", "animation-cycle"], "ans": 2}, {"id": 73, "block": "Layouts responsive", "q": "¿Qué unidad CSS se refiere al 1% del ancho del viewport?", "opts": ["vh", "vw", "vmin", "vmax"], "ans": 1}, {"id": 74, "block": "Layouts responsive", "q": "¿Cuántos píxeles CSS equivalen a una pulgada (in)?", "opts": ["72", "96", "100", "120"], "ans": 1}, {"id": 75, "block": "Layouts responsive", "q": "¿Qué término se utiliza para describir la relación entre píxeles físicos y píxeles CSS en un dispositivo?", "opts": ["Pixel density", "Device pixel ratio", "Screen resolution", "Viewport scale"], "ans": 1}, {"id": 76, "block": "Layouts responsive", "q": "¿Cuál es el propósito principal del Device Pixel Ratio (DPR)?", "opts": ["Aumentar la resolución de la pantalla", "Reducir el consumo de energía", "Evitar que el contenido sea demasiado pequeño en pantallas de alta densidad", "Mejorar el rendimiento del navegador"], "ans": 2}, {"id": 77, "block": "Layouts responsive", "q": "¿Qué propiedad de Flexbox controla el orden de los elementos flex?", "opts": ["flex-order", "order", "flex-sequence", "item-order"], "ans": 1}, {"id": 78, "block": "Layouts responsive", "q": "¿Qué valor de la propiedad float elimina cualquier flotación previa y hace que el elemento se comporte normalmente en el flujo del documento?", "opts": ["inherit", "static", "clear", "none"], "ans": 3}, {"id": 79, "block": "Layouts responsive", "q": "¿Qué valor de la propiedad animation-fill-mode hace que la animación mantenga los estilos de su último fotograma clave después de terminar?", "opts": ["both", "backwards", "last", "forwards"], "ans": 3}, {"id": 80, "block": "Layouts responsive", "q": "¿Cómo se define un rango de ancho en una Media Query (por ejemplo, desde 600px hasta 900px)?", "opts": ["@media (min-width: 600px) and (max-width: 900px)", "@media 600px to 900px", "@media (width: 600px) to (900px)", "@media (range: 600px 900px)"], "ans": 0}, {"id": 81, "block": "Layouts responsive", "q": "¿Qué función de tiempo (timing function) de transición/animación comienza lento, acelera en el medio y termina lento?", "opts": ["ease-in-out", "linear", "ease-in", "ease-out"], "ans": 0}, {"id": 82, "block": "Layouts responsive", "q": "¿Qué propiedad de CSS Grid se utiliza para especificar dónde debe comenzar y terminar un elemento en el eje de la columna?", "opts": ["grid-area", "grid-column", "grid-template", "grid-span"], "ans": 1}, {"id": 83, "block": "Layouts responsive", "q": "En Media Queries, ¿qué característica se utiliza para apuntar a la orientación de la pantalla de un dispositivo (horizontal o vertical)?", "opts": ["device-mode", "aspect-ratio", "orientation", "device-type"], "ans": 2}, {"id": 84, "block": "Layouts responsive", "q": "¿Qué propiedad se utiliza en Flexbox para determinar si los elementos deben envolverse en varias líneas?", "opts": ["overflow", "align-content", "flex-direction", "flex-wrap"], "ans": 3}, {"id": 85, "block": "Layouts responsive", "q": "¿Qué propiedad CSS se utiliza para indicar qué propiedades deberían animarse o hacer la transición?", "opts": ["transition-effect", "transition-property", "animation-name", "transition-element"], "ans": 1}, {"id": 86, "block": "Layouts responsive", "q": "¿Qué propiedad de CSS Grid se utiliza para definir el espacio (canalón) entre filas y columnas?", "opts": ["margin", "grid-spacing", "gap", "grid-padding"], "ans": 2}, {"id": 87, "block": "Layouts responsive", "q": "¿Qué propiedad de Flexbox es una abreviatura (shorthand) para flex-grow, flex-shrink y flex-basis?", "opts": ["flex", "flex-box", "flex-items", "flex-flow"], "ans": 0}, {"id": 88, "block": "Bootstrap 5", "q": "¿Qué es Bootstrap?", "opts": ["Un lenguaje de programación", "Un framework de JavaScript", "Un framework CSS para construir sitios web responsivos", "Una base de datos"], "ans": 2}, {"id": 89, "block": "Bootstrap 5", "q": "¿Cuál es el enfoque de diseño que impone Bootstrap?", "opts": ["Desktop-first", "Mobile-first", "Tablet-first", "Print-first"], "ans": 1}, {"id": 90, "block": "Bootstrap 5", "q": "¿Cuál de las siguientes NO es una forma de empezar a utilizar Bootstrap?", "opts": ["Usando CSS/JS precompilado y minimizado", "Utilizando los source files SASS", "Descargando desde un CDN", "Instalando a través de npm"], "ans": 2, "note": "Un CDN se enlaza en remoto en el <head>, no se descarga para instalarlo en local."}, {"id": 91, "block": "Bootstrap 5", "q": "¿Qué son los breakpoints en Bootstrap?", "opts": ["Puntos de interrupción en el código JavaScript", "Errores en el código CSS", "Puntos de cambio en el diseño responsivo basados en el ancho del dispositivo", "Elementos de diseño decorativos"], "ans": 2}, {"id": 92, "block": "Bootstrap 5", "q": "¿Cuál es el breakpoint para dispositivos \"Extra small\" en Bootstrap 5?", "opts": ["xs", "sm", "md", "No tiene infijo específico"], "ans": 3}, {"id": 93, "block": "Bootstrap 5", "q": "¿Qué tipo de contenedor en Bootstrap tiene un ancho fijo que cambia en cada breakpoint?", "opts": [".container-fluid", ".container", ".container-{breakpoint}", ".fixed-container"], "ans": 1}, {"id": 94, "block": "Bootstrap 5", "q": "¿Cuántas columnas tiene por defecto el sistema de grid de Bootstrap?", "opts": ["6", "9", "12", "16"], "ans": 2}, {"id": 95, "block": "Bootstrap 5", "q": "¿Qué propiedad CSS utiliza principalmente el sistema de grid de Bootstrap?", "opts": ["Grid", "Flexbox", "Float", "Position"], "ans": 1}, {"id": 96, "block": "Bootstrap 5", "q": "¿Qué clase se utiliza para crear una fila en el sistema de grid de Bootstrap?", "opts": [".row", ".column", ".grid-row", ".flex-row"], "ans": 0}, {"id": 97, "block": "Bootstrap 5", "q": "¿Qué significa el prefijo \"col-md-\" en una clase de columna de Bootstrap?", "opts": ["La columna se aplica a dispositivos con un ancho mínimo de 768px", "La columna se aplica a dispositivos con un ancho máximo de 768px", "La columna se aplica solo a dispositivos medianos", "La columna tiene un ancho medio"], "ans": 0}, {"id": 98, "block": "Bootstrap 5", "q": "¿Qué utilidad de Bootstrap se usa para añadir un fondo de color predeterminado?", "opts": [".color-bg", ".background", ".bg-{color}", ".set-background"], "ans": 2}, {"id": 99, "block": "Bootstrap 5", "q": "¿Qué clase de Bootstrap se utiliza para crear un botón primario?", "opts": [".button-primary", ".btn-primary", ".primary-btn", ".main-button"], "ans": 1}, {"id": 100, "block": "Bootstrap 5", "q": "¿Qué componente de Bootstrap se utiliza para crear un menú desplegable?", "opts": [".menu", ".select", ".dropdown", ".collapse"], "ans": 2}, {"id": 101, "block": "Bootstrap 5", "q": "¿Qué clase se utiliza en Bootstrap para crear una barra de navegación?", "opts": [".nav", ".navbar", ".menu", ".header"], "ans": 1}, {"id": 102, "block": "Bootstrap 5", "q": "¿Qué componente de Bootstrap se utiliza para crear un carrusel de imágenes?", "opts": [".slider", ".gallery", ".carousel", ".slideshow"], "ans": 2}, {"id": 103, "block": "Bootstrap 5", "q": "¿Qué utilidad de Bootstrap se usa para ocultar elementos en ciertos tamaños de pantalla?", "opts": [".hide", ".invisible", ".d-none", ".hidden"], "ans": 2}, {"id": 104, "block": "Bootstrap 5", "q": "¿Qué clase de Bootstrap se utiliza para crear márgenes?", "opts": [".space", ".gap", ".m-{size}", ".margin"], "ans": 2}, {"id": 105, "block": "Bootstrap 5", "q": "¿Qué utilidad de Bootstrap se usa para crear un texto en negrita?", "opts": [".bold", ".font-weight-bold", ".text-strong", ".fw-bold"], "ans": 3}, {"id": 106, "block": "Bootstrap 5", "q": "¿Qué clase de Bootstrap se utiliza para crear un contenedor flexible?", "opts": [".flex", ".d-flex", ".flexible", ".container-flex"], "ans": 1}, {"id": 107, "block": "Bootstrap 5", "q": "¿Qué utilidad de Bootstrap se usa para alinear elementos al centro verticalmente en un contenedor flex?", "opts": [".vertical-center", ".align-center", ".align-items-center", ".flex-center"], "ans": 2}, {"id": 108, "block": "SASS", "q": "¿Qué es SASS?", "opts": ["Un lenguaje de programación", "Un preprocesador de CSS", "Un framework de JavaScript", "Un sistema de gestión de contenidos"], "ans": 1}, {"id": 109, "block": "SASS", "q": "¿Cuál de las siguientes NO es una característica de SASS?", "opts": ["Permite el uso de variables", "Ofrece anidamiento de selectores", "Permite la creación de mixins", "Compila directamente a JavaScript"], "ans": 3}, {"id": 110, "block": "SASS", "q": "¿Qué símbolo se utiliza para declarar una variable en SASS?", "opts": ["@", "#", "$", "&"], "ans": 2}, {"id": 111, "block": "SASS", "q": "¿Cuál de los siguientes NO es un tipo de dato válido en SASS?", "opts": ["Números", "Strings", "Colores", "Arrays"], "ans": 3}, {"id": 112, "block": "SASS", "q": "¿Qué característica de SASS permite agrupar estilos CSS reutilizables?", "opts": ["Extends", "Mixins", "Functions", "Placeholders"], "ans": 1}, {"id": 113, "block": "SASS", "q": "¿Qué directiva se utiliza para importar un archivo SASS en otro?", "opts": ["@import", "@include", "@extend", "@use"], "ans": 0, "note": "En Dart Sass moderno se usa @use, pero el resto del bloque usa la sintaxis clásica (lighten() y /), así que la clave del test apunta a @import."}, {"id": 114, "block": "SASS", "q": "¿Cuál es la extensión de archivo correcta para SASS?", "opts": [".css", ".scss", ".sass", "B y C son correctas"], "ans": 3}, {"id": 115, "block": "SASS", "q": "¿Qué característica de SASS permite heredar estilos de un selector a otro?", "opts": ["@extend", "@include", "@mixin", "@import"], "ans": 0}, {"id": 116, "block": "SASS", "q": "¿Qué operador se utiliza en SASS para la interpolación?", "opts": ["{}", "()", "[]", "#{}"], "ans": 3}, {"id": 117, "block": "SASS", "q": "¿Cuál de las siguientes NO es una estructura de control en SASS?", "opts": ["@if", "@for", "@while", "@switch"], "ans": 3}, {"id": 118, "block": "SASS", "q": "¿Qué función de SASS se utiliza para aclarar un color?", "opts": ["darken()", "lighten()", "adjust-hue()", "saturate()"], "ans": 1}, {"id": 119, "block": "SASS", "q": "¿Qué característica de SASS permite definir estilos que solo se aplican dentro de un selector padre?", "opts": ["Anidamiento", "Herencia", "Mixins", "Placeholders"], "ans": 0}, {"id": 120, "block": "SASS", "q": "¿Cuál es el propósito principal de un mixin en SASS?", "opts": ["Definir variables", "Importar archivos", "Reutilizar grupos de declaraciones CSS", "Crear funciones matemáticas"], "ans": 2}, {"id": 121, "block": "SASS", "q": "¿Qué característica de SASS permite crear funciones personalizadas?", "opts": ["@function", "@mixin", "@extend", "@if"], "ans": 0}, {"id": 122, "block": "SASS", "q": "¿Cuál de las siguientes NO es una ventaja de usar SASS sobre CSS puro?", "opts": ["Uso de variables", "Anidamiento de selectores", "Compatibilidad directa con todos los navegadores", "Creación de mixins"], "ans": 2}, {"id": 123, "block": "SASS", "q": "¿Qué operador se utiliza en SASS para la división?", "opts": ["/", "div", "÷", "%"], "ans": 0}, {"id": 124, "block": "SASS", "q": "¿Qué directiva de SASS se utiliza para crear bucles?", "opts": ["@loop", "@for", "@while", "B y C son correctas"], "ans": 3}, {"id": 125, "block": "SASS", "q": "¿Cuál es el propósito de la función lighten() en SASS?", "opts": ["Oscurecer un color", "Aclarar un color", "Cambiar el tono de un color", "Aumentar la saturación de un color"], "ans": 1}, {"id": 126, "block": "SASS", "q": "¿Qué característica de SASS permite definir estilos que no se compilan hasta que se referencian?", "opts": ["Mixins", "Extends", "Placeholders", "Functions"], "ans": 2}];
+    const STORAGE_KEY = "diw_test_wrong_ids_v1";
+    const LETTERS = ["a", "b", "c", "d"];
+
+    let state = {
+      mode: "ALL", // ALL, BLOCK, EXAM, WRONG
+      blockName: "ALL",
+      view: "single", // single | list
+      items: [],
+      answers: {}, // id -> chosenIndex
+      index: 0,
+      wrongIds: loadWrongIds()
+    };
+
+    function loadWrongIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveWrongIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.wrongIds]));
+      } catch (e) {}
+      document.getElementById("btn-wrong").textContent = `Falladas (${state.wrongIds.size})`;
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startSession(mode, blockName = "ALL") {
+      state.mode = mode;
+      state.blockName = blockName;
+      state.answers = {};
+      state.index = 0;
+
+      if (mode === "EXAM") {
+        state.items = shuffle(ALL_QUESTIONS).slice(0, 30);
+        document.getElementById("mode-label").textContent = "Modo: Simulacro oficial (30 aleatorias)";
+      } else if (mode === "WRONG") {
+        const list = ALL_QUESTIONS.filter(q => state.wrongIds.has(q.id));
+        if (list.length === 0) {
+          alert("Todavía no tienes preguntas falladas guardadas.");
+          return;
+        }
+        state.items = shuffle(list);
+        document.getElementById("mode-label").textContent = `Modo: Repaso de falladas (${list.length})`;
+      } else if (blockName !== "ALL") {
+        state.items = ALL_QUESTIONS.filter(q => q.block === blockName);
+        document.getElementById("mode-label").textContent = `Bloque: ${blockName}`;
+      } else {
+        state.items = [...ALL_QUESTIONS];
+        document.getElementById("mode-label").textContent = "Modo: Todos los bloques (126)";
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function computeStats() {
+      let ok = 0;
+      let bad = 0;
+      for (const q of state.items) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.ans) ok++;
+          else bad++;
+        }
+      }
+      const total = state.items.length || 1;
+      const answered = ok + bad;
+      const net = Math.max(0, ok - bad / 3);
+      const grade10 = (net / total) * 10;
+      return { ok, bad, answered, total, net, grade10 };
+    }
+
+    function updateHeader() {
+      const s = computeStats();
+      document.getElementById("stat-ok").textContent = `✓ ${s.ok}`;
+      document.getElementById("stat-bad").textContent = `✗ ${s.bad}`;
+      document.getElementById("stat-grade").textContent = `Nota: ${s.grade10.toFixed(2)}`;
+      document.getElementById("counter-label").textContent = `${s.answered} / ${s.total} respondidas`;
+      document.getElementById("progress-fill").style.width = `${(s.answered / s.total) * 100}%`;
+      saveWrongIds();
+
+      const summary = document.getElementById("summary-box");
+      if (s.answered === s.total && s.total > 0) {
+        summary.classList.remove("hidden");
+        const sobre2 = (s.grade10 * 0.2).toFixed(2);
+        document.getElementById("summary-score").textContent = `${s.grade10.toFixed(2)} / 10`;
+        document.getElementById("summary-detail").textContent =
+          `Aciertos: ${s.ok} · Fallos: ${s.bad} · Aciertos netos: ${s.net.toFixed(2)} / ${s.total} · Equivale a ${sobre2} / 2.00 en la parte teórica.`;
+      } else {
+        summary.classList.add("hidden");
+      }
+    }
+
+    function selectOption(qId, optIdx) {
+      if (state.answers[qId] !== undefined) return;
+      const q = state.items.find(item => item.id === qId);
+      if (!q) return;
+
+      state.answers[qId] = optIdx;
+      if (optIdx === q.ans) {
+        state.wrongIds.delete(qId);
+      } else {
+        state.wrongIds.add(qId);
+      }
+      render();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildCardHtml(q, posIndex) {
+      const chosen = state.answers[q.id];
+      const isAnswered = chosen !== undefined;
+
+      const optionsHtml = q.opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (isAnswered) {
+          if (idx === q.ans) cls += " correct";
+          else if (idx === chosen) cls += " wrong";
+        }
+        return `
+          <button class="${cls}" data-qid="${q.id}" data-opt="${idx}" ${isAnswered ? "disabled" : ""}>
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (isAnswered) {
+        const isOk = chosen === q.ans;
+        feedbackHtml = `
+          <div class="feedback show ${isOk ? "ok" : "bad"}">
+            ${isOk
+              ? "Correcta."
+              : `Incorrecta. La opción correcta es <strong>${LETTERS[q.ans]}) ${escapeHtml(q.opts[q.ans])}</strong>.`}
+          </div>
+        `;
+        if (q.note) {
+          feedbackHtml += `<div class="note">Nota: ${escapeHtml(q.note)}</div>`;
+        }
+      }
+
+      return `
+        <article class="card">
+          <div class="card-meta">
+            <span>Pregunta ${posIndex + 1} de ${state.items.length} · #${q.id}</span>
+            <span class="badge-block">${escapeHtml(q.block)}</span>
+          </div>
+          <p class="question-text">${escapeHtml(q.q)}</p>
+          <div class="options">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function render() {
+      const container = document.getElementById("quiz-container");
+      const nav = document.getElementById("single-nav");
+
+      if (state.view === "single") {
+        const q = state.items[state.index];
+        container.innerHTML = q ? buildCardHtml(q, state.index) : "";
+        nav.classList.remove("hidden");
+        document.getElementById("btn-prev").disabled = state.index === 0;
+        document.getElementById("btn-next").disabled = state.index >= state.items.length - 1;
+      } else {
+        container.innerHTML = state.items.map((q, i) => buildCardHtml(q, i)).join("");
+        nav.classList.add("hidden");
+      }
+
+      container.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectOption(Number(btn.dataset.qid), Number(btn.dataset.opt));
+        });
+      });
+
+      updateHeader();
+    }
+
+    document.getElementById("block-select").addEventListener("change", (e) => {
+      const val = e.target.value;
+      startSession(val === "ALL" ? "ALL" : "BLOCK", val);
+    });
+
+    document.getElementById("btn-exam").addEventListener("click", () => {
+      startSession("EXAM");
+    });
+
+    document.getElementById("btn-wrong").addEventListener("click", () => {
+      startSession("WRONG");
+    });
+
+    document.getElementById("btn-summary-wrong").addEventListener("click", () => {
+      startSession("WRONG");
+    });
+
+    document.getElementById("btn-summary-new").addEventListener("click", () => {
+      startSession("EXAM");
+    });
+
+    document.getElementById("btn-view").addEventListener("click", (e) => {
+      state.view = state.view === "single" ? "list" : "single";
+      e.target.textContent = state.view === "single" ? "Vista: 1 a 1" : "Vista: Lista";
+      render();
+    });
+
+    document.getElementById("btn-reset").addEventListener("click", () => {
+      state.answers = {};
+      state.index = 0;
+      render();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      if (state.index > 0) {
+        state.index--;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      if (state.index < state.items.length - 1) {
+        state.index++;
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    startSession("ALL");
+  </script>
+</body>
+</html>
