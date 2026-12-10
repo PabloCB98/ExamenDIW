@@ -2,6 +2,57 @@
 
 Guía rápida de **problema → solución** para consultar durante el examen.
 
+> 💡 **Truco rápido en VS Code:** pulsa **`Ctrl + F`** (`Cmd + F` en Mac) y escribe el número del punto (ej. `## 22.`) o una palabra clave (`svg`, `hover`, `carrusel`) para saltar al instante. Si ves el archivo en GitHub o en vista previa de Markdown (`Ctrl + Shift + V`), puedes **clicar directamente** en cualquier línea del índice.
+
+---
+
+## 🧭 Índice por problema (elige qué te está fallando)
+
+### 🎨 Iconos `.svg` e imágenes
+- **No se ve un `.svg` copiado desde DevTools en `<img>` (`xmlns`)** → [Ir al punto 22](#22-un-icono-svg-copiado-desde-devtools-no-se-ve-en-img-xmlns)
+- **Quiero poner en blanco o cambiar el color de un `.svg`** → [Ir al punto 2](#2-cambiar-el-color-de-iconos-svg)
+- **Un logo `.svg` bicolor (como IMDbPro) sale negro en `<img>` y `filter` borra su otro color** → [Ir al punto 30](#30-logo-svg-con-dos-colores-donde-una-parte-sale-negra-en-img-caso-imdbpro)
+- **Un icono o foto desaparece al añadirle `padding` (`box-sizing: border-box`)** → [Ir al punto 23](#23-un-icono-o-imagen-desaparece-al-añadirle-padding-box-sizing-border-box)
+- **Imágenes deformadas o aplastadas en tarjetas Flex (y trampa de `h-100` + `margin`)** → [Ir al punto 13](#13-imágenes-deformadas-o-aplastadas-en-tarjetas-flex-y-trampa-de-h-100--margin)
+- **Foto de fondo (`background-image`) con degradado oscuro para leer texto encima** → [Ir al punto 15](#15-background-image-en-tarjetas--difuminado-oscuro-para-leer-texto-encima)
+- **Texto y bandera/icono dentro de un `<h1>` o `<p>` salen en líneas distintas** → [Ir al punto 16](#16-texto--imagenbandera-dentro-de-un-h1-o-p-salen-en-líneas-distintas)
+- **Fotos circulares de artistas/avatares que salen ovaladas o cortan cabezas** → [Ir al punto 27](#27-fotos-circulares-de-artistas-o-avatares-sin-cortar-caras-aspect-ratio--object-position)
+- **Tarjeta con portada inclinada recortada en una esquina (géneros de Spotify)** → [Ir al punto 29](#29-tarjeta-con-foto-inclinada-recortada-en-una-esquina-estilo-géneros-de-spotify)
+
+### 🧭 Header, Navbar, Buscadores y Responsive
+- **Los enlaces o botones "saltan" / se mueven al pasar el ratón (`:hover`)** → [Ir al punto 1](#1-al-hacer-hover-los-enlaces-o-botones-se-desplazan-saltan)
+- **El header / menú se amontona o se desborda en móvil** → [Ir al punto 3](#3-los-elementos-del-header--menú-se-amontonan-o-se-salen-en-pantallas-pequeñas)
+- **Al poner `align-items: center` en `<header>` desaparecen elementos por arriba** → [Ir al punto 24](#24-al-poner-align-items-center-en-header-desaparecen-elementos-por-arriba)
+- **Pasar una barra horizontal (buscador o cabecera) a vertical en móvil** → [Ir al punto 21](#21-convertir-una-barra-horizontal-buscador-o-cabecera-a-vertical-en-móvil)
+- **Quitar fondo, borde y brillo azul a un `<input>` de buscador + `:focus-within`** → [Ir al punto 25](#25-quitar-la-decoración-a-un-input-dentro-de-un-buscador-personalizado-estilo-spotify)
+
+### 📐 Bootstrap, `.container`, Columnas y Alineación
+- **El texto dentro de tarjetas/botones queda descentrado o se sale (margen de Bootstrap)** → [Ir al punto 4](#4-el-texto-dentro-de-tarjetasrecuadros-se-sale-o-queda-descentrado-clásico-de-bootstrap)
+- **`.container`, `max-width`, `margin: auto` o `gap` no funcionan en un elemento** → [Ir al punto 8](#8-container-max-width-margin-auto-o-gap-no-funcionan-en-un-elemento)
+- **Dos bloques con `.container` quedan desalineados por unos `12px`** → [Ir al punto 9](#9-bloques-con-container-quedan-desalineados-por-unos-12px)
+- **Alinear toda la página al mismo ancho máximo con `.container`** → [Ir al punto 10](#10-alinear-toda-la-página-al-mismo-ancho-con-container)
+- **Separar columnas en Bootstrap 5 sin que se bajen de fila (`g-*`, nunca `gap` en `.row`)** → [Ir al punto 11](#11-columnas-con-separación-gap-en-bootstrap-5)
+- **Organizar varias secciones con distintos repartos de columnas en `<main>`** → [Ir al punto 14](#14-cómo-organizar-varios-bloquessecciones-dentro-de-main-en-bootstrap)
+- **Layout tipo app en 2 paneles (sidebar sticky izquierda + catálogo) + barra fija abajo** → [Ir al punto 28](#28-layout-tipo-app-en-2-paneles-sidebar-sticky-izquierda--catálogo-derecha-y-barra-fija-abajo)
+- **Encajar 3 tarjetas en una columna lateral a la misma altura exacta que un carrusel/foto** → [Ir al punto 33](#33-encajar-3-tarjetas-en-una-columna-lateral-a-la-misma-altura-exacta-que-un-carruselfoto)
+
+### 🃏 Tarjetas, Botones, Badges y Formularios
+- **Estilizar un `<button>` correctamente (quitar borde por defecto)** → [Ir al punto 6](#6-estilizar-un-button-correctamente)
+- **Añadir un checkbox clickable con texto y color propio** → [Ir al punto 7](#7-añadir-una-casilla-de-verificación-checkbox)
+- **Un botón se estira al 100 % dentro de `flex-direction: column`** → [Ir al punto 12](#12-botón-que-se-estira-al-100-dentro-de-un-flex-direction-column)
+- **Colocar badges, etiquetas o botones de favorito encima de una foto** → [Ir al punto 18](#18-colocar-badges-etiquetas-o-corazones-encima-de-una-imagen)
+- **Hacer círculos o formas decorativas recortadas en un banner (`::before` + `overflow: hidden`)** → [Ir al punto 20](#20-formas-decorativas-círculosfondos-dentro-de-un-banner-sin-añadir-imágenes)
+- **Botón flotante (Play) que aparece subiendo al pasar el ratón por la tarjeta** → [Ir al punto 26](#26-botón-flotante-que-aparece-subiendo-al-pasar-el-ratón-estilo-botón-play-de-spotify)
+
+### 🎠 Carruseles y Componentes Interactivos (sin JS propio)
+- **Carrusel / fila con scroll horizontal de tarjetas con CSS puro (Booking / Spotify)** → [Ir al punto 17](#17-carrusel--scroll-horizontal-de-tarjetas-estilo-booking-sin-js)
+- **Pestañas / filtros interactivos que cambian contenido al clicar (Bootstrap `nav-pills`)** → [Ir al punto 19](#19-pestañas--filtros-interactivos-sin-escribir-javascript-propio)
+- **Carrusel Bootstrap: bordes redondeados + carátula y texto superpuestos (IMDb)** → [Ir al punto 32](#32-carrusel-bootstrap-esquinas-redondeadas--carátula-y-texto-superpuestos-estilo-imdb)
+
+### 🐛 Errores silenciosos ("mi CSS no hace caso")
+- **Una regla de CSS no se aplica aunque esté escrita debajo (Especificidad)** → [Ir al punto 5](#5-una-regla-de-css-no-hace-caso-especificidad)
+- **Una clase HTML no se aplica porque hay dos atributos `class="..."` en la misma etiqueta** → [Ir al punto 31](#31-nunca-pongas-dos-atributos-class-en-la-misma-etiqueta-html)
+
 ---
 
 ## 1. Al hacer `:hover` los enlaces o botones se desplazan ("saltan")
