@@ -51,9 +51,10 @@ Guía rápida de **problema → solución** para consultar durante el examen.
 - **Pestañas / filtros interactivos que cambian contenido al clicar (Bootstrap `nav-pills`)** → [Ir al punto 19](#19-pestañas--filtros-interactivos-sin-escribir-javascript-propio)
 - **Carrusel Bootstrap: bordes redondeados + carátula y texto superpuestos (IMDb)** → [Ir al punto 32](#32-carrusel-bootstrap-esquinas-redondeadas--carátula-y-texto-superpuestos-estilo-imdb)
 
-### 🐛 Errores silenciosos ("mi CSS no hace caso")
+### 🐛 Errores silenciosos ("mi CSS no hace caso") y Fuentes
 - **Una regla de CSS no se aplica aunque esté escrita debajo (Especificidad)** → [Ir al punto 5](#5-una-regla-de-css-no-hace-caso-especificidad)
 - **Una clase HTML no se aplica porque hay dos atributos `class="..."` en la misma etiqueta** → [Ir al punto 31](#31-nunca-pongas-dos-atributos-class-en-la-misma-etiqueta-html)
+- **Cargar fuentes con `@font-face`: cuándo usar `font-weight: 100 900` (variable) vs estática** → [Ir al punto 34](#34-cargar-fuentes-con-font-face-fuente-variable-100-900-vs-fuente-estática)
 
 ---
 
@@ -771,3 +772,21 @@ Para que una columna lateral (como *"Próximamente"* en IMDb) mida exactamente i
 .tarjeta-serie > img { width: 82px; height: 100%; object-fit: cover; flex-shrink: 0; }
 ```
 *(Plantilla lista en `02-fragmentos/bloques-html.html` bloque **2D** y `03-webs-replicadas/imdb/` Zona 2B.)*
+
+---
+
+## 34. Cargar fuentes con `@font-face`: fuente variable (`100 900`) vs fuente estática
+
+- **Fuente variable (*Variable Font*):** un único archivo `.woff2` trae todos los grosores dentro (en DevTools → **Network → Font** solo aparece 1 archivo, a veces con `var` o `vf` en el nombre). Usa un solo `@font-face` con **`font-weight: 100 900;`**:
+  ```css
+  @font-face {
+    font-family: 'MiFuente';
+    src: url('fonts/MiFuente-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  ```
+- **Fuente estática (1 archivo por grosor):** declara un `@font-face` para Regular (`font-weight: 400;`) y otro para Bold (`font-weight: 700;`).
+- **Trampa clave:** si tu archivo **NO es variable** y solo tienes 1 archivo Regular, **no** pongas `font-weight: 100 900;` (los títulos en negrita saldrán finos); pon `font-weight: 400;` para que el navegador simule la negrita en `700`.
+- **Ojo a la ruta:** en `01-plantilla-base/`, `style.css` está junto a `fonts/`, así que la ruta es **`url('fonts/...')`** (sin `../`). Solo lleva `../fonts/` si tu CSS está dentro de una subcarpeta `css/`.

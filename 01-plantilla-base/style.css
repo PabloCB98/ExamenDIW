@@ -1,7 +1,18 @@
 /* ==========================================================================
    FUENTES LOCALES (descomentar y ajustar si usas archivos en ./fonts/)
+   Nota: como style.css está junto a fonts/, la ruta es 'fonts/...' (sin '../').
    ========================================================================== */
 /*
+--- Opción A: Fuente variable (1 solo archivo que trae todos los grosores 100-900) ---
+@font-face {
+  font-family: 'MiFuente';
+  src: url('fonts/MiFuente-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+--- Opción B: Fuentes estáticas (1 archivo por cada grosor: Regular 400, Bold 700...) ---
 @font-face {
   font-family: 'MiFuente';
   src: url('fonts/MiFuente-Regular.woff2') format('woff2');
