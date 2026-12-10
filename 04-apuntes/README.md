@@ -2,7 +2,9 @@
 
 Guía rápida de **problema → solución** para consultar durante el examen.
 
-> 💡 **Truco rápido en VS Code:** pulsa **`Ctrl + F`** (`Cmd + F` en Mac) y escribe el número del punto (ej. `## 22.`) o una palabra clave (`svg`, `hover`, `carrusel`) para saltar al instante. Si ves el archivo en GitHub o en vista previa de Markdown (`Ctrl + Shift + V`), puedes **clicar directamente** en cualquier línea del índice.
+> 👁️ **Ver este archivo bonito y clickable en VS Code (Vista previa Markdown):** pulsa **`Ctrl + Shift + V`** en Windows o **`Cmd + Shift + V`** en Mac.
+>
+> 💡 **Buscar rápido en VS Code:** pulsa **`Ctrl + F`** (`Cmd + F` en Mac) y escribe el número del punto (ej. `## 22.`) o una palabra clave (`svg`, `hover`, `carrusel`) para saltar al instante.
 
 ---
 

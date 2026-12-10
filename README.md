@@ -2,6 +2,8 @@
 
 Guía rápida y estructura base para el examen de Diseño de Interfaces Web (DIW).
 
+> 👁️ **Ver cualquier `README.md` bonito y clickable en VS Code (Vista previa Markdown):** pulsa **`Ctrl + Shift + V`** en Windows o **`Cmd + Shift + V`** en Mac.
+
 ---
 
 ## 🚀 Para comenzar (descargar el material en el examen en Windows)
@@ -119,6 +121,7 @@ El día del examen en un ordenador con **Windows**, tienes dos formas rápidas d
 | **Guardar TODOS los archivos a la vez (VS Code)** | **`Ctrl + K`** y luego **`S`**                 | `Cmd + Option + S`                |
 | **Buscar / Reemplazar palabras en el archivo actual** | **`Ctrl + F`** / `Ctrl + H`                    | `Cmd + F` / `Cmd + Option + F`    |
 | **Buscar palabras en TODOS los archivos del proyecto** | **`Ctrl + Shift + F`**                         | `Cmd + Shift + F`                 |
+| **Abrir vista previa bonita de `README.md` (VS Code)** | **`Ctrl + Shift + V`**                         | **`Cmd + Shift + V`**             |
 | **Abrir cualquier archivo rápido por nombre (VS Code)** | **`Ctrl + P`**                                 | `Cmd + P`                         |
 | **Dividir editor (HTML izq + CSS der en VS Code)** | **`Ctrl + Alt + →`** *(o arrastra la pestaña)* | `Cmd + \`                         |
 | **Ajuste de línea automático / Word Wrap (VS Code)** | **`Alt + Z`**                                  | `Option + Z`                      |
